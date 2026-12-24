@@ -1,0 +1,63 @@
+{
+  "test": "synthetic-web-smoke-v1",
+  "utc": "2026-12-22T05:41:56.940326+00:00",
+  "model": "gemma-4-31b-it",
+  "complete": true,
+  "routes": {
+    "interpret": 200,
+    "exam": 200,
+    "notes/review": 200
+  },
+  "checks": {
+    "extractor": true,
+    "paired_cases_and_blame": true,
+    "notes_contradiction": true
+  },
+  "attempts": [
+    {
+      "target": "base",
+      "http": 200,
+      "valid_envelope": true,
+      "prompt_tokens": 209,
+      "completion_tokens": 21,
+      "total_tokens": 230,
+      "elapsed_ms": 1848
+    },
+    {
+      "target": "student",
+      "http": 200,
+      "valid_envelope": true,
+      "prompt_tokens": 314,
+      "completion_tokens": 64,
+      "total_tokens": 378,
+      "elapsed_ms": 1917
+    },
+    {
+      "target": "student",
+      "http": 200,
+      "valid_envelope": true,
+      "prompt_tokens": 314,
+      "completion_tokens": 63,
+      "total_tokens": 377,
+      "elapsed_ms": 2070
+    },
+    {
+      "target": "base",
+      "http": 200,
+      "valid_envelope": true,
+      "prompt_tokens": 422,
+      "completion_tokens": 36,
+      "total_tokens": 458,
+      "elapsed_ms": 1796
+    },
+    {
+      "target": "base",
+      "http": 200,
+      "valid_envelope": true,
+      "prompt_tokens": 195,
+      "completion_tokens": 37,
+      "total_tokens": 232,
+      "elapsed_ms": 1732
+    }
+  ]
+}

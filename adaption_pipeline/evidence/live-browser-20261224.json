@@ -1,0 +1,214 @@
+[
+  {
+    "run": "full-1",
+    "utc": "2026-12-24T11:23:35.459Z",
+    "passed": false,
+    "checks": [],
+    "http": [
+      200,
+      200,
+      502
+    ],
+    "provider": [
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Review"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      }
+    ]
+  },
+  {
+    "run": "full-2",
+    "utc": "2026-12-24T11:25:46.797Z",
+    "passed": false,
+    "checks": [],
+    "http": [
+      200,
+      200,
+      200
+    ],
+    "provider": [
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Review"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      }
+    ]
+  },
+  {
+    "run": "notes-1",
+    "utc": "2026-12-24T11:24:42.100Z",
+    "passed": true,
+    "checks": [
+      "notes-contradiction-with-exact-quotes"
+    ],
+    "http": [
+      200
+    ],
+    "provider": [
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "NotesReview"
+      }
+    ]
+  },
+  {
+    "run": "merge-1",
+    "utc": "2026-12-24T11:26:23.061Z",
+    "passed": true,
+    "checks": [
+      "merge-sort",
+      "merge-repair"
+    ],
+    "http": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "provider": [
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Review"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Review"
+      }
+    ]
+  },
+  {
+    "run": "demo-final",
+    "utc": "2026-12-24T11:27:46.811Z",
+    "passed": true,
+    "checks": [
+      "weighted-average",
+      "citation-highlight",
+      "student-input",
+      "repair",
+      "transfer",
+      "save-reload"
+    ],
+    "http": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "provider": [
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Review"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Extraction"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "StudentReply"
+      },
+      {
+        "HTTP": 200,
+        "model": "gemma-4-31b-it",
+        "schema": "Review"
+      }
+    ]
+  }
+]

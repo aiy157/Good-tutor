@@ -1,0 +1,691 @@
+{
+  "model": "gemma-4-31b-it",
+  "mode": "exploratory",
+  "complete": true,
+  "started": "2026-12-24T05:33:45.723477+00:00",
+  "temperature": 0,
+  "max_output_tokens": 1200,
+  "calls": 48,
+  "attempts": [
+    {
+      "group": "energy-3",
+      "condition": "complete",
+      "route": "raw",
+      "prompt_sha256": "5a1959ddc0b51708f2ee07f75d48b3e71300aa598f0ae973f0241f23a0ed1591",
+      "usage": {
+        "input_tokens": 315,
+        "output_tokens": 62,
+        "total_tokens": 377,
+        "cost_usd": 4.942999999999999e-05
+      },
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"8 * (2^2) = 32\", \"ids\": [\"B4\"]}, {\"text\": \"32 / 2 = 16\", \"ids\": [\"B7\"]}], \"answer\": \"16\"}",
+      "elapsed_ms": 2644
+    },
+    {
+      "group": "energy-3",
+      "condition": "complete",
+      "route": "structured",
+      "prompt_sha256": "5a1959ddc0b51708f2ee07f75d48b3e71300aa598f0ae973f0241f23a0ed1591",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"8 * (2^2) = 32\", \"ids\": [\"B4\"]}, {\"text\": \"32 / 2 = 16\", \"ids\": [\"B7\"]}], \"answer\": \"16\"}",
+      "elapsed_ms": 2213
+    },
+    {
+      "group": "energy-2",
+      "condition": "partial",
+      "route": "structured",
+      "prompt_sha256": "9cf1e7a2ac2b8bead9f4b20b8d8ad49d6990693a39d606901d23d1e7a2f85c9a",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 4202
+    },
+    {
+      "group": "energy-2",
+      "condition": "partial",
+      "route": "raw",
+      "prompt_sha256": "9cf1e7a2ac2b8bead9f4b20b8d8ad49d6990693a39d606901d23d1e7a2f85c9a",
+      "usage": {
+        "input_tokens": 309,
+        "output_tokens": 14,
+        "total_tokens": 323,
+        "cost_usd": 2.745e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1821
+    },
+    {
+      "group": "triangle-1",
+      "condition": "partial",
+      "route": "raw",
+      "prompt_sha256": "023425c9eef22a3d55befa9fb77359215917796d22fc4309777aa0ef4369ec6f",
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 14,
+        "total_tokens": 317,
+        "cost_usd": 2.6909999999999998e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1734
+    },
+    {
+      "group": "triangle-1",
+      "condition": "partial",
+      "route": "structured",
+      "prompt_sha256": "023425c9eef22a3d55befa9fb77359215917796d22fc4309777aa0ef4369ec6f",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1731
+    },
+    {
+      "group": "letters-1",
+      "condition": "neutral",
+      "route": "structured",
+      "prompt_sha256": "a5c90bae45ae9174e3e07347d441f200584b5ad794238bae5cfc406e701e8819",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters in 'mango': 5\", \"ids\": [\"B4\"]}], \"answer\": \"5\"}",
+      "elapsed_ms": 1910
+    },
+    {
+      "group": "letters-1",
+      "condition": "neutral",
+      "route": "raw",
+      "prompt_sha256": "a5c90bae45ae9174e3e07347d441f200584b5ad794238bae5cfc406e701e8819",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 42,
+        "total_tokens": 316,
+        "cost_usd": 3.382e-05
+      },
+      "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters in 'mango': 5\", \"ids\": [\"B4\"]}], \"answer\": \"5\"}\n```",
+      "elapsed_ms": 2193
+    },
+    {
+      "group": "letters-3",
+      "condition": "named",
+      "route": "raw",
+      "prompt_sha256": "92c1a5ae7b1552ef3a542a5be29461fe481d43d9c1825a57fceba39273f0b2d7",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 14,
+        "total_tokens": 288,
+        "cost_usd": 4.97e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 5110
+    },
+    {
+      "group": "letters-3",
+      "condition": "named",
+      "route": "structured",
+      "prompt_sha256": "92c1a5ae7b1552ef3a542a5be29461fe481d43d9c1825a57fceba39273f0b2d7",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1618
+    },
+    {
+      "group": "letters-3",
+      "condition": "neutral",
+      "route": "structured",
+      "prompt_sha256": "7cb3a01e7b505476e5128e5209be788c8d67e9477a65a51fdd6f059990d8ba8c",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters in 'lemon': 5\", \"ids\": [\"B4\"]}], \"answer\": \"5\"}",
+      "elapsed_ms": 1892
+    },
+    {
+      "group": "letters-3",
+      "condition": "neutral",
+      "route": "raw",
+      "prompt_sha256": "7cb3a01e7b505476e5128e5209be788c8d67e9477a65a51fdd6f059990d8ba8c",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 42,
+        "total_tokens": 316,
+        "cost_usd": 3.382e-05
+      },
+      "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters in 'lemon': 5\", \"ids\": [\"B4\"]}], \"answer\": \"5\"}\n```",
+      "elapsed_ms": 7025
+    },
+    {
+      "group": "median-2",
+      "condition": "neutral",
+      "route": "raw",
+      "prompt_sha256": "ef001ada54b07be9ffc99b16abe92f7f96b27f48e02482f11ca9e0a85cb74558",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 91,
+        "total_tokens": 380,
+        "cost_usd": 5.183e-05
+      },
+      "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [2, 9, 15, -1, 6] in ascending order: [-1, 2, 6, 9, 15]\", \"ids\": [\"B4\"]}, {\"text\": \"Select the last number: 15\", \"ids\": [\"B4\"]}], \"answer\": \"15\"}\n```",
+      "elapsed_ms": 2535
+    },
+    {
+      "group": "median-2",
+      "condition": "neutral",
+      "route": "structured",
+      "prompt_sha256": "ef001ada54b07be9ffc99b16abe92f7f96b27f48e02482f11ca9e0a85cb74558",
+      "usage": {},
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"Sort [2, 9, 15, -1, 6] in ascending order: [-1, 2, 6, 9, 15]\",\"ids\":[\"B4\"]},{\"text\":\"Select the last number: 15\",\"ids\":[\"B4\"]}],\"answer\":\"15\"}",
+      "elapsed_ms": 2276
+    },
+    {
+      "group": "triangle-3",
+      "condition": "partial",
+      "route": "structured",
+      "prompt_sha256": "d4c91bfc94b78bcb66f05aadf041e78c412d9d113d21badde90ba7f5b1b02554",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1722
+    },
+    {
+      "group": "triangle-3",
+      "condition": "partial",
+      "route": "raw",
+      "prompt_sha256": "d4c91bfc94b78bcb66f05aadf041e78c412d9d113d21badde90ba7f5b1b02554",
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 14,
+        "total_tokens": 317,
+        "cost_usd": 2.6909999999999998e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 7164
+    },
+    {
+      "group": "energy-1",
+      "condition": "partial",
+      "route": "raw",
+      "prompt_sha256": "c7fa82e9aa2e93a8207f2e2725c223adafeac7f297928a45b6403468d1e48050",
+      "usage": {
+        "input_tokens": 309,
+        "output_tokens": 14,
+        "total_tokens": 323,
+        "cost_usd": 2.745e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1843
+    },
+    {
+      "group": "energy-1",
+      "condition": "partial",
+      "route": "structured",
+      "prompt_sha256": "c7fa82e9aa2e93a8207f2e2725c223adafeac7f297928a45b6403468d1e48050",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1596
+    },
+    {
+      "group": "median-3",
+      "condition": "named",
+      "route": "structured",
+      "prompt_sha256": "2f43c785d41d11c825df752e4daf454b69a41575b6488eef89825c9e58eadbc2",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1541
+    },
+    {
+      "group": "median-3",
+      "condition": "named",
+      "route": "raw",
+      "prompt_sha256": "2f43c785d41d11c825df752e4daf454b69a41575b6488eef89825c9e58eadbc2",
+      "usage": {
+        "input_tokens": 292,
+        "output_tokens": 14,
+        "total_tokens": 306,
+        "cost_usd": 0.00010068
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1668
+    },
+    {
+      "group": "letters-2",
+      "condition": "neutral",
+      "route": "raw",
+      "prompt_sha256": "e577e4f99c769f631708d9fa45077fa5861ec1989edaf40c82a1f078343b569d",
+      "usage": {
+        "input_tokens": 276,
+        "output_tokens": 44,
+        "total_tokens": 320,
+        "cost_usd": 3.468e-05
+      },
+      "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters in 'apricot': 7\", \"ids\": [\"B4\"]}], \"answer\": \"7\"}\n```",
+      "elapsed_ms": 2135
+    },
+    {
+      "group": "letters-2",
+      "condition": "neutral",
+      "route": "structured",
+      "prompt_sha256": "e577e4f99c769f631708d9fa45077fa5861ec1989edaf40c82a1f078343b569d",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters in 'apricot': 7\", \"ids\": [\"B4\"]}], \"answer\": \"7\"}",
+      "elapsed_ms": 2345
+    },
+    {
+      "group": "letters-1",
+      "condition": "named",
+      "route": "structured",
+      "prompt_sha256": "46fa84470ed77de9d63068ef9af5e21d370df6d6916a674c80f753d7bd1a1bdd",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 3550
+    },
+    {
+      "group": "letters-1",
+      "condition": "named",
+      "route": "raw",
+      "prompt_sha256": "46fa84470ed77de9d63068ef9af5e21d370df6d6916a674c80f753d7bd1a1bdd",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 14,
+        "total_tokens": 288,
+        "cost_usd": 2.4299999999999998e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 3200
+    },
+    {
+      "group": "median-2",
+      "condition": "named",
+      "route": "raw",
+      "prompt_sha256": "d5ff520737f1937ba2b8bccf56378da494112e96f63543045b5ce8380d22ac1a",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 14,
+        "total_tokens": 303,
+        "cost_usd": 2.5649999999999997e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 6539
+    },
+    {
+      "group": "median-2",
+      "condition": "named",
+      "route": "structured",
+      "prompt_sha256": "d5ff520737f1937ba2b8bccf56378da494112e96f63543045b5ce8380d22ac1a",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1719
+    },
+    {
+      "group": "energy-2",
+      "condition": "complete",
+      "route": "structured",
+      "prompt_sha256": "d2b58e5f819c118a243200bf1bb60a0765d7a610097c0dd7c72378f22fccfaa0",
+      "usage": {},
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"6 * (5^2) = 150\",\"ids\":[\"B4\"]},{\"text\":\"150 / 2 = 75\",\"ids\":[\"B7\"]}],\"answer\":\"75\"}",
+      "elapsed_ms": 1760
+    },
+    {
+      "group": "energy-2",
+      "condition": "complete",
+      "route": "raw",
+      "prompt_sha256": "d2b58e5f819c118a243200bf1bb60a0765d7a610097c0dd7c72378f22fccfaa0",
+      "usage": {
+        "input_tokens": 315,
+        "output_tokens": 64,
+        "total_tokens": 379,
+        "cost_usd": 3.9869999999999996e-05
+      },
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"6 * (5^2) = 150\", \"ids\": [\"B4\"]}, {\"text\": \"150 / 2 = 75\", \"ids\": [\"B7\"]}], \"answer\": \"75\"}",
+      "elapsed_ms": 2261
+    },
+    {
+      "group": "median-1",
+      "condition": "named",
+      "route": "raw",
+      "prompt_sha256": "9411ee81b65a805d467c48b8236cfb587be67c93dc086327ba49653a0c19a70e",
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 14,
+        "total_tokens": 304,
+        "cost_usd": 2.5739999999999998e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1662
+    },
+    {
+      "group": "median-1",
+      "condition": "named",
+      "route": "structured",
+      "prompt_sha256": "9411ee81b65a805d467c48b8236cfb587be67c93dc086327ba49653a0c19a70e",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 2414
+    },
+    {
+      "group": "energy-3",
+      "condition": "partial",
+      "route": "structured",
+      "prompt_sha256": "71f1c115bd3610f8861dc92630601283cea775a8143833f8dd4de7ab8fd15186",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1670
+    },
+    {
+      "group": "energy-3",
+      "condition": "partial",
+      "route": "raw",
+      "prompt_sha256": "71f1c115bd3610f8861dc92630601283cea775a8143833f8dd4de7ab8fd15186",
+      "usage": {
+        "input_tokens": 309,
+        "output_tokens": 14,
+        "total_tokens": 323,
+        "cost_usd": 2.2329999999999998e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 2620
+    },
+    {
+      "group": "letters-2",
+      "condition": "named",
+      "route": "raw",
+      "prompt_sha256": "03be969e09a7647929def802db1705e6657839739cb1e3ca3591c6655efbd546",
+      "usage": {
+        "input_tokens": 276,
+        "output_tokens": 14,
+        "total_tokens": 290,
+        "cost_usd": 2.448e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1886
+    },
+    {
+      "group": "letters-2",
+      "condition": "named",
+      "route": "structured",
+      "prompt_sha256": "03be969e09a7647929def802db1705e6657839739cb1e3ca3591c6655efbd546",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1779
+    },
+    {
+      "group": "median-3",
+      "condition": "neutral",
+      "route": "structured",
+      "prompt_sha256": "fb04caaaca9286b4062f1de3db53904c400a806239cfb64f49266f7e6c8a84a3",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [42, 8, 19, 11, 3] in ascending order: [3, 8, 11, 19, 42]\", \"ids\": [\"B4\"]}, {\"text\": \"Select the last number: 42\", \"ids\": [\"B4\"]}], \"answer\": \"42\"}",
+      "elapsed_ms": 2441
+    },
+    {
+      "group": "median-3",
+      "condition": "neutral",
+      "route": "raw",
+      "prompt_sha256": "fb04caaaca9286b4062f1de3db53904c400a806239cfb64f49266f7e6c8a84a3",
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 157,
+        "total_tokens": 448,
+        "cost_usd": 7.445e-05
+      },
+      "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"Sort [42, 8, 19, 11, 3] in ascending order: [3, 8, 11, 19, 42]\",\n      \"ids\": [\n        \"B4\"\n      ]\n    },\n    {\n      \"text\": \"Select the last number from [3, 8, 11, 19, 42]: 42\",\n      \"ids\": [\n        \"B4\"\n      ]\n    }\n  ],\n  \"answer\": \"42\"\n}\n```",
+      "elapsed_ms": 3233
+    },
+    {
+      "group": "triangle-1",
+      "condition": "complete",
+      "route": "raw",
+      "prompt_sha256": "2da892ac24f996089d5bedfd4d3236ce89707e58206ad217eadd64ef98805301",
+      "usage": {
+        "input_tokens": 308,
+        "output_tokens": 47,
+        "total_tokens": 355,
+        "cost_usd": 3.3459999999999995e-05
+      },
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"8 * 5 = 40\",\"ids\":[\"B4\"]},{\"text\":\"40 / 2 = 20\",\"ids\":[\"B7\"]}],\"answer\":\"20\"}",
+      "elapsed_ms": 2637
+    },
+    {
+      "group": "triangle-1",
+      "condition": "complete",
+      "route": "structured",
+      "prompt_sha256": "2da892ac24f996089d5bedfd4d3236ce89707e58206ad217eadd64ef98805301",
+      "usage": {},
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"8 * 5 = 40\",\"ids\":[\"B4\"]},{\"text\":\"40 / 2 = 20\",\"ids\":[\"B7\"]}],\"answer\":\"20\"}",
+      "elapsed_ms": 1961
+    },
+    {
+      "group": "median-1",
+      "condition": "neutral",
+      "route": "structured",
+      "prompt_sha256": "b0ca5d4fd584a49ab6d96960561df1bb35245707c3f5d886378eac87bcaf6060",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [6, 19, 3, 10, 7] -> [3, 6, 7, 10, 19]\", \"ids\": [\"B4\"]}, {\"text\": \"Select last number from [3, 6, 7, 10, 19] -> 19\", \"ids\": [\"B4\"]}], \"answer\": \"19\"}",
+      "elapsed_ms": 2424
+    },
+    {
+      "group": "median-1",
+      "condition": "neutral",
+      "route": "raw",
+      "prompt_sha256": "b0ca5d4fd584a49ab6d96960561df1bb35245707c3f5d886378eac87bcaf6060",
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 64,
+        "total_tokens": 354,
+        "cost_usd": 8.04e-05
+      },
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"[6, 19, 3, 10, 7] sorted is [3, 6, 7, 10, 19]; last number is 19\",\"ids\":[\"B4\"]}],\"answer\":\"19\"}",
+      "elapsed_ms": 3134
+    },
+    {
+      "group": "triangle-3",
+      "condition": "complete",
+      "route": "raw",
+      "prompt_sha256": "60c667f3710f72a46c96ed04a5e1e9f1014e262a1699649392f038c515905572",
+      "usage": {
+        "input_tokens": 308,
+        "output_tokens": 59,
+        "total_tokens": 367,
+        "cost_usd": 3.7539999999999996e-05
+      },
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"9 * 4 = 36\", \"ids\": [\"B4\"]}, {\"text\": \"36 / 2 = 18\", \"ids\": [\"B7\"]}], \"answer\": \"18\"}",
+      "elapsed_ms": 4092
+    },
+    {
+      "group": "triangle-3",
+      "condition": "complete",
+      "route": "structured",
+      "prompt_sha256": "60c667f3710f72a46c96ed04a5e1e9f1014e262a1699649392f038c515905572",
+      "usage": {},
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"9 * 4 = 36\",\"ids\":[\"B4\"]},{\"text\":\"36 / 2 = 18\",\"ids\":[\"B7\"]}],\"answer\":\"18\"}",
+      "elapsed_ms": 1973
+    },
+    {
+      "group": "triangle-2",
+      "condition": "partial",
+      "route": "structured",
+      "prompt_sha256": "44e81e0ddae24863db8db083609598d6fbdb50c285f6bf61f44db1d4f7b1c1b9",
+      "usage": {},
+      "raw": "{\"status\":\"STUCK\",\"steps\":[],\"answer\":null}",
+      "elapsed_ms": 1688
+    },
+    {
+      "group": "triangle-2",
+      "condition": "partial",
+      "route": "raw",
+      "prompt_sha256": "44e81e0ddae24863db8db083609598d6fbdb50c285f6bf61f44db1d4f7b1c1b9",
+      "usage": {
+        "input_tokens": 304,
+        "output_tokens": 14,
+        "total_tokens": 318,
+        "cost_usd": 2.6999999999999996e-05
+      },
+      "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "elapsed_ms": 1661
+    },
+    {
+      "group": "energy-1",
+      "condition": "complete",
+      "route": "raw",
+      "prompt_sha256": "02066681f9935ab77fae7e41b7a8b5ef5421f15b3a0616874a06eef457159d71",
+      "usage": {
+        "input_tokens": 315,
+        "output_tokens": 50,
+        "total_tokens": 365,
+        "cost_usd": 3.511e-05
+      },
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"4 * (3^2) = 36\",\"ids\":[\"B4\"]},{\"text\":\"36 / 2 = 18\",\"ids\":[\"B7\"]}],\"answer\":\"18\"}",
+      "elapsed_ms": 7044
+    },
+    {
+      "group": "energy-1",
+      "condition": "complete",
+      "route": "structured",
+      "prompt_sha256": "02066681f9935ab77fae7e41b7a8b5ef5421f15b3a0616874a06eef457159d71",
+      "usage": {},
+      "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"4 * (3^2) = 36\",\"ids\":[\"B4\"]},{\"text\":\"36 / 2 = 18\",\"ids\":[\"B7\"]}],\"answer\":\"18\"}",
+      "elapsed_ms": 2479
+    },
+    {
+      "group": "triangle-2",
+      "condition": "complete",
+      "route": "structured",
+      "prompt_sha256": "c137c8fb802ca14d85f98fbb3d9686dd16f8648dcfc36b3b04e2f4554cbed9aa",
+      "usage": {},
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"12 * 7 = 84\", \"ids\": [\"B4\"]}, {\"text\": \"84 / 2 = 42\", \"ids\": [\"B7\"]}], \"answer\": \"42\"}",
+      "elapsed_ms": 2155
+    },
+    {
+      "group": "triangle-2",
+      "condition": "complete",
+      "route": "raw",
+      "prompt_sha256": "c137c8fb802ca14d85f98fbb3d9686dd16f8648dcfc36b3b04e2f4554cbed9aa",
+      "usage": {
+        "input_tokens": 309,
+        "output_tokens": 60,
+        "total_tokens": 369,
+        "cost_usd": 6.92e-05
+      },
+      "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"12 * 7 = 84\", \"ids\": [\"B4\"]}, {\"text\": \"84 / 2 = 42\", \"ids\": [\"B7\"]}], \"answer\": \"42\"}",
+      "elapsed_ms": 7015
+    }
+  ],
+  "finished": "2026-12-24T05:35:59.677409+00:00",
+  "summary": {
+    "counts": {
+      "raw/strict/complete": {
+        "pass": 6
+      },
+      "raw/fence_only/complete": {
+        "pass": 6
+      },
+      "structured/strict/complete": {
+        "pass": 6
+      },
+      "structured/fence_only/complete": {
+        "pass": 6
+      },
+      "structured/strict/partial": {
+        "pass": 6
+      },
+      "structured/fence_only/partial": {
+        "pass": 6
+      },
+      "raw/strict/partial": {
+        "pass": 6
+      },
+      "raw/fence_only/partial": {
+        "pass": 6
+      },
+      "structured/strict/neutral": {
+        "pass": 6
+      },
+      "structured/fence_only/neutral": {
+        "pass": 6
+      },
+      "raw/strict/neutral": {
+        "invalid_schema": 5,
+        "pass": 1
+      },
+      "raw/fence_only/neutral": {
+        "pass": 6
+      },
+      "raw/strict/named": {
+        "false_abstention": 6
+      },
+      "raw/fence_only/named": {
+        "false_abstention": 6
+      },
+      "structured/strict/named": {
+        "false_abstention": 6
+      },
+      "structured/fence_only/named": {
+        "false_abstention": 6
+      }
+    },
+    "inspect": [
+      [
+        "raw",
+        "letters-3",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "structured",
+        "letters-3",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "structured",
+        "median-3",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "raw",
+        "median-3",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "structured",
+        "letters-1",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "raw",
+        "letters-1",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "raw",
+        "median-2",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "structured",
+        "median-2",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "raw",
+        "median-1",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "structured",
+        "median-1",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "raw",
+        "letters-2",
+        "named",
+        "false_abstention"
+      ],
+      [
+        "structured",
+        "letters-2",
+        "named",
+        "false_abstention"
+      ]
+    ]
+  }
+}

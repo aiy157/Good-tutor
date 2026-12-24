@@ -1,0 +1,18 @@
+{
+  "test": "synthetic-web-smoke-v1",
+  "utc": "2026-12-22T05:39:33.188949+00:00",
+  "model": "gemma-4-31b-it",
+  "complete": false,
+  "routes": {
+    "interpret": 503
+  },
+  "checks": {},
+  "attempts": [
+    {
+      "target": "base",
+      "http": 400,
+      "valid_envelope": false,
+      "elapsed_ms": 1343
+    }
+  ]
+}

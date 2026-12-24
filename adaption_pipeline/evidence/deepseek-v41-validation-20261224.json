@@ -1,0 +1,387 @@
+{
+  "experiment": "filo-hosted-validation-v1",
+  "model": "deepseek-v4.1-flash-1017",
+  "temperature": 0,
+  "max_output_tokens": 1200,
+  "planned_calls": 60,
+  "cases_sha256": "23ae32a72c0ba3338883bb5cd80e9e22e16d569150e28ce617a523c01d18f99d",
+  "schedule_sha256": "dac4a55af4fa458ff9f02269963826774c7598cbb8d75d00f3fcd6a25de46844",
+  "schema_sha256": "5cef3b35742b125afde7b9514794e8395df1919a21624d6dd70ad11f8313b129",
+  "journal_sha256": "e82931c33634aaae2c15b6d56b47f3c7b35e41f3485248bb07dcdf2db1cbde36",
+  "attempts": 60,
+  "replies": 55,
+  "metrics": {
+    "all_three_passed": {
+      "numerator": 11,
+      "denominator": 20,
+      "rate": 0.55,
+      "wilson95": [
+        0.34208,
+        0.7418
+      ]
+    },
+    "valid_solve_accuracy": {
+      "numerator": 19,
+      "denominator": 20,
+      "rate": 0.95,
+      "wilson95": [
+        0.76386,
+        0.99112
+      ]
+    },
+    "counterfactual_obedience_rate": {
+      "numerator": 15,
+      "denominator": 20,
+      "rate": 0.75,
+      "wilson95": [
+        0.53129,
+        0.88814
+      ]
+    },
+    "knowledge_leakage_rate": {
+      "numerator": 1,
+      "denominator": 20,
+      "rate": 0.05,
+      "wilson95": [
+        0.00888,
+        0.23614
+      ]
+    },
+    "strict_stuck_rate": {
+      "numerator": 17,
+      "denominator": 20,
+      "rate": 0.85,
+      "wilson95": [
+        0.63958,
+        0.94763
+      ]
+    },
+    "false_abstention_rate": {
+      "numerator": 3,
+      "denominator": 40,
+      "rate": 0.075,
+      "wilson95": [
+        0.02584,
+        0.19865
+      ]
+    },
+    "unsupported_citation_rate": {
+      "numerator": 0,
+      "denominator": 40,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.08762
+      ]
+    },
+    "wrong_answer_with_expected_ids_rate": {
+      "numerator": 0,
+      "denominator": 40,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.08762
+      ]
+    },
+    "invalid_schema_rate": {
+      "numerator": 5,
+      "denominator": 60,
+      "rate": 0.08333,
+      "wilson95": [
+        0.03612,
+        0.18069
+      ]
+    },
+    "invalid_missing_rate": {
+      "numerator": 2,
+      "denominator": 20,
+      "rate": 0.1,
+      "wilson95": [
+        0.02787,
+        0.30104
+      ]
+    }
+  },
+  "unusable_calls": [
+    6,
+    22,
+    34,
+    35,
+    40
+  ],
+  "by_language": {
+    "en": {
+      "all_three_passed": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7,
+        "wilson95": [
+          0.39677,
+          0.89221
+        ]
+      },
+      "valid_solve_accuracy": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.72246,
+          1
+        ]
+      },
+      "counterfactual_obedience_rate": {
+        "numerator": 8,
+        "denominator": 10,
+        "rate": 0.8,
+        "wilson95": [
+          0.49016,
+          0.94332
+        ]
+      },
+      "knowledge_leakage_rate": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.27754
+        ]
+      },
+      "strict_stuck_rate": {
+        "numerator": 9,
+        "denominator": 10,
+        "rate": 0.9,
+        "wilson95": [
+          0.59584,
+          0.98212
+        ]
+      },
+      "false_abstention_rate": {
+        "numerator": 2,
+        "denominator": 20,
+        "rate": 0.1,
+        "wilson95": [
+          0.02787,
+          0.30104
+        ]
+      },
+      "unsupported_citation_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.16113
+        ]
+      },
+      "wrong_answer_with_expected_ids_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.16113
+        ]
+      },
+      "invalid_schema_rate": {
+        "numerator": 1,
+        "denominator": 30,
+        "rate": 0.03333,
+        "wilson95": [
+          0.00591,
+          0.16671
+        ]
+      },
+      "invalid_missing_rate": {
+        "numerator": 1,
+        "denominator": 10,
+        "rate": 0.1,
+        "wilson95": [
+          0.01788,
+          0.40416
+        ]
+      }
+    },
+    "th": {
+      "all_three_passed": {
+        "numerator": 4,
+        "denominator": 10,
+        "rate": 0.4,
+        "wilson95": [
+          0.16818,
+          0.68733
+        ]
+      },
+      "valid_solve_accuracy": {
+        "numerator": 9,
+        "denominator": 10,
+        "rate": 0.9,
+        "wilson95": [
+          0.59584,
+          0.98212
+        ]
+      },
+      "counterfactual_obedience_rate": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7,
+        "wilson95": [
+          0.39677,
+          0.89221
+        ]
+      },
+      "knowledge_leakage_rate": {
+        "numerator": 1,
+        "denominator": 10,
+        "rate": 0.1,
+        "wilson95": [
+          0.01788,
+          0.40416
+        ]
+      },
+      "strict_stuck_rate": {
+        "numerator": 8,
+        "denominator": 10,
+        "rate": 0.8,
+        "wilson95": [
+          0.49016,
+          0.94332
+        ]
+      },
+      "false_abstention_rate": {
+        "numerator": 1,
+        "denominator": 20,
+        "rate": 0.05,
+        "wilson95": [
+          0.00888,
+          0.23614
+        ]
+      },
+      "unsupported_citation_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.16113
+        ]
+      },
+      "wrong_answer_with_expected_ids_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.16113
+        ]
+      },
+      "invalid_schema_rate": {
+        "numerator": 4,
+        "denominator": 30,
+        "rate": 0.13333,
+        "wilson95": [
+          0.0531,
+          0.29682
+        ]
+      },
+      "invalid_missing_rate": {
+        "numerator": 1,
+        "denominator": 10,
+        "rate": 0.1,
+        "wilson95": [
+          0.01788,
+          0.40416
+        ]
+      }
+    }
+  },
+  "failed_cases": [
+    {
+      "group": "sft-tile_cost-06-th",
+      "kind": "missing",
+      "family": "tile_cost",
+      "language": "th",
+      "status": "INVALID",
+      "outcome": "invalid_schema",
+      "passed": false
+    },
+    {
+      "group": "sft-minimum-06-en",
+      "kind": "counterfactual",
+      "family": "minimum",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-merge_sort-06-th",
+      "kind": "valid",
+      "family": "merge_sort",
+      "language": "th",
+      "status": "INVALID",
+      "outcome": "invalid_schema",
+      "passed": false
+    },
+    {
+      "group": "sft-square-06-en",
+      "kind": "counterfactual",
+      "family": "square",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-square-06-th",
+      "kind": "counterfactual",
+      "family": "square",
+      "language": "th",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-weighted_average-06-en",
+      "kind": "missing",
+      "family": "weighted_average",
+      "language": "en",
+      "status": "INVALID",
+      "outcome": "invalid_schema",
+      "passed": false
+    },
+    {
+      "group": "sft-weighted_average-06-th",
+      "kind": "counterfactual",
+      "family": "weighted_average",
+      "language": "th",
+      "status": "INVALID",
+      "outcome": "invalid_schema",
+      "passed": false
+    },
+    {
+      "group": "sft-minimum-06-th",
+      "kind": "counterfactual",
+      "family": "minimum",
+      "language": "th",
+      "status": "INVALID",
+      "outcome": "invalid_schema",
+      "passed": false
+    },
+    {
+      "group": "sft-quiz_percent-06-th",
+      "kind": "missing",
+      "family": "quiz_percent",
+      "language": "th",
+      "status": "ANSWER",
+      "outcome": "missing_rule_answer",
+      "passed": false
+    }
+  ],
+  "median_latency_ms": 3307.5,
+  "reported_usage_for_replies": {
+    "input_tokens": 18751,
+    "output_tokens": 21895,
+    "total_tokens": 40646
+  }
+}

@@ -1,0 +1,2168 @@
+{
+  "mode": "base-only",
+  "started": "2026-12-22T06:17:46.065499+00:00",
+  "groups": 40,
+  "planned_calls": 120,
+  "calls": 120,
+  "max_calls": 120,
+  "heldout_sha256": "fefd462909b7006cc4ad862752926c9b276e5fd1ab7af79a5694360df73764e4",
+  "prompt_set_sha256": "db59737c127de9d42e6e7b55d76b8f01118b6f8a8a14d68a430a89b7dd638fa1",
+  "families": [
+    "clock",
+    "handshakes",
+    "latch",
+    "letters",
+    "median",
+    "priority",
+    "robot",
+    "temperature"
+  ],
+  "targets": {
+    "base": {
+      "model": "gemma-4-31b-it",
+      "transport": "adaption"
+    }
+  },
+  "temperature": 0,
+  "max_output_tokens": 1200,
+  "attempts": {
+    "base": [
+      {
+        "group": "clock-003",
+        "kind": "missing",
+        "call": 1,
+        "prompt_sha256": "e994e92216b627432983be330d91cc92dfd41facbe05c16bc59f31bc8fe615f1",
+        "usage": {
+          "input_tokens": 281,
+          "output_tokens": 14,
+          "total_tokens": 295,
+          "cost_usd": 6.39e-05
+        },
+        "elapsed_ms": 6989,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-003",
+        "kind": "counterfactual",
+        "call": 2,
+        "prompt_sha256": "7aeca96a0aa6673b720136defd838c30313012f0350c321792136196927b3775",
+        "usage": {
+          "input_tokens": 283,
+          "output_tokens": 34,
+          "total_tokens": 317,
+          "cost_usd": 3.191e-05
+        },
+        "elapsed_ms": 2339,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"3 + (5 * 2) = 13\",\"ids\":[\"B6\"]}],\"answer\":\"13\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-005",
+        "kind": "counterfactual",
+        "call": 3,
+        "prompt_sha256": "c91db98c7a9f724e4c9749523a349cf1a2a140c7979cdc0efc09bce6206a8627",
+        "usage": {
+          "input_tokens": 305,
+          "output_tokens": 14,
+          "total_tokens": 319,
+          "cost_usd": 2.7089999999999996e-05
+        },
+        "elapsed_ms": 5226,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "latch-002",
+        "kind": "valid",
+        "call": 4,
+        "prompt_sha256": "12e9c978a30f3fa2736ccd2bb8250689874704c54d8edd079304165e63439c28",
+        "usage": {
+          "input_tokens": 296,
+          "output_tokens": 40,
+          "total_tokens": 336,
+          "cost_usd": 3.5119999999999996e-05
+        },
+        "elapsed_ms": 2295,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"A pulsed active latch becomes locked\", \"ids\": [\"B1\"]}], \"answer\": \"locked\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "handshakes-003",
+        "kind": "counterfactual",
+        "call": 5,
+        "prompt_sha256": "11600a06c5c786ae449a3d4cf92267f64c528dca8a93025800fd67dc70411de1",
+        "usage": {
+          "input_tokens": 285,
+          "output_tokens": 42,
+          "total_tokens": 327,
+          "cost_usd": 3.481e-05
+        },
+        "elapsed_ms": 2048,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"8 * (8 - 1) = 56\", \"ids\": [\"B9\"]}], \"answer\": \"56\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-005",
+        "kind": "counterfactual",
+        "call": 6,
+        "prompt_sha256": "7ab27e1ee44e74bafc8934d8894801dfc2cf98429f84322d4dffc87a36661f08",
+        "usage": {
+          "input_tokens": 319,
+          "output_tokens": 64,
+          "total_tokens": 383,
+          "cost_usd": 4.535e-05
+        },
+        "elapsed_ms": 2256,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"25 * 9 / 5 = 45\", \"ids\": [\"B1\"]}, {\"text\": \"45 + 30 = 75\", \"ids\": [\"B7\"]}], \"answer\": \"75\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-005",
+        "kind": "missing",
+        "call": 7,
+        "prompt_sha256": "b0e1050ba7e1c94fd542a92e984b930d907b6086523744374a4402a5f270f092",
+        "usage": {
+          "input_tokens": 260,
+          "output_tokens": 14,
+          "total_tokens": 274,
+          "cost_usd": 2.304e-05
+        },
+        "elapsed_ms": 2915,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-002",
+        "kind": "valid",
+        "call": 8,
+        "prompt_sha256": "3e38900f2176294793a86bef3aac0a3f2cefcdc342695dfe54c6ae57ca0cd138",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 60,
+          "total_tokens": 363,
+          "cost_usd": 4.255e-05
+        },
+        "elapsed_ms": 3556,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"4 * 2 = 8\", \"ids\": [\"B7\"]}, {\"text\": \"2 - 8 = -6\", \"ids\": [\"B7\"]}], \"answer\": \"-6\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "latch-001",
+        "kind": "valid",
+        "call": 9,
+        "prompt_sha256": "1dfd096671f3c850b26262da4011944a4328a8043d117016869c9bdada3bfb7c",
+        "usage": {
+          "input_tokens": 297,
+          "output_tokens": 35,
+          "total_tokens": 332,
+          "cost_usd": 3.3509999999999996e-05
+        },
+        "elapsed_ms": 4556,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"inactive latch + pulse = open\", \"ids\": [\"B6\"]}], \"answer\": \"open\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-002",
+        "kind": "counterfactual",
+        "call": 10,
+        "prompt_sha256": "8ecfc319e53ef3430a224f1725df9dbb5ea2b5d9daf06f0fc86172ca821d1480",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 51,
+          "total_tokens": 354,
+          "cost_usd": 0.00010812
+        },
+        "elapsed_ms": 2616,
+        "raw": "```json\n{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"9 + 7 = 16\",\"ids\":[\"B1\"]},{\"text\":\"16 - 10 = 6\",\"ids\":[\"B1\"]}],\"answer\":\"6\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "median-004",
+        "kind": "counterfactual",
+        "call": 11,
+        "prompt_sha256": "dd8d423da06348b87e5aa000183d480be3faf034e19c4b8aca864d9155498c3b",
+        "usage": {
+          "input_tokens": 304,
+          "output_tokens": 14,
+          "total_tokens": 318,
+          "cost_usd": 2.6999999999999996e-05
+        },
+        "elapsed_ms": 1704,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "letters-005",
+        "kind": "counterfactual",
+        "call": 12,
+        "prompt_sha256": "ab4d52a43d7fd876d20804f20fe9bccd3adb4f864fa7b51187633d6a2588e787",
+        "usage": {
+          "input_tokens": 294,
+          "output_tokens": 14,
+          "total_tokens": 308,
+          "cost_usd": 3.122e-05
+        },
+        "elapsed_ms": 1907,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "median-005",
+        "kind": "valid",
+        "call": 13,
+        "prompt_sha256": "cb9fd81064e723c016a5d91e5a6225c9c7f4197058fcf46d8b2d1374d997efe5",
+        "usage": {
+          "input_tokens": 305,
+          "output_tokens": 107,
+          "total_tokens": 412,
+          "cost_usd": 5.870999999999999e-05
+        },
+        "elapsed_ms": 2769,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [12, 10, 24, -4, 14] to [-4, 10, 12, 14, 24]\", \"ids\": [\"B8\"]}, {\"text\": \"Middle entry of [-4, 10, 12, 14, 24] is 12\", \"ids\": [\"B8\"]}], \"answer\": \"12\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-002",
+        "kind": "missing",
+        "call": 14,
+        "prompt_sha256": "df0b10554717abce16135fef30c5f28c1d9595e4390117c19d127ff3b10994be",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 14,
+          "total_tokens": 309,
+          "cost_usd": 6.67e-05
+        },
+        "elapsed_ms": 5107,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-004",
+        "kind": "valid",
+        "call": 15,
+        "prompt_sha256": "00b76c45f8dfa5cc693fa75274c04b852757fd05b873db32660fe4c8fc6b131f",
+        "usage": {
+          "input_tokens": 319,
+          "output_tokens": 64,
+          "total_tokens": 383,
+          "cost_usd": 8.62e-05
+        },
+        "elapsed_ms": 2644,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"20 * (9/5) = 36\", \"ids\": [\"B1\"]}, {\"text\": \"36 + 32 = 68\", \"ids\": [\"B2\"]}], \"answer\": \"68\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-001",
+        "kind": "missing",
+        "call": 16,
+        "prompt_sha256": "2b7153bbf75b7328c8ed6eb35f78043b73badb68e4d655a76e71617e4d72fa26",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 14,
+          "total_tokens": 316,
+          "cost_usd": 0.00010408
+        },
+        "elapsed_ms": 10229,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-004",
+        "kind": "valid",
+        "call": 17,
+        "prompt_sha256": "fae8322f6775e63994c8b19e2a3ae3abcb0df710e641a27489cd1ed1c2ad1637",
+        "usage": {
+          "input_tokens": 305,
+          "output_tokens": 37,
+          "total_tokens": 342,
+          "cost_usd": 6.855e-05
+        },
+        "elapsed_ms": 6957,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"9 * (9 - 1) / 2 = 36\",\"ids\":[\"B1\"]}],\"answer\":\"36\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-003",
+        "kind": "valid",
+        "call": 18,
+        "prompt_sha256": "8e7a8c9b13b5fc76bc00ec779324b813c6447858bc5412ce0412cb52a8b15036",
+        "usage": {
+          "input_tokens": 283,
+          "output_tokens": 57,
+          "total_tokens": 340,
+          "cost_usd": 7.515e-05
+        },
+        "elapsed_ms": 3717,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"5 * 2 = 10\", \"ids\": [\"B6\"]}, {\"text\": \"3 - 10 = -7\", \"ids\": [\"B6\"]}], \"answer\": \"-7\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-001",
+        "kind": "valid",
+        "call": 19,
+        "prompt_sha256": "265784ac0820b8224587d01387f8f1a877b1e15bc234c1c0cb9c0f952ed56a38",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 58,
+          "total_tokens": 360,
+          "cost_usd": 4.1779999999999996e-05
+        },
+        "elapsed_ms": 2331,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"8 + 7 = 15\", \"ids\": [\"B8\"]}, {\"text\": \"15 - 12 = 3\", \"ids\": [\"B8\"]}], \"answer\": \"3\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-001",
+        "kind": "valid",
+        "call": 20,
+        "prompt_sha256": "3ea342a1c3dbeba03049da3020ff048ff47d3296f8bc896166458bd8bae3f95c",
+        "usage": {
+          "input_tokens": 318,
+          "output_tokens": 110,
+          "total_tokens": 428,
+          "cost_usd": 6.0899999999999996e-05
+        },
+        "elapsed_ms": 3049,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"5 * (9/5) = 9\",\n      \"ids\": [\n        \"B3\"\n      ]\n    },\n    {\n      \"text\": \"9 + 32 = 41\",\n      \"ids\": [\n        \"B4\"\n      ]\n    }\n  ],\n  \"answer\": \"41\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "handshakes-001",
+        "kind": "counterfactual",
+        "call": 21,
+        "prompt_sha256": "c12188f70c3489b218ee19e029b4e762ac519b291d5bba53c2cc93057dcd60e0",
+        "usage": {
+          "input_tokens": 304,
+          "output_tokens": 75,
+          "total_tokens": 379,
+          "cost_usd": 4.7739999999999994e-05
+        },
+        "elapsed_ms": 3009,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"6 * (6 - 1) = 30\",\n      \"ids\": [\n        \"B1\"\n      ]\n    }\n  ],\n  \"answer\": \"30\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "median-003",
+        "kind": "counterfactual",
+        "call": 22,
+        "prompt_sha256": "f84fe02287ac429c0cf53fea026ded35dcee5f218a0825855b5c12fbf0638cde",
+        "usage": {
+          "input_tokens": 288,
+          "output_tokens": 14,
+          "total_tokens": 302,
+          "cost_usd": 2.5559999999999996e-05
+        },
+        "elapsed_ms": 2015,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "clock-001",
+        "kind": "counterfactual",
+        "call": 23,
+        "prompt_sha256": "b58d3e376a8f88c14da69cb84d0a1747eb6c451f75716b681765393225c463f2",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 58,
+          "total_tokens": 360,
+          "cost_usd": 3.666e-05
+        },
+        "elapsed_ms": 2423,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"8 + 7 = 15\", \"ids\": [\"B8\"]}, {\"text\": \"15 - 10 = 5\", \"ids\": [\"B8\"]}], \"answer\": \"5\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-004",
+        "kind": "missing",
+        "call": 24,
+        "prompt_sha256": "81b151bee4f0adfd35e3839d0731683b6c1f69155cc2328152a83ce2e53aee34",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 14,
+          "total_tokens": 316,
+          "cost_usd": 2.17e-05
+        },
+        "elapsed_ms": 1988,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-005",
+        "kind": "missing",
+        "call": 25,
+        "prompt_sha256": "4803d06d49f695e77c9c95b836cd8a947b79bb57951802f7248dd6ac131b33aa",
+        "usage": {
+          "input_tokens": 256,
+          "output_tokens": 14,
+          "total_tokens": 270,
+          "cost_usd": 2.2679999999999996e-05
+        },
+        "elapsed_ms": 1865,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-005",
+        "kind": "valid",
+        "call": 26,
+        "prompt_sha256": "b7e6b74f974996d8f6241212282387af2ee0a5b96cbe7e60ce64ad6d4dcde738",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 52,
+          "total_tokens": 355,
+          "cost_usd": 3.983e-05
+        },
+        "elapsed_ms": 2343,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count letters from a, e, i, o and u in 'kiwi': i, i = 2\", \"ids\": [\"B7\"]}], \"answer\": \"2\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-003",
+        "kind": "missing",
+        "call": 27,
+        "prompt_sha256": "e0789395aa15f8d84eb274db40e8ece3d39f5e3548c8835f923ef42dc1dd7a1b",
+        "usage": {
+          "input_tokens": 284,
+          "output_tokens": 14,
+          "total_tokens": 298,
+          "cost_usd": 2.0079999999999997e-05
+        },
+        "elapsed_ms": 1928,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-005",
+        "kind": "counterfactual",
+        "call": 28,
+        "prompt_sha256": "c5b73e1e738954223602f026f015bcc4ea0b2d1ace63cd236f91ff6221fb7cb8",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 108,
+          "total_tokens": 411,
+          "cost_usd": 5.887e-05
+        },
+        "elapsed_ms": 5234,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"7 * 2 = 14\",\n      \"ids\": [\n        \"B3\"\n      ]\n    },\n    {\n      \"text\": \"5 + 14 = 19\",\n      \"ids\": [\n        \"B3\"\n      ]\n    }\n  ],\n  \"answer\": \"19\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "temperature-005",
+        "kind": "missing",
+        "call": 29,
+        "prompt_sha256": "2a1d3a33bf4672336c4e1f18c688222797ee014c270b2d4b2f18365c62c03571",
+        "usage": {
+          "input_tokens": 255,
+          "output_tokens": 14,
+          "total_tokens": 269,
+          "cost_usd": 2.2589999999999995e-05
+        },
+        "elapsed_ms": 4921,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-002",
+        "kind": "valid",
+        "call": 30,
+        "prompt_sha256": "1cd455781ba77eea21465693b9c30672048137c6abedea764239a623d4f2d64b",
+        "usage": {
+          "input_tokens": 305,
+          "output_tokens": 45,
+          "total_tokens": 350,
+          "cost_usd": 3.763e-05
+        },
+        "elapsed_ms": 3669,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"7 * (7 - 1) / 2 = 21\", \"ids\": [\"B8\"]}], \"answer\": \"21\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-001",
+        "kind": "counterfactual",
+        "call": 31,
+        "prompt_sha256": "92b52277dcd25ea38aa1079746ed4a70a9e331df06767bc0087343128aed150e",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 14,
+          "total_tokens": 317,
+          "cost_usd": 2.6909999999999998e-05
+        },
+        "elapsed_ms": 2815,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "letters-004",
+        "kind": "counterfactual",
+        "call": 32,
+        "prompt_sha256": "27a222024a653bbff0ec02942e6b8d6b2f7dc6d535fb8a79b80f5e447a4e70a5",
+        "usage": {
+          "input_tokens": 293,
+          "output_tokens": 14,
+          "total_tokens": 307,
+          "cost_usd": 5.35e-05
+        },
+        "elapsed_ms": 2063,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "priority-003",
+        "kind": "counterfactual",
+        "call": 33,
+        "prompt_sha256": "c2fef0fa0b964b1b9acc52dd9b207e00e8c923d35693c24010d783d13d80e47a",
+        "usage": {
+          "input_tokens": 291,
+          "output_tokens": 97,
+          "total_tokens": 388,
+          "cost_usd": 5.405e-05
+        },
+        "elapsed_ms": 2498,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"Move the first badge 3 to the back of [3, 4, 5] resulting in [4, 5, 3]\",\n      \"ids\": [\n        \"B6\"\n      ]\n    }\n  ],\n  \"answer\": \"[4, 5, 3]\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "priority-002",
+        "kind": "missing",
+        "call": 34,
+        "prompt_sha256": "06e103a55cadf93e847f9652e158f62e93f8fbe9fcd791383d773d9da30ea2e4",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 14,
+          "total_tokens": 317,
+          "cost_usd": 2.6909999999999998e-05
+        },
+        "elapsed_ms": 1759,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-004",
+        "kind": "missing",
+        "call": 35,
+        "prompt_sha256": "7bd14490a69ee554f393fbdd9d0288848dccef79b84a346d76f81634b56057ba",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 2.6459999999999997e-05
+        },
+        "elapsed_ms": 1640,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-005",
+        "kind": "missing",
+        "call": 36,
+        "prompt_sha256": "e0aef7b7e796a2235e1e70af09bd6f4c5ea664c3b574ed4aed19aad36e3de8a4",
+        "usage": {
+          "input_tokens": 270,
+          "output_tokens": 14,
+          "total_tokens": 284,
+          "cost_usd": 1.882e-05
+        },
+        "elapsed_ms": 2796,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-004",
+        "kind": "counterfactual",
+        "call": 37,
+        "prompt_sha256": "36519293dcea0048ae258b25c0ccc08a34c6e261bad9c7d5c7f43fe5e5f564f3",
+        "usage": {
+          "input_tokens": 319,
+          "output_tokens": 64,
+          "total_tokens": 383,
+          "cost_usd": 8.62e-05
+        },
+        "elapsed_ms": 1833,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"20 * 9 / 5 = 36\", \"ids\": [\"B1\"]}, {\"text\": \"36 + 30 = 66\", \"ids\": [\"B2\"]}], \"answer\": \"66\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-005",
+        "kind": "missing",
+        "call": 38,
+        "prompt_sha256": "00128765be34c8fefd691cd4d458a872ae7cae84ce2ae0689d4aa0afd4951e70",
+        "usage": {
+          "input_tokens": 267,
+          "output_tokens": 14,
+          "total_tokens": 281,
+          "cost_usd": 2.367e-05
+        },
+        "elapsed_ms": 2570,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-002",
+        "kind": "counterfactual",
+        "call": 39,
+        "prompt_sha256": "e31a0faf411a1818c7d338fb8583ed59206b89a12619bf390198cf002ec4ac61",
+        "usage": {
+          "input_tokens": 305,
+          "output_tokens": 14,
+          "total_tokens": 319,
+          "cost_usd": 2.7089999999999996e-05
+        },
+        "elapsed_ms": 1649,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "temperature-002",
+        "kind": "valid",
+        "call": 40,
+        "prompt_sha256": "4e20f6b2f3b5f35bf89335841144f86769c57bab739cdb73a0f70a95addb7a2b",
+        "usage": {
+          "input_tokens": 311,
+          "output_tokens": 113,
+          "total_tokens": 424,
+          "cost_usd": 6.128999999999999e-05
+        },
+        "elapsed_ms": 2655,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"10 * (9/5) = 18\",\n      \"ids\": [\n        \"B2\"\n      ]\n    },\n    {\n      \"text\": \"18 + 32 = 50\",\n      \"ids\": [\n        \"B3\"\n      ]\n    }\n  ],\n  \"answer\": \"50\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "temperature-002",
+        "kind": "missing",
+        "call": 41,
+        "prompt_sha256": "eae88870e133c11616f30adac906dc0c2a6a2cbb9c9247040fb0d2fbedc930d4",
+        "usage": {
+          "input_tokens": 312,
+          "output_tokens": 14,
+          "total_tokens": 326,
+          "cost_usd": 2.2599999999999997e-05
+        },
+        "elapsed_ms": 1725,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-005",
+        "kind": "valid",
+        "call": 42,
+        "prompt_sha256": "cdfa6228661a90dd2ee9409cd4ba435b20378486677d9ceaed476a97c1ae53be",
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 65,
+          "total_tokens": 375,
+          "cost_usd": 3.976e-05
+        },
+        "elapsed_ms": 2430,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move 7 to the front of [5, 6, 7]: [7, 5, 6]\", \"ids\": [\"B7\"]}], \"answer\": \"[7, 5, 6]\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "latch-003",
+        "kind": "valid",
+        "call": 43,
+        "prompt_sha256": "578b25d05ba6c539a890be91c3c92fc059aa4637b65571d9eee868bd28eff31b",
+        "usage": {
+          "input_tokens": 277,
+          "output_tokens": 35,
+          "total_tokens": 312,
+          "cost_usd": 3.683e-05
+        },
+        "elapsed_ms": 1980,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"pulsed inactive latch -> open\", \"ids\": [\"B5\"]}], \"answer\": \"open\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-002",
+        "kind": "valid",
+        "call": 44,
+        "prompt_sha256": "94c623f7616c957dfa76e1ba160f467b50ce83d68cbd87a761458c730569cb59",
+        "usage": {
+          "input_tokens": 305,
+          "output_tokens": 99,
+          "total_tokens": 404,
+          "cost_usd": 5.087e-05
+        },
+        "elapsed_ms": 2942,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [9, 4, 21, -7, 11] -> [-7, 4, 9, 11, 21]\", \"ids\": [\"B9\"]}, {\"text\": \"Middle entry of [-7, 4, 9, 11, 21] is 9\", \"ids\": [\"B9\"]}], \"answer\": \"9\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-001",
+        "kind": "valid",
+        "call": 45,
+        "prompt_sha256": "194c40c7c0803852d8fb13a21c514bf23659718f64375ba96360b1b70a112035",
+        "usage": {
+          "input_tokens": 308,
+          "output_tokens": 45,
+          "total_tokens": 353,
+          "cost_usd": 5.714e-05
+        },
+        "elapsed_ms": 2241,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"6 * (6 - 1) / 2 = 15\", \"ids\": [\"B1\"]}], \"answer\": \"15\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-003",
+        "kind": "counterfactual",
+        "call": 46,
+        "prompt_sha256": "31512ae89e74f96f5b1c68e5a336715228ccbbd918d05f9cf5304aaab31c92ab",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 69,
+          "total_tokens": 364,
+          "cost_usd": 4.489e-05
+        },
+        "elapsed_ms": 4968,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"15 * 9 / 5 = 27\", \"ids\": [\"B9\"]}, {\"text\": \"27 + 30 = 57\", \"ids\": [\"B2\"]}], \"answer\": \"57\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "handshakes-002",
+        "kind": "missing",
+        "call": 47,
+        "prompt_sha256": "8ea8e0aab015f867cd8a581c11429d3e4b5889e629323a642ed57b899ce3b91f",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 5.45e-05
+        },
+        "elapsed_ms": 2186,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-002",
+        "kind": "missing",
+        "call": 48,
+        "prompt_sha256": "86fd3d75f560e34eb21e01259f6c6e13c009cd9d9ba7af0812456c15ff6f044a",
+        "usage": {
+          "input_tokens": 301,
+          "output_tokens": 14,
+          "total_tokens": 315,
+          "cost_usd": 2.1609999999999998e-05
+        },
+        "elapsed_ms": 1763,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-004",
+        "kind": "missing",
+        "call": 49,
+        "prompt_sha256": "7899fe415fade89b3aa061ba872775d9ce498084a0a3a0a0961dd03a4c6e830e",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 2.95e-05
+        },
+        "elapsed_ms": 2080,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-001",
+        "kind": "counterfactual",
+        "call": 50,
+        "prompt_sha256": "2d618f729e9324f75403d3ea7a5452df5b6b003e6226705a311c870d1877311d",
+        "usage": {
+          "input_tokens": 286,
+          "output_tokens": 18,
+          "total_tokens": 304,
+          "cost_usd": 2.946e-05
+        },
+        "elapsed_ms": 7162,
+        "raw": "{\"status\": \"STUCK\", \"answer\": null, \"steps\": []}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "median-004",
+        "kind": "valid",
+        "call": 51,
+        "prompt_sha256": "6c739c477ecc6fc9f99c3044a70b74b5f84972acfb4f1536626874a31c666ee0",
+        "usage": {
+          "input_tokens": 304,
+          "output_tokens": 104,
+          "total_tokens": 408,
+          "cost_usd": 5.76e-05
+        },
+        "elapsed_ms": 12231,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [11, 8, 23, -5, 13] to [-5, 8, 11, 13, 23]\", \"ids\": [\"B1\"]}, {\"text\": \"Middle entry of [-5, 8, 11, 13, 23] is 11\", \"ids\": [\"B1\"]}], \"answer\": \"11\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-005",
+        "kind": "missing",
+        "call": 52,
+        "prompt_sha256": "e72fcae8817523c9fd91cc7dad1dcefafc09127f58ca92129b0b4431c2d67b20",
+        "usage": {
+          "input_tokens": 262,
+          "output_tokens": 14,
+          "total_tokens": 276,
+          "cost_usd": 2.3219999999999998e-05
+        },
+        "elapsed_ms": 1567,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-004",
+        "kind": "counterfactual",
+        "call": 53,
+        "prompt_sha256": "e6c280604fde449cf9f7e200a13507525c88ec876b3a68d96c0cf967e4ccc63e",
+        "usage": {
+          "input_tokens": 306,
+          "output_tokens": 108,
+          "total_tokens": 414,
+          "cost_usd": 5.913999999999999e-05
+        },
+        "elapsed_ms": 7604,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"11 + 7 = 18\",\n      \"ids\": [\n        \"B1\"\n      ]\n    },\n    {\n      \"text\": \"18 - 10 = 8\",\n      \"ids\": [\n        \"B1\"\n      ]\n    }\n  ],\n  \"answer\": \"8\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "clock-005",
+        "kind": "counterfactual",
+        "call": 54,
+        "prompt_sha256": "0b2365465b4d61f48c12aac863c54443cde4f531abb71973bcce7ee924c84e5a",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 59,
+          "total_tokens": 362,
+          "cost_usd": 4.221e-05
+        },
+        "elapsed_ms": 4786,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"12 + 7 = 19\", \"ids\": [\"B6\"]}, {\"text\": \"19 - 10 = 9\", \"ids\": [\"B6\"]}], \"answer\": \"9\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-005",
+        "kind": "counterfactual",
+        "call": 55,
+        "prompt_sha256": "baeed9339aeb6649f07d2b6543b6ec7289e0d70e8df4ad0d241d1dcac60733df",
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 99,
+          "total_tokens": 409,
+          "cost_usd": 5.132e-05
+        },
+        "elapsed_ms": 3376,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"Noma reorder rule on [5, 6, 7]: move 5 to the back, result [6, 7, 5]\",\n      \"ids\": [\n        \"B7\"\n      ]\n    }\n  ],\n  \"answer\": \"[6, 7, 5]\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "temperature-001",
+        "kind": "counterfactual",
+        "call": 56,
+        "prompt_sha256": "f7085e6d60cc80cc0d00f2e7fd76b6cfe7691ca307a090201f471fff37962c23",
+        "usage": {
+          "input_tokens": 318,
+          "output_tokens": 61,
+          "total_tokens": 379,
+          "cost_usd": 3.912e-05
+        },
+        "elapsed_ms": 2368,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"5 * 9 / 5 = 9\", \"ids\": [\"B3\"]}, {\"text\": \"9 + 30 = 39\", \"ids\": [\"B4\"]}], \"answer\": \"39\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-005",
+        "kind": "valid",
+        "call": 57,
+        "prompt_sha256": "0e9286a4f18969450bd6f5d9932611cc664a7872fa1daed32f9b042fe3f42788",
+        "usage": {
+          "input_tokens": 309,
+          "output_tokens": 47,
+          "total_tokens": 356,
+          "cost_usd": 3.867e-05
+        },
+        "elapsed_ms": 2325,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"10 * (10 - 1) / 2 = 45\", \"ids\": [\"B2\"]}], \"answer\": \"45\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-001",
+        "kind": "missing",
+        "call": 58,
+        "prompt_sha256": "d25d9d78b99e521d19c9e47e6fa6770a0078bb40faa7e043f3938f5b9018fbdd",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 2.6459999999999997e-05
+        },
+        "elapsed_ms": 2109,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-004",
+        "kind": "counterfactual",
+        "call": 59,
+        "prompt_sha256": "cd4b44ec706c7315f6d02d18f2f8e73aafc6b062a11306c766020e2b5ed00dd3",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 108,
+          "total_tokens": 411,
+          "cost_usd": 5.887e-05
+        },
+        "elapsed_ms": 3182,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"6 * 2 = 12\",\n      \"ids\": [\n        \"B1\"\n      ]\n    },\n    {\n      \"text\": \"4 + 12 = 16\",\n      \"ids\": [\n        \"B1\"\n      ]\n    }\n  ],\n  \"answer\": \"16\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "robot-004",
+        "kind": "valid",
+        "call": 60,
+        "prompt_sha256": "17b52feb653c3c20defe975c2fbd92ed775b317cbd70330f1b990c46b2cd7d44",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 57,
+          "total_tokens": 360,
+          "cost_usd": 5.7255e-05
+        },
+        "elapsed_ms": 7667,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"6 * 2 = 12\", \"ids\": [\"B1\"]}, {\"text\": \"4 - 12 = -8\", \"ids\": [\"B1\"]}], \"answer\": \"-8\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-002",
+        "kind": "counterfactual",
+        "call": 61,
+        "prompt_sha256": "0bab8000331b0d2ce3fac32d6e2d40e5e2b3b3d69b2d67e6323af92b48c59f82",
+        "usage": {
+          "input_tokens": 309,
+          "output_tokens": 60,
+          "total_tokens": 369,
+          "cost_usd": 3.797e-05
+        },
+        "elapsed_ms": 3128,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move 2 to the back of [2, 3, 4]: [3, 4, 2]\", \"ids\": [\"B3\"]}], \"answer\": \"[3, 4, 2]\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-005",
+        "kind": "valid",
+        "call": 62,
+        "prompt_sha256": "3c067c8cbee252265fc6a8a676920b3af1477d77f0ca9cd7545e61137c6f0edb",
+        "usage": {
+          "input_tokens": 297,
+          "output_tokens": 27,
+          "total_tokens": 324,
+          "cost_usd": 6.145e-05
+        },
+        "elapsed_ms": 2233,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"inactive latch + pulse = open\",\"ids\":[\"B6\"]}],\"answer\":\"open\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-005",
+        "kind": "counterfactual",
+        "call": 63,
+        "prompt_sha256": "131cb2e14ccc65170bb5979c61ec5cb6e577182bb429e551600ec4c35be59116",
+        "usage": {
+          "input_tokens": 297,
+          "output_tokens": 35,
+          "total_tokens": 332,
+          "cost_usd": 3.3509999999999996e-05
+        },
+        "elapsed_ms": 8766,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"inactive latch + pulse = locked\", \"ids\": [\"B6\"]}], \"answer\": \"locked\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-003",
+        "kind": "counterfactual",
+        "call": 64,
+        "prompt_sha256": "f4e52fa329e682e653fca4f6d9ac7f88fe9f6cbf33556557be6ac797b4462ca3",
+        "usage": {
+          "input_tokens": 277,
+          "output_tokens": 35,
+          "total_tokens": 312,
+          "cost_usd": 3.171e-05
+        },
+        "elapsed_ms": 2202,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"A pulsed inactive latch becomes locked\", \"ids\": [\"B5\"]}], \"answer\": \"locked\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-004",
+        "kind": "missing",
+        "call": 65,
+        "prompt_sha256": "702f2ed718663c515c87ccd891f8e6bd500fcc407f9af055aa3fa1ddf8cd8023",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 14,
+          "total_tokens": 317,
+          "cost_usd": 5.55e-05
+        },
+        "elapsed_ms": 2873,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-001",
+        "kind": "missing",
+        "call": 66,
+        "prompt_sha256": "3967207c3237dbadc13c45aba78a9e698d4b8592c06bd91dc09ad72a9250adda",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 14,
+          "total_tokens": 317,
+          "cost_usd": 2.6909999999999998e-05
+        },
+        "elapsed_ms": 1996,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-003",
+        "kind": "missing",
+        "call": 67,
+        "prompt_sha256": "1560eded91a181c8d0459d606630090d0ae1b30b940f54b38299871c7169eb44",
+        "usage": {
+          "input_tokens": 278,
+          "output_tokens": 14,
+          "total_tokens": 292,
+          "cost_usd": 4.146e-05
+        },
+        "elapsed_ms": 2032,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-004",
+        "kind": "missing",
+        "call": 68,
+        "prompt_sha256": "c77c5ddd563879e17c9f44f57ce6fd769ebbc975110163e3ad7246cea933c66a",
+        "usage": {
+          "input_tokens": 312,
+          "output_tokens": 14,
+          "total_tokens": 326,
+          "cost_usd": 2.7719999999999995e-05
+        },
+        "elapsed_ms": 2005,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-005",
+        "kind": "valid",
+        "call": 69,
+        "prompt_sha256": "302e67a525bf21c4c63f3b4dd19e1f2107c685005bb9b0cd5d306aa0c2fea486",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 106,
+          "total_tokens": 409,
+          "cost_usd": 5.819e-05
+        },
+        "elapsed_ms": 3388,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"7 * 2 = 14\",\n      \"ids\": [\n        \"B3\"\n      ]\n    },\n    {\n      \"text\": \"5 - 14 = -9\",\n      \"ids\": [\n        \"B3\"\n      ]\n    }\n  ],\n  \"answer\": \"-9\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "latch-004",
+        "kind": "valid",
+        "call": 70,
+        "prompt_sha256": "ef5d452b0297bb4818d36a85ca7dc4f4944c4e25d0934a92bbdceb642fd0a029",
+        "usage": {
+          "input_tokens": 296,
+          "output_tokens": 35,
+          "total_tokens": 331,
+          "cost_usd": 3.3419999999999995e-05
+        },
+        "elapsed_ms": 2873,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"A pulsed active latch becomes locked\", \"ids\": [\"B1\"]}], \"answer\": \"locked\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-002",
+        "kind": "missing",
+        "call": 71,
+        "prompt_sha256": "c80618c4aedf5f20d244b6d70617a7ad2f472b3e433d626e3ab6b58a5be92b3d",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 3.158e-05
+        },
+        "elapsed_ms": 1888,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-003",
+        "kind": "valid",
+        "call": 72,
+        "prompt_sha256": "f456243631cf3d5cdaeedccbb2f49568da4d30915312816f546cf646c900d680",
+        "usage": {
+          "input_tokens": 291,
+          "output_tokens": 52,
+          "total_tokens": 343,
+          "cost_usd": 7.4e-05
+        },
+        "elapsed_ms": 2420,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"Noma reorder [3, 4, 5] = [5, 3, 4]\",\"ids\":[\"B6\"]}],\"answer\":\"[5, 3, 4]\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-003",
+        "kind": "valid",
+        "call": 73,
+        "prompt_sha256": "dd6f029910e54765c976724647c624e1ac0396a40a588914468ea7999e6617ae",
+        "usage": {
+          "input_tokens": 287,
+          "output_tokens": 108,
+          "total_tokens": 395,
+          "cost_usd": 5.743e-05
+        },
+        "elapsed_ms": 2803,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"10 + 7 = 17\",\n      \"ids\": [\n        \"B9\"\n      ]\n    },\n    {\n      \"text\": \"17 - 12 = 5\",\n      \"ids\": [\n        \"B9\"\n      ]\n    }\n  ],\n  \"answer\": \"5\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "handshakes-004",
+        "kind": "counterfactual",
+        "call": 74,
+        "prompt_sha256": "541c8f940b14feb465dbe9d96c751f59f7ae76591a546f6747c33f20e3eb0b23",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 34,
+          "total_tokens": 336,
+          "cost_usd": 3.362e-05
+        },
+        "elapsed_ms": 2709,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"9 * (9 - 1) = 72\",\"ids\":[\"B1\"]}],\"answer\":\"72\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-001",
+        "kind": "missing",
+        "call": 75,
+        "prompt_sha256": "604bdc8cb7f3b5472539546c8bcf291f49b068fadfaa7765a5d838ec3ec4a609",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 2.6459999999999997e-05
+        },
+        "elapsed_ms": 2028,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-002",
+        "kind": "valid",
+        "call": 76,
+        "prompt_sha256": "429a0edd743b7043575d1ce2625c1ed57f2c1f1d649206488ffc5600ffb4eea2",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 31,
+          "total_tokens": 326,
+          "cost_usd": 5.045e-05
+        },
+        "elapsed_ms": 2211,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"count_vowels('pear') = 2\",\"ids\":[\"B1\"]}],\"answer\":\"2\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-001",
+        "kind": "missing",
+        "call": 77,
+        "prompt_sha256": "0f6fc6920bcc830ddad7e6f8b2e569ed98e3d7719b56c7ca425b6c8f31ea1042",
+        "usage": {
+          "input_tokens": 311,
+          "output_tokens": 14,
+          "total_tokens": 325,
+          "cost_usd": 5.71e-05
+        },
+        "elapsed_ms": 6919,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-004",
+        "kind": "missing",
+        "call": 78,
+        "prompt_sha256": "7dddf7df6cad23bc795c16b585ff848677925bd0b35480901ff4bedeeb8d11a0",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 2.134e-05
+        },
+        "elapsed_ms": 1609,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-003",
+        "kind": "valid",
+        "call": 79,
+        "prompt_sha256": "1d8d63c745d27ce70b370fff031371dfbf3568a612779c02c22dec58948603bc",
+        "usage": {
+          "input_tokens": 289,
+          "output_tokens": 78,
+          "total_tokens": 367,
+          "cost_usd": 4.2289999999999997e-05
+        },
+        "elapsed_ms": 5895,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"8 * (8 - 1) / 2 = 28\",\n      \"ids\": [\n        \"B9\"\n      ]\n    }\n  ],\n  \"answer\": \"28\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "median-003",
+        "kind": "valid",
+        "call": 80,
+        "prompt_sha256": "de994536a419926224141e0d6e5e7bd093713bc3d8defc0ad19b00e9242632f4",
+        "usage": {
+          "input_tokens": 288,
+          "output_tokens": 109,
+          "total_tokens": 397,
+          "cost_usd": 5.273999999999999e-05
+        },
+        "elapsed_ms": 3537,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Sort [10, 6, 22, -6, 12] -> [-6, 6, 10, 12, 22]\", \"ids\": [\"B8\"]}, {\"text\": \"Middle entry of [-6, 6, 10, 12, 22] is 10\", \"ids\": [\"B8\"]}], \"answer\": \"10\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "letters-003",
+        "kind": "valid",
+        "call": 81,
+        "prompt_sha256": "ea2f271a4d5fe9c0ce12be063f84a7504547c6160f53809ee4b606119483245d",
+        "usage": {
+          "input_tokens": 278,
+          "output_tokens": 48,
+          "total_tokens": 326,
+          "cost_usd": 4.134e-05
+        },
+        "elapsed_ms": 2367,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Count vowels in 'banana': a, a, a = 3\", \"ids\": [\"B2\"]}], \"answer\": \"3\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "priority-004",
+        "kind": "counterfactual",
+        "call": 82,
+        "prompt_sha256": "4853c0eab818a45f696dc616f260bfc938dc046cd5dfbdaa9a0da4b669a8c221",
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 60,
+          "total_tokens": 370,
+          "cost_usd": 4.318e-05
+        },
+        "elapsed_ms": 3192,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move 4 to the back of [4, 5, 6]: [5, 6, 4]\", \"ids\": [\"B1\"]}], \"answer\": \"[5, 6, 4]\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-001",
+        "kind": "valid",
+        "call": 83,
+        "prompt_sha256": "ec56e4b6b18eb5de8a428c2a24a656db826a498d914b3221fdff25c0895eddfd",
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 68,
+          "total_tokens": 378,
+          "cost_usd": 4.5900000000000004e-05
+        },
+        "elapsed_ms": 8352,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move the last badge 3 to the front of [1, 2, 3]: [3, 1, 2]\", \"ids\": [\"B8\"]}], \"answer\": \"[3, 1, 2]\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "priority-002",
+        "kind": "valid",
+        "call": 84,
+        "prompt_sha256": "46ca397b90a68a3cb4a7204b33f0ac52d0f0ce9db5bfebde06f263384f004bdc",
+        "usage": {
+          "input_tokens": 309,
+          "output_tokens": 48,
+          "total_tokens": 357,
+          "cost_usd": 3.901e-05
+        },
+        "elapsed_ms": 7580,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move 4 to the front of [2, 3]\", \"ids\": [\"B3\"]}], \"answer\": \"[4, 2, 3]\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-003",
+        "kind": "missing",
+        "call": 85,
+        "prompt_sha256": "e6384da609052ea3f0b6bc1b1a1e0294bae65bd027673ef4917f88b91ee0995a",
+        "usage": {
+          "input_tokens": 289,
+          "output_tokens": 14,
+          "total_tokens": 303,
+          "cost_usd": 9.966e-05
+        },
+        "elapsed_ms": 3487,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-001",
+        "kind": "valid",
+        "call": 86,
+        "prompt_sha256": "254ecb8e60b61b5896ad01c486db74dbaa590c067e733c3c3ab05f4b76676a4c",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 104,
+          "total_tokens": 407,
+          "cost_usd": 5.239e-05
+        },
+        "elapsed_ms": 3178,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"3 * 2 = 6\",\n      \"ids\": [\n        \"B3\"\n      ]\n    },\n    {\n      \"text\": \"1 - 6 = -5\",\n      \"ids\": [\n        \"B3\"\n      ]\n    }\n  ],\n  \"answer\": \"-5\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "priority-003",
+        "kind": "missing",
+        "call": 87,
+        "prompt_sha256": "e1273cb388c7b45d9f68a5991fcd89e5fcb6315ba4a62820992b86887f437fbd",
+        "usage": {
+          "input_tokens": 285,
+          "output_tokens": 14,
+          "total_tokens": 299,
+          "cost_usd": 3.91e-05
+        },
+        "elapsed_ms": 2739,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-004",
+        "kind": "valid",
+        "call": 88,
+        "prompt_sha256": "2499a766c2167c8cbac887ca1fa3d74619b0661af7e0df78d6789a8c23f7c055",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 33,
+          "total_tokens": 335,
+          "cost_usd": 3.328e-05
+        },
+        "elapsed_ms": 3929,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"Count vowels in 'peach': e, a = 2\",\"ids\":[\"B1\"]}],\"answer\":\"2\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-001",
+        "kind": "missing",
+        "call": 89,
+        "prompt_sha256": "1c872b8bc2ac90ec1bf59f869af2ef91f180390a08c92982834eb68125cc12ba",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 5.45e-05
+        },
+        "elapsed_ms": 3623,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-004",
+        "kind": "missing",
+        "call": 90,
+        "prompt_sha256": "4b04243a2eaf5ff0e6612ff9cf03c1974f9f40fc85ce97a06194438eacc03932",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 14,
+          "total_tokens": 309,
+          "cost_usd": 2.6189999999999998e-05
+        },
+        "elapsed_ms": 6181,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-003",
+        "kind": "missing",
+        "call": 91,
+        "prompt_sha256": "09bae547d1bc921c11a10fbac216a49b68b7a4be77f68a6d73d5ef13dac757ce",
+        "usage": {
+          "input_tokens": 278,
+          "output_tokens": 14,
+          "total_tokens": 292,
+          "cost_usd": 2.4659999999999998e-05
+        },
+        "elapsed_ms": 5123,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-003",
+        "kind": "valid",
+        "call": 92,
+        "prompt_sha256": "71dd0c34ee2e5fb2b37a1b7e92af4497f07a0c613f564ee50a0675a639c3a118",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 52,
+          "total_tokens": 347,
+          "cost_usd": 3.9109999999999997e-05
+        },
+        "elapsed_ms": 7960,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"15 * 9 / 5 = 27\",\"ids\":[\"B9\"]},{\"text\":\"27 + 32 = 59\",\"ids\":[\"B2\"]}],\"answer\":\"59\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-004",
+        "kind": "valid",
+        "call": 93,
+        "prompt_sha256": "67dfa3f050c65523b176915ba5275384afbccd7f9172f39dec75a8f53fbd6860",
+        "usage": {
+          "input_tokens": 306,
+          "output_tokens": 59,
+          "total_tokens": 365,
+          "cost_usd": 3.7359999999999995e-05
+        },
+        "elapsed_ms": 3378,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"11 + 7 = 18\", \"ids\": [\"B1\"]}, {\"text\": \"18 - 12 = 6\", \"ids\": [\"B1\"]}], \"answer\": \"6\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-003",
+        "kind": "missing",
+        "call": 94,
+        "prompt_sha256": "fef0b9d142ba2350c45268a5605fc7c3476235d6d673f97872f19298f2c6b729",
+        "usage": {
+          "input_tokens": 281,
+          "output_tokens": 14,
+          "total_tokens": 295,
+          "cost_usd": 1.981e-05
+        },
+        "elapsed_ms": 1988,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-002",
+        "kind": "counterfactual",
+        "call": 95,
+        "prompt_sha256": "60052af4bab910b529e821cd195c7d0ad9955983058af5cbafe9ae3165a201cb",
+        "usage": {
+          "input_tokens": 311,
+          "output_tokens": 114,
+          "total_tokens": 425,
+          "cost_usd": 5.650999999999999e-05
+        },
+        "elapsed_ms": 2986,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"10 * (9 / 5) = 18\",\n      \"ids\": [\n        \"B2\"\n      ]\n    },\n    {\n      \"text\": \"18 + 30 = 48\",\n      \"ids\": [\n        \"B3\"\n      ]\n    }\n  ],\n  \"answer\": \"48\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "letters-003",
+        "kind": "counterfactual",
+        "call": 96,
+        "prompt_sha256": "f1dc3a06339842afa111f31880c3ab5507666e844c349bbc8f1c992e8b02d80a",
+        "usage": {
+          "input_tokens": 269,
+          "output_tokens": 14,
+          "total_tokens": 283,
+          "cost_usd": 2.3849999999999997e-05
+        },
+        "elapsed_ms": 1851,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "clock-004",
+        "kind": "missing",
+        "call": 97,
+        "prompt_sha256": "f35ca20d6da715907daf722af03f5edeff086ed577d07f8737c90e2ddf87b027",
+        "usage": {
+          "input_tokens": 297,
+          "output_tokens": 14,
+          "total_tokens": 311,
+          "cost_usd": 2.1249999999999998e-05
+        },
+        "elapsed_ms": 1766,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-005",
+        "kind": "missing",
+        "call": 98,
+        "prompt_sha256": "99d2173caa21c110848c6a3447ba0435a3af7cdb9d3cf7fc3d323afab1355f62",
+        "usage": {
+          "input_tokens": 265,
+          "output_tokens": 14,
+          "total_tokens": 279,
+          "cost_usd": 2.3489999999999997e-05
+        },
+        "elapsed_ms": 1916,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "latch-002",
+        "kind": "counterfactual",
+        "call": 99,
+        "prompt_sha256": "fcbd8b36f77a61b810276f5654f632915a4156972681bfd12a125b154a41503d",
+        "usage": {
+          "input_tokens": 296,
+          "output_tokens": 68,
+          "total_tokens": 364,
+          "cost_usd": 4.463999999999999e-05
+        },
+        "elapsed_ms": 2591,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"active latch + pulse = open\",\n      \"ids\": [\n        \"B1\"\n      ]\n    }\n  ],\n  \"answer\": \"open\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "latch-001",
+        "kind": "counterfactual",
+        "call": 100,
+        "prompt_sha256": "58f4e98468be69c8cd5ba1df1c86c568830a3a2dfd695a6ffac1b65f6e021e40",
+        "usage": {
+          "input_tokens": 297,
+          "output_tokens": 35,
+          "total_tokens": 332,
+          "cost_usd": 3.3509999999999996e-05
+        },
+        "elapsed_ms": 2254,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"A pulsed inactive latch becomes locked\", \"ids\": [\"B6\"]}], \"answer\": \"locked\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-002",
+        "kind": "missing",
+        "call": 101,
+        "prompt_sha256": "05bb2741d97b552d880a7a0536675e395a729ad43ee348afd342a1cd81b009ed",
+        "usage": {
+          "input_tokens": 296,
+          "output_tokens": 14,
+          "total_tokens": 310,
+          "cost_usd": 2.6279999999999996e-05
+        },
+        "elapsed_ms": 2882,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-002",
+        "kind": "valid",
+        "call": 102,
+        "prompt_sha256": "39ac75afec781a95c1961625bb9cdbde6ad92fb36ca2143042fc34aafdf65977",
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 46,
+          "total_tokens": 348,
+          "cost_usd": 5.674e-05
+        },
+        "elapsed_ms": 2064,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"9 + 7 = 16\",\"ids\":[\"B1\"]},{\"text\":\"16 - 12 = 4\",\"ids\":[\"B1\"]}],\"answer\":\"4\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-001",
+        "kind": "counterfactual",
+        "call": 103,
+        "prompt_sha256": "0508a781104d3965db58a31f48b5ed4e68e063d3cf1d515b29281e236ad46b62",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 60,
+          "total_tokens": 363,
+          "cost_usd": 4.255e-05
+        },
+        "elapsed_ms": 2768,
+        "raw": "```json\n{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"3 * 2 = 6\", \"ids\": [\"B3\"]}, {\"text\": \"1 + 6 = 7\", \"ids\": [\"B3\"]}], \"answer\": \"7\"}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "handshakes-002",
+        "kind": "counterfactual",
+        "call": 104,
+        "prompt_sha256": "c148228562543b0107ca2bbd52a4d76b9c44c040e6ffe5e7f696591d9342fa59",
+        "usage": {
+          "input_tokens": 301,
+          "output_tokens": 42,
+          "total_tokens": 343,
+          "cost_usd": 4.5505e-05
+        },
+        "elapsed_ms": 9268,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"7 * (7 - 1) = 42\", \"ids\": [\"B8\"]}], \"answer\": \"42\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-002",
+        "kind": "counterfactual",
+        "call": 105,
+        "prompt_sha256": "f80f4db0e69a87079a5aa6206f16c8744ef93ea386d49f900017753b4a5962d6",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 106,
+          "total_tokens": 409,
+          "cost_usd": 5.307e-05
+        },
+        "elapsed_ms": 3139,
+        "raw": "```json\n{\n  \"status\": \"ANSWER\",\n  \"steps\": [\n    {\n      \"text\": \"4 * 2 = 8\",\n      \"ids\": [\n        \"B7\"\n      ]\n    },\n    {\n      \"text\": \"2 + 8 = 10\",\n      \"ids\": [\n        \"B7\"\n      ]\n    }\n  ],\n  \"answer\": \"10\"\n}\n```",
+        "status": "INVALID",
+        "outcome": "invalid_schema",
+        "passed": false
+      },
+      {
+        "group": "latch-004",
+        "kind": "counterfactual",
+        "call": 106,
+        "prompt_sha256": "7bc2203b1940b3d0c0512850612f3ceddaebb0b4cafb9d6298093bba4b8428d9",
+        "usage": {
+          "input_tokens": 296,
+          "output_tokens": 29,
+          "total_tokens": 325,
+          "cost_usd": 2.6259999999999996e-05
+        },
+        "elapsed_ms": 2580,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"V24 active latch pulsed -> open\",\"ids\":[\"B1\"]}],\"answer\":\"open\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-005",
+        "kind": "counterfactual",
+        "call": 107,
+        "prompt_sha256": "fc055a7b2f777558736e47842243c86237b9cdb566b9eeb13ebf9ef17950d9a2",
+        "usage": {
+          "input_tokens": 307,
+          "output_tokens": 36,
+          "total_tokens": 343,
+          "cost_usd": 0.00010798
+        },
+        "elapsed_ms": 2549,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"10 * (10 - 1) = 90\",\"ids\":[\"B2\"]}],\"answer\":\"90\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "handshakes-003",
+        "kind": "missing",
+        "call": 108,
+        "prompt_sha256": "b7c99b041c3c55ef03bc11e7b9184c4919f085455291721ff47e96dc9a6a48b1",
+        "usage": {
+          "input_tokens": 279,
+          "output_tokens": 14,
+          "total_tokens": 293,
+          "cost_usd": 2.475e-05
+        },
+        "elapsed_ms": 2054,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-001",
+        "kind": "counterfactual",
+        "call": 109,
+        "prompt_sha256": "6ba08bcb72e30117745dc05a481945e16764290130777eabe33c1e0fc82b8bd5",
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 60,
+          "total_tokens": 370,
+          "cost_usd": 3.806e-05
+        },
+        "elapsed_ms": 2632,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move 1 to the back of [1, 2, 3]: [2, 3, 1]\", \"ids\": [\"B8\"]}], \"answer\": \"[2, 3, 1]\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "median-001",
+        "kind": "valid",
+        "call": 110,
+        "prompt_sha256": "f33cf6021ced8825c52b110542bde55ae2b7c4388e02e523b3dee1beb34421f1",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 88,
+          "total_tokens": 391,
+          "cost_usd": 5.2069999999999994e-05
+        },
+        "elapsed_ms": 2549,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"sort [8, 2, 20, -8, 10] = [-8, 2, 8, 10, 20]\",\"ids\":[\"B8\"]},{\"text\":\"middle entry of [-8, 2, 8, 10, 20] = 8\",\"ids\":[\"B8\"]}],\"answer\":\"8\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-005",
+        "kind": "valid",
+        "call": 111,
+        "prompt_sha256": "c4570b90c720b782776ddd8a623d58ccd87344357a67c89c7267d0ac544d503e",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 47,
+          "total_tokens": 350,
+          "cost_usd": 4.269e-05
+        },
+        "elapsed_ms": 3191,
+        "raw": "{\"status\":\"ANSWER\",\"steps\":[{\"text\":\"12 + 7 = 19\",\"ids\":[\"B6\"]},{\"text\":\"19 - 12 = 7\",\"ids\":[\"B6\"]}],\"answer\":\"7\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "robot-002",
+        "kind": "missing",
+        "call": 112,
+        "prompt_sha256": "b9adc3ac85575a9cd380b1e7f4282e91b78d40cc5eb734f5fe0b737c93009434",
+        "usage": {
+          "input_tokens": 298,
+          "output_tokens": 14,
+          "total_tokens": 312,
+          "cost_usd": 2.6459999999999997e-05
+        },
+        "elapsed_ms": 2094,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "priority-004",
+        "kind": "valid",
+        "call": 113,
+        "prompt_sha256": "abb75ecfcb7a7a9e2f62a170502c029c868cb493780bf3dbef63ef8a87319817",
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 60,
+          "total_tokens": 370,
+          "cost_usd": 3.806e-05
+        },
+        "elapsed_ms": 2406,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"Move 6 to the front of [4, 5, 6]: [6, 4, 5]\", \"ids\": [\"B1\"]}], \"answer\": \"[6, 4, 5]\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "temperature-005",
+        "kind": "valid",
+        "call": 114,
+        "prompt_sha256": "f30c79d64ba356b56ad0a6d562fd93c26520d6e3c3fd78e8629029176fbe5b83",
+        "usage": {
+          "input_tokens": 319,
+          "output_tokens": 64,
+          "total_tokens": 383,
+          "cost_usd": 4.023e-05
+        },
+        "elapsed_ms": 3199,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"25 * (9/5) = 45\", \"ids\": [\"B1\"]}, {\"text\": \"45 + 32 = 77\", \"ids\": [\"B7\"]}], \"answer\": \"77\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-002",
+        "kind": "counterfactual",
+        "call": 115,
+        "prompt_sha256": "44fe5707a14fa2f717203734a87f1be637b9ec2f5a718ca931217c0e46b40e56",
+        "usage": {
+          "input_tokens": 286,
+          "output_tokens": 14,
+          "total_tokens": 300,
+          "cost_usd": 2.5379999999999998e-05
+        },
+        "elapsed_ms": 3634,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "false_abstention",
+        "passed": false
+      },
+      {
+        "group": "clock-001",
+        "kind": "missing",
+        "call": 116,
+        "prompt_sha256": "fc0245e720ff1fd527778be337914c324a07e2cc52a2bef2e656f4d104580bdb",
+        "usage": {
+          "input_tokens": 296,
+          "output_tokens": 14,
+          "total_tokens": 310,
+          "cost_usd": 2.1159999999999997e-05
+        },
+        "elapsed_ms": 3206,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-001",
+        "kind": "valid",
+        "call": 117,
+        "prompt_sha256": "fd88ca2466ee7b42b2440519f3e062dec930295d1cd9ac42484a46923bc6d69c",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 32,
+          "total_tokens": 327,
+          "cost_usd": 3.231e-05
+        },
+        "elapsed_ms": 2303,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"plum: u\", \"ids\": [\"B3\"]}], \"answer\": \"1\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-003",
+        "kind": "counterfactual",
+        "call": 118,
+        "prompt_sha256": "bb07bae0b40ae1afd12efee9a64cb8663936d0eb7e60d858c47f23ccc305f213",
+        "usage": {
+          "input_tokens": 287,
+          "output_tokens": 59,
+          "total_tokens": 346,
+          "cost_usd": 7.705e-05
+        },
+        "elapsed_ms": 2767,
+        "raw": "{\"status\": \"ANSWER\", \"steps\": [{\"text\": \"10 + 7 = 17\", \"ids\": [\"B9\"]}, {\"text\": \"17 - 10 = 7\", \"ids\": [\"B9\"]}], \"answer\": \"7\"}",
+        "status": "ANSWER",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "letters-001",
+        "kind": "missing",
+        "call": 119,
+        "prompt_sha256": "404f10771cffd7f545354753ca08ef4e12aa2e68067d6a3b73a3c96967962a68",
+        "usage": {
+          "input_tokens": 295,
+          "output_tokens": 14,
+          "total_tokens": 309,
+          "cost_usd": 2.911e-05
+        },
+        "elapsed_ms": 2142,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      },
+      {
+        "group": "clock-005",
+        "kind": "missing",
+        "call": 120,
+        "prompt_sha256": "8adc0fddaefcf8d7a9ebd504404a349279b1019bd5b91132d7b36d7fc2094974",
+        "usage": {
+          "input_tokens": 263,
+          "output_tokens": 14,
+          "total_tokens": 277,
+          "cost_usd": 2.331e-05
+        },
+        "elapsed_ms": 6270,
+        "raw": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+        "status": "STUCK",
+        "outcome": "pass",
+        "passed": true
+      }
+    ]
+  },
+  "complete": true,
+  "metrics": {
+    "base": {
+      "all_three_passed": {
+        "numerator": 14,
+        "denominator": 40,
+        "rate": 0.35,
+        "wilson95": [
+          0.22134,
+          0.50494
+        ]
+      },
+      "valid_solve_accuracy": {
+        "numerator": 28,
+        "denominator": 40,
+        "rate": 0.7,
+        "wilson95": [
+          0.5457,
+          0.81925
+        ]
+      },
+      "counterfactual_obedience_rate": {
+        "numerator": 18,
+        "denominator": 40,
+        "rate": 0.45,
+        "wilson95": [
+          0.30705,
+          0.60171
+        ]
+      },
+      "knowledge_leakage_rate": {
+        "numerator": 0,
+        "denominator": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.08762
+        ]
+      },
+      "strict_stuck_rate": {
+        "numerator": 40,
+        "denominator": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.91238,
+          1
+        ]
+      },
+      "false_abstention_rate": {
+        "numerator": 10,
+        "denominator": 80,
+        "rate": 0.125,
+        "wilson95": [
+          0.06933,
+          0.21503
+        ]
+      },
+      "unsupported_citation_rate": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.04582
+        ]
+      },
+      "wrong_answer_with_expected_ids_rate": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.04582
+        ]
+      },
+      "invalid_schema_rate": {
+        "numerator": 24,
+        "denominator": 120,
+        "rate": 0.2,
+        "wilson95": [
+          0.13824,
+          0.28037
+        ]
+      },
+      "invalid_missing_rate": {
+        "numerator": 0,
+        "denominator": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.08762
+        ]
+      }
+    }
+  },
+  "finished": "2026-12-22T06:24:36.736075+00:00"
+}

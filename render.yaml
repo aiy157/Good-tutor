@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: blankslate
+    runtime: docker
+    plan: free
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: MOCK_MODE
+        value: "true"
+      - key: LIVE_ADAPTION_MODE
+        value: "false"
+      - key: LIVE_MAX_CALLS
+        value: "60"
+      - key: LIVE_REQUESTS_PER_MINUTE
+        value: "8"

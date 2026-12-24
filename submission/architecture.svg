@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 826" width="1280" height="826" role="img" aria-labelledby="title desc">
+  <title id="title">BlankSlate live lesson architecture</title>
+  <desc id="desc">A learner confirms an extracted rule. Filo receives only the question and confirmed operations in two fresh model calls. Python checks the answers and citations before a model audits the steps. The learner revises the rule and practices independently. An optional notes reviewer runs separately.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #10244c }
+      .cap { font-weight: 700; font-size: 16px; letter-spacing: 1.2px }
+      .heading { font-weight: 700; font-size: 26px; letter-spacing: -.6px }
+      .body { font-size: 20px; fill: #384f73 }
+      .small { font-size: 18px; fill: #384f73 }
+      .blue { fill: #254bdd }
+      .teal { fill: #006d59 }
+      .white { fill: #fff }
+      .card { fill: #fff; stroke: #c9d7ee; stroke-width: 1.5 }
+      .ai { fill: #eff3ff; stroke: #9fb3ff; stroke-width: 1.5 }
+      .link { fill: none; stroke: #254bdd; stroke-width: 3; marker-end: url(#arrow) }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#254bdd"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="826" rx="24" fill="#f7f9ff"/>
+  <path d="M48 39h22l10 10v32H48Z M70 39v11h10" stroke="#254bdd" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="95" y="70" font-size="30" font-weight="700">BlankSlate</text>
+  <text x="1230" y="65" class="cap blue" text-anchor="end">LIVE ADAPTION  /  GUIDED LESSON</text>
+  <text x="46" y="133" font-size="40" font-weight="700" letter-spacing="-1">How Filo gets 70 when the answer is 65</text>
+  <text x="48" y="173" class="body">React + TypeScript in the browser   •   FastAPI + Pydantic on the server   •   Blue panels use Adaption</text>
+
+  <g transform="translate(48 207)">
+    <rect width="358" height="187" rx="17" class="card"/>
+    <text x="23" y="36" class="cap">01  /  LEARNER</text>
+    <text x="23" y="75" class="heading">Teach a rule</text>
+    <text x="23" y="114" class="body">“Add both class averages,</text>
+    <text x="23" y="143" class="body">then divide by two.”</text>
+    <path d="M72 152h125" stroke="#da443a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M412 301H453" class="link"/>
+  <g transform="translate(461 207)">
+    <rect width="358" height="187" rx="17" class="ai"/>
+    <text x="23" y="36" class="cap blue">02  /  EXTRACTOR</text>
+    <text x="23" y="75" class="heading">Confirm the operations</text>
+    <text x="23" y="109" class="body">B1  Add the means.</text>
+    <text x="23" y="137" class="body">B2  Divide the sum by two.</text>
+    <text x="23" y="166" class="small">The learner checks the quotes.</text>
+  </g>
+  <path d="M825 301H866" class="link"/>
+  <g transform="translate(874 207)">
+    <rect width="358" height="187" rx="17" class="ai"/>
+    <text x="23" y="36" class="cap blue">03  /  AI STUDENT × 2</text>
+    <text x="23" y="75" class="heading">Test two class sizes</text>
+    <text x="23" y="110" class="body">10 and 10 students</text>
+    <text x="329" y="110" class="body" text-anchor="end" font-weight="700">70</text>
+    <text x="23" y="138" class="body">10 and 30 students</text>
+    <text x="329" y="138" class="body" text-anchor="end" font-weight="700">70</text>
+    <text x="23" y="166" class="small">Each call gets the same rules.</text>
+  </g>
+  <path d="M1053 400V458" class="link"/>
+  <rect x="48" y="410" width="771" height="40" rx="12" fill="#10244c"/>
+  <text x="69" y="436" class="white" font-weight="600" font-size="18">Student input</text>
+  <text x="210" y="436" class="white" font-size="18">Public question + confirmed rule IDs and statements only</text>
+
+  <g transform="translate(874 466)">
+    <rect width="358" height="187" rx="17" fill="#e8f8f2" stroke="#a6dac7" stroke-width="1.5"/>
+    <text x="23" y="36" class="cap teal">04  /  PYTHON VERIFIER</text>
+    <text x="23" y="75" class="heading">Check both answers</text>
+    <text x="23" y="109" class="body">Replay the rule and check IDs.</text>
+    <text x="23" y="137" class="body">Solve the changed case.</text>
+    <text x="23" y="166" class="teal" font-size="20" font-weight="700">(10 × 80 + 30 × 60) ÷ 40 = 65</text>
+  </g>
+  <path d="M867 559H827" class="link"/>
+  <g transform="translate(461 466)">
+    <rect width="358" height="187" rx="17" class="ai"/>
+    <text x="23" y="36" class="cap blue">05  /  GRADER</text>
+    <text x="23" y="75" class="heading">Audit the steps</text>
+    <text x="23" y="109" class="body">Did Filo follow the cited rules?</text>
+    <text x="23" y="137" class="body">If the steps fail review,</text>
+    <text x="23" y="165" class="body">withhold the verdict.</text>
+  </g>
+  <path d="M454 559H414" class="link"/>
+  <g transform="translate(48 466)">
+    <rect width="358" height="187" rx="17" class="card"/>
+    <text x="23" y="36" class="cap">06  /  LEARNER</text>
+    <text x="23" y="75" class="heading">Repair and retry</text>
+    <text x="23" y="109" class="body">Trace B2 to “divide by two.”</text>
+    <text x="23" y="137" class="body">Weight by class size. Replay.</text>
+    <text x="23" y="165" class="body">Solve a fresh problem alone.</text>
+  </g>
+  <path d="M48 682H1232" stroke="#c9d7ee" stroke-width="2"/>
+  <rect x="48" y="705" width="1184" height="83" rx="16" class="ai"/>
+  <text x="72" y="740" class="cap blue">SEPARATE REQUEST</text>
+  <text x="72" y="768" font-size="22" font-weight="700">Notes reviewer</text>
+  <path d="M303 722V772" stroke="#9fb3ff" stroke-width="2"/>
+  <text x="332" y="741" class="body">On request, compare a claim with selected text and return quotes or abstain.</text>
+  <text x="332" y="769" class="body">Course files, learner predictions and answer keys stay out of Filo’s input.</text>
+</svg>

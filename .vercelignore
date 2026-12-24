@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+.test-output/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+frontend/dist/
+frontend/tests/
+backend/tests/
+design/
+submission/
+adaption_pipeline/
+HANDOFF.md

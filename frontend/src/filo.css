@@ -1,0 +1,109 @@
+:where(.filo-art) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Each reaction is a short gesture when the state changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .filo-art :is(.filo-wave, .filo-eyes, .filo-pencil, .filo-star, .filo-letter, .filo-question) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .filo-art .filo-wave {
+    transform-origin: left bottom;
+    animation: filo-wave 940ms 140ms ease-in-out;
+  }
+
+  .filo-art .filo-eyes {
+    animation: filo-blink 5.6s 1s ease-in-out infinite;
+  }
+
+  .filo-art .filo-listen .filo-pencil {
+    transform-origin: center 84%;
+    animation: filo-jot 760ms ease;
+  }
+
+  .filo-art .filo-letter {
+    animation: filo-lift 380ms ease-out;
+  }
+
+  .filo-art .filo-question {
+    transform-origin: center bottom;
+    animation: filo-pause 510ms ease;
+  }
+
+  .filo-art .filo-star {
+    animation: filo-shine 590ms ease-out;
+  }
+}
+
+@keyframes filo-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20%,
+  64% {
+    transform: rotate(-19deg);
+  }
+  41%,
+  82% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes filo-blink {
+  0%,
+  45%,
+  49%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes filo-jot {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20%,
+  60% {
+    transform: rotate(14deg);
+  }
+  40%,
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes filo-lift {
+  from {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes filo-pause {
+  from {
+    transform: rotate(-15deg) scale(0.5);
+  }
+  62% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes filo-shine {
+  0% {
+    transform: scale(0.25) rotate(-20deg);
+  }
+  60% {
+    transform: scale(1.13) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}

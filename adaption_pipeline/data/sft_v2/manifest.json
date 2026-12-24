@@ -1,0 +1,93 @@
+{
+  "files": {
+    "final.jsonl": {
+      "bytes": 46750,
+      "empty_stores": 0,
+      "family": {
+        "box_edges": 12,
+        "compass": 12,
+        "geometric_term": 12,
+        "inclusive_days": 12,
+        "mass": 12,
+        "midpoint": 12
+      },
+      "groups": 24,
+      "kind": {
+        "counterfactual": 24,
+        "missing": 24,
+        "valid": 24
+      },
+      "language": {
+        "en": 36,
+        "th": 36
+      },
+      "rows": 72,
+      "sha256": "35d8f77a24f1012e5995dabda6644b11f277ac7a07310abfac9ee42c14e5565f"
+    },
+    "train.csv": {
+      "bytes": 3625688,
+      "empty_stores": 45,
+      "family": {
+        "merge_sort": 216,
+        "minimum": 216,
+        "packing": 216,
+        "penalty": 216,
+        "quiz_percent": 216,
+        "shopping_total": 216,
+        "square": 216,
+        "stack": 216,
+        "tile_cost": 216,
+        "weighted_average": 216
+      },
+      "groups": 720,
+      "kind": {
+        "counterfactual": 720,
+        "missing": 720,
+        "valid": 720
+      },
+      "language": {
+        "en": 1080,
+        "th": 1080
+      },
+      "rows": 2160,
+      "sha256": "f10241a24db53a3a2fe65c8de4bceb0bc4ade356a7bb0bd7f1f7d2cdcf5c2be7"
+    },
+    "validation.jsonl": {
+      "bytes": 142495,
+      "empty_stores": 5,
+      "family": {
+        "merge_sort": 24,
+        "minimum": 24,
+        "packing": 24,
+        "penalty": 24,
+        "quiz_percent": 24,
+        "shopping_total": 24,
+        "square": 24,
+        "stack": 24,
+        "tile_cost": 24,
+        "weighted_average": 24
+      },
+      "groups": 80,
+      "kind": {
+        "counterfactual": 80,
+        "missing": 80,
+        "valid": 80
+      },
+      "language": {
+        "en": 120,
+        "th": 120
+      },
+      "rows": 240,
+      "sha256": "84a6de6ef3f2fe3de771f284a5efaea68b1b7da0fb158a16f3406605f6099f8b"
+    }
+  },
+  "origin": "synthetic",
+  "seed": 24122602,
+  "upload_candidate": "train.csv",
+  "validation_indices": [
+    6,
+    17,
+    28,
+    39
+  ]
+}

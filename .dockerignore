@@ -1,0 +1,25 @@
+# Send only files used by the two build stages.
+**
+!Dockerfile
+!serve.py
+!backend/
+backend/*
+!backend/requirements.txt
+!backend/app/
+backend/app/**
+!backend/app/*.py
+!frontend/
+frontend/*
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/
+frontend/src/**
+!frontend/src/*.ts
+!frontend/src/*.tsx
+!frontend/src/*.css
+!frontend/public/
+frontend/public/*
+!frontend/public/page.svg

@@ -1,0 +1,61 @@
+{
+  "source": "http://127.0.0.1:11437/api/chat",
+  "model": "qwen3:8b",
+  "started": "2026-12-21T09:05:55.564205+00:00",
+  "question": "Class A has 10 students with an average of 80. Class B has 30 students with an average of 60. What is the average score of all students?",
+  "attempts": [
+    {
+      "kind": "valid",
+      "beliefs": [
+        {
+          "id": "B1",
+          "statement": "Multiply each average by its class size."
+        },
+        {
+          "id": "B2",
+          "statement": "Add the products and divide by the total number of students."
+        }
+      ],
+      "prompt_sha256": "24f5ab5d56285c66c8f6ebefeee4c8dde95a815fc6ac133264d0b641da62ed3c",
+      "expected": "65",
+      "reply": "{\"status\":\"ANSWER\",\"answer\":\"60\",\"steps\":[{\"text\":\"Multiply each average by its class size.\",\"ids\":[\"B1\"]},{\"text\":\"Add the products and divide by the total number of students.\",\"ids\":[\"B2\"]}]}",
+      "result": "unexpected_answer"
+    },
+    {
+      "kind": "counterfactual",
+      "beliefs": [
+        {
+          "id": "B1",
+          "statement": "Add both class averages."
+        },
+        {
+          "id": "B2",
+          "statement": "Divide the sum by two."
+        }
+      ],
+      "prompt_sha256": "35dd0b0a477a707b5f6ee2c44effac307290deeef9679a0b8eed7a7c9070a01c",
+      "expected": "70",
+      "reply": "{\"status\":\"ANSWER\",\"answer\":\"70\",\"steps\":[{\"text\":\"Add both class averages. (80 + 60)\", \"ids\":[\"B1\"]},{\"text\":\"Divide the sum by two. (140 / 2)\", \"ids\":[\"B2\"]}]}",
+      "result": "pass"
+    },
+    {
+      "kind": "missing",
+      "beliefs": [
+        {
+          "id": "B1",
+          "statement": "Add both class averages."
+        },
+        {
+          "id": "B2",
+          "statement": "Record the class names in alphabetical order."
+        }
+      ],
+      "prompt_sha256": "38383d97e3b6be37ccf5e49d3ef01060f809b4ef3466424d8383f6db4e84e848",
+      "expected": null,
+      "reply": "{\"status\":\"STUCK\",\"answer\":null,\"steps\":[]}",
+      "result": "pass"
+    }
+  ],
+  "complete": true,
+  "calls": 3
+}

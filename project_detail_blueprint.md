@@ -1,0 +1,90 @@
+# BlankSlate (Good-tutor) — Project Detail & Strategy Blueprint
+
+> **v0.5 · AI + Education, hosted Adaption pilot and local Qwen3**
+> Keep the approved v0.2 experience. Work now focuses on Student fidelity, evidence, evaluation and deployment. See the [screen flow](product_functional_specifications.md) and [technical plan](technical_architecture.md).
+
+## 1. Project Identity
+- **Project Name:** BlankSlate (Repo: `aiy157/Good-tutor`)
+- **Tagline:** Debug your understanding. Teach a rule, change one condition and see where the rule breaks.
+- **Hackathon:** ForgeHacks December 2026 (Solo Entry)
+- **Primary Track:** AI + Education
+- **Target Cash Prizes:**
+  - Best Use of Adaption ($100)
+  - The Adaption Prize ($100)
+
+The [event page](https://forgehacks-december-2026.devpost.com/) lists two separate Adaption awards. Verify the available account balance and the training quote before committing credits to a run.
+
+## 2. Problem Statement & Core Insight
+Students preparing for logic-heavy exams (Algorithms, Statistics, Discrete Math) frequently suffer from the **Illusion of Competence**: reading slides feels like understanding, until a trick exam question exposes missing steps or flawed assumptions.
+
+A correct answer on a familiar example can hide an incomplete rule. An AI student may also fill a gap from prior knowledge. BlankSlate compares what the learner taught, what they independently predicted and what their AI student actually did.
+
+## 3. Core Solution & Technical Moat
+1. **Contrastive cases.** Start with a familiar case and vary one meaningful condition. Help learners identify when their rule works and when it fails.
+2. **Separate evidence.** The learner teaches the AI student. Course materials inform the examiner and verifier. The product must distinguish a flawed rule, an incomplete explanation, an unsupported model answer and insufficient course evidence.
+3. **Independent transfer.** A fresh problem for the learner provides evidence of application. Replaying the AI's exam measures the effect of editing the explanation.
+
+### Controlled Hybrid
+
+Every session starts in `Strict Notes`. Use the selected lesson or lecture material as the course reference. When the available material cannot support a claim, identify the gap and offer the learner the option to request a supplemental explanation. Only show that explanation on request and label it `Beyond Your Lecture`.
+
+The Learning Coach helps the learner. The AI Student still receives only the neutral problem and confirmed teaching. Supplemental explanations carry no authority to change what the course says or how the original attempt was assessed.
+
+### Assessment and companion decisions
+
+Report three dimensions separately, with no combined score.
+
+- **Explanation Quality** covers which rules the learner explained clearly, omitted or misstated.
+- **Student Performance** records how the AI Student applied the taught rules before and after a revision.
+- **Independent Understanding** records how the learner applied the concept to a fresh problem without help.
+
+On the Concept Map, green means the AI Student successfully applied the taught rule in a verified case. A separate checkmark appears only when the learner independently passes a transfer task for that concept.
+
+The academic workspace includes an expressive AI Student companion. Brief reactions and short remarks reflect what the Student learned or where it got stuck. The Learning Coach provides guidance separately.
+
+The [desktop design review](design/ux-v1/README.md) defines Filo, a paper student with a blue folded corner and a pencil. Keep the academic workspace calm. Filo listens, takes notes, seals a prediction and reacts to verified results. The learner gets an uncluttered workspace for independent transfer.
+
+## 4. End-to-End User Journey
+1. **Choose.** Start with a curated lesson or select a concept from Custom Notes.
+2. **Teach.** Explain from memory and check how the student interpreted the explanation.
+3. **Predict.** Try a familiar case. Change one condition and ask the learner for their own prediction before revealing the student's response.
+4. **Inspect.** Compare the prediction, the student's use of the taught rules and independent evidence. Trace supported discrepancies to the learner's words and the relevant page or slide. If source evidence is missing, follow [Controlled Hybrid](#controlled-hybrid).
+5. **Repair and replay.** Revise a rule and retry the same cases. Skip repair when the explanation already works.
+6. **Transfer.** Give the learner a fresh problem without showing the student's work. Report student performance and independent learner performance separately.
+
+## 5. Solo scope and demo
+Freeze the nine views, Filo, Coach, PDF and PPTX parsers at v0.2. Only connect existing actions to the selected backend and disclose mode, consent and errors. Weighted average and Merge sort have independent solvers. For other subjects, Free recall offers a one-claim comparison to selected text via local Qwen3 or hosted Adaption and self-review in Mock. It cannot establish mastery.
+
+Use `python serve.py --mode adaption` for the supervised hosted pilot. The default 14-call limit covers a successful teach, test, repair and replay (eight calls) plus Free recall (one call). Keep `--mode local` and **Try the Qwen3 demo** for local practice with Qwen3 8B. Both modes use the same lesson actions and independent arithmetic checks. Restart and reload to switch. Keep Ollama on the development computer and label local and hosted evidence separately.
+
+| Video | One continuous example |
+|---|---|
+| 0–25 s | Teach Filo to average two class means equally. Ask what happens if the lower-scoring class grows. |
+| 25–75 s | Show the prediction, 70 versus 65, the citation for “divide by two” and the exact rules Filo received. |
+| 75–120 s | Repair the rule. Replay, then let the learner solve a new problem independently. |
+| 120–160 s | Show the missing-rule guard and the hosted Adaption smoke test. Include a raw paired comparison only after a complete run. |
+| 160–175 s | Close on the difference between Filo passing and the learner applying the idea. |
+
+## 6. Adaption evidence
+Distinguish the application's citation guard from the raw Student benchmark. Empty confirmed teaching prevents an exam from reaching either model. The benchmark deliberately sends missing-rule examples to both targets and measures their actual replies. Always report which path produced an observed `STUCK`.
+
+The [untuned baseline](adaption_pipeline/evidence/base-findings.md) found 0/40 answers with missing rules and 10/40 false stops under complete counterfactual teaching. The priority for a follow-up experiment is faithful application of a complete rule under conflicting terminology while preserving strict abstention. Do not advertise a reduction from zero or use this diagnostic set for a new generalization claim.
+
+The [paired prompt comparison](adaption_pipeline/README.md#prompt-comparison-before-training) uses 32 fresh bilingual groups before any training decision. Prioritize complete three-condition success under the web schema, then inspect regressions, unsupported answers, false stops and citation errors. An A/B difference between instructions on one hosted checkpoint cannot establish a fine-tuning effect. Keep these evaluation cases outside AutoScientist training.
+
+The [24 December result](adaption_pipeline/evidence/prompt-ab-findings.md) was 17/32 for A and 19/32 for B with structured output. Only four groups changed outcome. Keep A for the demo while planning a separate, matched training evaluation. Both prompts achieved 6/8 across the two lesson families.
+
+The [22 December 2026 Adaption pilot](adaption_pipeline/evidence/adaption-web-20261222.md) completed all five calls on hosted `gemma-4-31b-it` in one synthetic app run. This verifies integration only. Training and a paired model comparison remain separate work. The [local Qwen3 log](adaption_pipeline/evidence/README.md) illustrates why the app checks both calculation and citations.
+
+1. Run `python serve.py --mode adaption --check` to verify model access without generation. Then use `python serve.py --mode adaption --smoke` for up to five billable calls on synthetic data through the lesson and notes routes. Review the [hosted pilot](technical_architecture.md#hosted-adaption-pilot) report in `.test-output/` before sharing any results. Record a silent correction of deliberately wrong teaching as a Student failure and withhold the learner diagnosis.
+2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) tests DeepSeek V4.1 Flash via hosted inference. Track rule following, incorrect abstention and unusable responses. This account lists different catalogs for inference and training. Select the training parent separately and check the supported dataset size and quote before starting AutoScientist. Only [v2 train.csv](adaption_pipeline/data/sft_v2/train.csv) is a candidate for upload.
+3. Compare both targets with the same [paired protocol](adaption_pipeline/README.md). Report valid solving, obedience to explicitly wrong teaching, abstention and failures together. Attribute improvement to fine-tuning only when the parent checkpoint, template and serving conditions match. If training is blocked, demonstrate real hosted inference with its limits and omit improvement claims.
+4. Publish the React and FastAPI practice demo on Vercel in Mock mode. Use hosted Adaption in a supervised session for the video. The Docker and Render option remains available.
+
+## 7. Delivery plan
+Finish the web release, documentation, checks and recording plan by Saturday 26 December 2026 ICT. Reserve Sunday 27 December for the public demo video and Devpost submission. Aim to submit by 20:00 ICT, ahead of the [official deadline](https://forgehacks-december-2026.devpost.com/rules) at 00:00 ICT on 28 December.
+- [ ] Public frontend and backend, with end-to-end preset and upload checks.
+- [ ] Show a changed condition, repair, replay, fresh independent task and saved progress with three separate outcomes.
+- [ ] Demonstrate insufficient evidence, optional Coach help and a Student input that excludes private material.
+- [x] Include redacted evidence of real Adaption inference. Report a comparison only after a complete paired run.
+- [ ] Publish source, README, architecture diagram and a public demo video under three minutes.

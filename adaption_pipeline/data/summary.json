@@ -1,0 +1,49 @@
+{
+  "files": {
+    "heldout.jsonl": {
+      "classes": {
+        "counterfactual": 40,
+        "missing": 40,
+        "valid": 40
+      },
+      "families": {
+        "clock": 15,
+        "handshakes": 15,
+        "latch": 15,
+        "letters": 15,
+        "median": 15,
+        "priority": 15,
+        "robot": 15,
+        "temperature": 15
+      },
+      "groups": 40,
+      "rows": 120,
+      "sha256": "fefd462909b7006cc4ad862752926c9b276e5fd1ab7af79a5694360df73764e4"
+    },
+    "train.csv": {
+      "classes": {
+        "counterfactual": 420,
+        "missing": 420,
+        "valid": 420
+      },
+      "families": {
+        "discount": 126,
+        "merge_sort": 126,
+        "minutes": 126,
+        "parity": 126,
+        "progression": 126,
+        "queue": 126,
+        "rectangle": 126,
+        "shelf": 126,
+        "transit": 126,
+        "weighted_average": 126
+      },
+      "groups": 420,
+      "rows": 1260,
+      "sha256": "532a493dc8881409f547b23110ec0ca572a2c9439e5de3a9e81cf11bda334bab"
+    }
+  },
+  "format": "raw SFT",
+  "origin": "synthetic",
+  "seed": 271226
+}
