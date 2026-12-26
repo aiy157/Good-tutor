@@ -1,9 +1,13 @@
 # ARCHITECTURE.md — BlankSlate (Good-tutor)
 
-> **v0.5 · Hosted Adaption pilot and local Qwen3, v0.2 interface frozen**
+> **v0.6 · Public Live Adaption, variable cases and isolated Student training**
 > See the [learning loop](project_detail_blueprint.md) and [product scope](product_functional_specifications.md). The runtime contract below defines the implemented scope. The acceptance checks describe the intended behavior and remaining evaluation work.
 
 ## Runtime contract
+
+**Challenge Filo.** `POST /api/exam` supports optional `class_b_size` only for `average`. Reject null, non-integers and values outside 1–200. Omitting the field preserves 30. The preview signs the teaching. Each exam builds fresh public cases from the server fixtures, with no prediction or reference answer sent to the Student. Round final averages to hundredths with ties up. The verifier uses integer division and remainders independently of the Student. At size 10 the cases coincide, so there is no blame and Group Size stays gray. An extra live exam consumes one action and up to three model calls.
+
+**AI Evidence.** `frontend/src/evidenceData.ts` supplies recorded scores and dated training information. No runtime SDK, credentials or training data ship with this panel. [Gemma SFT](adaption_pipeline/evidence/gemma-sft.md) expands only the v2 training split to 10,800 synthetic rows. The training CLI pins the CSV hash, exact model and one iteration, stores private state under `.test-output` and defaults to status. The public model stays on base Gemma.
 
 ```mermaid
 flowchart LR

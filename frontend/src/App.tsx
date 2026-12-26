@@ -12,6 +12,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { Filo, LessonArt } from './Filo'
+import { Evidence } from './Evidence'
 import { Notes, type Material } from './Notes'
 import {
   lessons,
@@ -62,7 +63,10 @@ function Library({
         </div>
       </section>
       <section className="lesson-list">
-        <h2>Choose a lesson</h2>
+        <div className="evidence-heading">
+          <h2>Choose a lesson</h2>
+          <Evidence />
+        </div>
         {(Object.keys(lessons) as Topic[]).map((t) => (
           <button key={t} className="lesson" onClick={() => start({ topic: t })}>
             <LessonArt kind={t} className="lesson-art" />

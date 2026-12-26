@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, useRef } from 'react'
-import { BookOpen, Eye, Pencil } from 'lucide-react'
+import { BookOpen, Eye, Pencil, SlidersHorizontal } from 'lucide-react'
 import { Filo } from './Filo'
 import { Dialog, MapView } from './shared'
 import { lessons, type Exam, type Topic } from './lesson'
@@ -64,6 +64,8 @@ interface InspectProps {
   edit: () => void
   turn: () => void
   gap: boolean
+  classBSize: number
+  tryAnotherSize: () => void
 }
 
 export function Inspect({
@@ -77,6 +79,8 @@ export function Inspect({
   edit,
   turn,
   gap,
+  classBSize,
+  tryAnotherSize,
 }: InspectProps) {
   const lesson = lessons[topic]
   const [selected, setSelected] = useState(exam.blamedId ?? exam.beliefs[0]?.id)
@@ -92,7 +96,9 @@ export function Inspect({
   const issue = !!exam.blamedId && exam.blamedId === selected
   const current = exam.cases[1]
   const active = exam.cases[selectedCase]
-  const picked = prediction === lesson.predictionIndex
+  const picked = prediction === lesson.predictionIndex(current.expected)
+  const equalSizes = topic === 'average' && classBSize === 10
+  const rounded = ((800 + 60 * classBSize) * 100) % (10 + classBSize) !== 0
   function trace(id: string) {
     setSelected(id)
     requestAnimationFrame(() => {
@@ -104,16 +110,18 @@ export function Inspect({
   return (
     <>
       <h1>
-        {correct
-          ? 'Filo solved both cases.'
-          : stuck
-            ? 'Where did Filo get stuck?'
-            : topic === 'average'
-              ? 'Why did Filo get 70?'
-              : 'Where did the merge go wrong?'}
+        {equalSizes && correct
+          ? 'Both rules give 70 for equal classes.'
+          : correct
+            ? 'Filo solved both cases.'
+            : stuck
+              ? 'Where did Filo get stuck?'
+              : topic === 'average'
+                ? 'Why did Filo get 70?'
+                : 'Where did the merge go wrong?'}
       </h1>
       <p className="sub">
-        {lesson.change} You predicted <b>{lesson.options[prediction]}</b>.
+        {lesson.change(classBSize)} You predicted <b>{lesson.options[prediction]}</b>.
       </p>
       {gap && (
         <p className="notice">
@@ -212,23 +220,38 @@ export function Inspect({
         <div>
           <h3>
             {correct
-              ? 'Ready for a different situation?'
+              ? equalSizes
+                ? 'Try unequal classes to test whether group size matters.'
+                : 'Ready for a different situation?'
               : stuck
                 ? 'What rule should Filo use next?'
                 : picked
                   ? 'You saw it coming. Which detail did Filo miss?'
                   : lesson.nudge}
           </h3>
-          {!correct && (
-            <button className="link" onClick={turn}>
-              Try it yourself
-            </button>
+          {topic === 'average' && !stuck && (
+            <p className="checked-sum">
+              Checked average · (10 × 80 + {classBSize} × 60) ÷ {10 + classBSize}{' '}
+              {rounded ? '≈' : '='} <b>{current.expected}</b>
+            </p>
           )}
-          {correct && (
-            <button className="link" onClick={edit}>
-              Edit my rule
-            </button>
-          )}
+          <div className="inspect-options">
+            {!correct && (
+              <button className="link" onClick={turn}>
+                Try it yourself
+              </button>
+            )}
+            {correct && (
+              <button className="link" onClick={edit}>
+                Edit my rule
+              </button>
+            )}
+            {topic === 'average' && (
+              <button className="link" onClick={tryAnotherSize}>
+                <SlidersHorizontal size={16} /> Try another class size
+              </button>
+            )}
+          </div>
         </div>
         <button className="btn primary" onClick={correct ? turn : edit}>
           {!correct && <Pencil size={16} />}
@@ -244,7 +267,7 @@ export function Inspect({
                 className={'btn ' + (selectedCase === i ? 'primary' : '')}
                 onClick={() => setSelectedCase(i)}
               >
-                {i ? 'Changed case' : 'Familiar case'}
+                {i ? (equalSizes ? 'Same size' : 'Changed case') : 'Familiar case'}
               </button>
             ))}
           </div>

@@ -8,6 +8,10 @@
 
 **Try it in a minute** · Choose **Try a 60-second demo → Yes, test my rule → Exactly 70 → [B2] → What Filo saw**. Close the panel and choose **Edit my rule → Use the demo correction**. Check the footer for **Live Adaption**. Use synthetic examples and keep personal material out of the demo.
 
+**Challenge Filo** · In Predict, choose 10 students for Class B. Both rules give 70, so there is no blame. Select **Try another class size**, choose 90 and predict again. Filo still gets 70. The checked answer is 62. Repair the rule and replay the same 90-student case. Each extra live exam uses one paid action.
+
+**AI Evidence** · Open this panel from the library to replay a recorded wording test, check the raw scores and see the [Gemma AutoScientist experiment](adaption_pipeline/evidence/gemma-sft.md). The panel uses no inference credits.
+
 The public demo allows **12 paid actions per network every 10 minutes** and **100 actions per UTC day** across the site. A lesson with one revision takes four actions. If Live is busy, the [Mock tab](https://blankslate-filo.vercel.app/?practice=1) offers a deterministic version without paid calls. [Run your own server](#enable-supervised-adaption-inference) for a separate allowance.
 
 ![The Inspect screen links the learner’s words to the rule and the two results](submission/inspect.png)
@@ -101,7 +105,7 @@ The **Merge sort** lesson focuses on the merge step. Try “Concatenate left the
 ## Course notes and privacy
 
 - Select a text PDF, PPTX, TXT or paste notes. A local browser parser handles up to 15 MB, 100 pages and 250,000 characters. Scans, equations, diagrams and complex layouts may require manual transcription. Preview selected text before use.
-- Weighted average and Merge sort use fixed practice cases. Detection of course evidence is heuristic. Missing or conflicting evidence withholds the course verdict. The optional Coach shows a prepared example from outside the lecture.
+- Weighted average allows 1–200 students in Class B. Merge sort uses fixed cases. Detection of course evidence is heuristic. Missing or conflicting evidence withholds the course verdict. The optional Coach shows a prepared example from outside the lecture.
 - In other subjects, choose **Free recall**. **Compare with Qwen3** uses Ollama on this computer. **Compare with Adaption** sends the current explanation and selected text to the hosted base model. Selections above 2,000 characters locally or 12,000 on Adaption remain available for self-review. The model must return exact quotes for supported or contradicted claims. Missing quotes lead to insufficient evidence. The comparison covers the original claim only and cannot award independent credit.
 - Files are parsed in the browser. Curated teaching sends the topic, explanation, confirmed rule and any preview proof to the lesson API. In Live the Extractor sees your typed explanation. Do not submit sensitive text. Saving progress on the current device is opt-in. A reload discards the open lesson.
 - The Student receives public problem facts and the confirmed statements. A separate checker computes expected answers. The rules are described in [the architecture](technical_architecture.md) and [functional specification](product_functional_specifications.md).
@@ -131,7 +135,7 @@ The [24 December prompt A/B](adaption_pipeline/evidence/prompt-ab-findings.md) c
 The [hosted baseline and follow-up](adaption_pipeline/evidence/base-findings.md) cover one untuned Student. On 40 missing-rule questions Filo stopped every time. It also stopped on ten complete counterfactual rules. Across 120 raw outputs, 24 had Markdown fences that failed strict JSON checks. Only 14/40 groups passed every condition under strict scoring and 30/40 passed after removing just those fences. Keep the scores separate from the web pilot and any future fine-tuning results.
 
 1. Verify the same question under a correct rule, a deliberately wrong rule and a missing rule. The separate raw CLI uses the [Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create) without web output constraints. It requires the base ID and key in the process environment and ignores `.env`. Running `python adaption_pipeline/check_student.py --adaption --max-calls 3 --out base-smoke.json` makes **three billable requests**. Expect 65, 70 and STUCK. Use a new output filename. The `--ollama` option uses local Qwen3 8B. Label local results separately.
-2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) uses `deepseek-v4.1-flash-1017` for hosted Student validation. The web app remains on Gemma 4 31B. No training model has been chosen. Only [the bilingual v2 CSV](adaption_pipeline/data/sft_v2/train.csv) is a training candidate. It contains 2,160 synthetic rows, 720 per class.
+2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) used `deepseek-v4.1-flash-1017` for separate hosted validation. On 27 December ICT we launched one Student LoRA SFT iteration on `google/gemma-4-31B-it` with [10,800 bilingual synthetic rows](adaption_pipeline/evidence/gemma-sft.md). Production still uses base Gemma. No matched improvement has been measured.
 3. The [hosted validation runner](adaption_pipeline/README.md#hosted-student-validation) sends 60 prompts from the 240-row validation set to Adaption. Scoring and answer keys stay outside inference. Reserve the 72 final cases for one matched parent and tuned comparison (144 calls). Keep all personal notes out of training and evaluation.
 
 The [local Qwen3 development log](adaption_pipeline/evidence/README.md) preserves two failures and the current prompt's 65 / 70 / STUCK result on one question. This was an in-domain prompt test. No Adaption performance or generalization claim follows from it.

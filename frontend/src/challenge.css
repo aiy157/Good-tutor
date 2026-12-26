@@ -1,0 +1,118 @@
+.challenge-case {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+.challenge-case table {
+  border-radius: 12px 12px 0 0;
+}
+.challenge-case th,
+.challenge-case td {
+  padding-block: 12px;
+}
+.challenge-case td:nth-child(2) {
+  width: 35%;
+  font-variant-numeric: tabular-nums;
+}
+.challenge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 0;
+  min-width: 0;
+  padding: 12px 18px;
+  background: #f6f9ff;
+  border: 1px solid #b5caf1;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  font-size: 0.92rem;
+}
+.challenge strong,
+.challenge label,
+.size-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.challenge strong {
+  margin-right: auto;
+}
+.challenge strong svg {
+  color: var(--blue);
+}
+.challenge label {
+  font-weight: 650;
+}
+.challenge input,
+.size-presets button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #b5caf1;
+  border-radius: 8px;
+  font-weight: 700;
+  height: 38px;
+  text-align: center;
+}
+.challenge input {
+  font-size: 1rem;
+  width: 72px;
+}
+.size-presets button {
+  min-width: 44px;
+}
+.size-presets button:hover:enabled {
+  border-color: var(--blue);
+}
+.size-presets [aria-pressed='true'] {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.challenge input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.challenge small {
+  width: 100%;
+  text-align: center;
+  color: var(--red);
+}
+.checked-sum {
+  color: var(--muted);
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.inspect-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+@container (max-width: 590px) {
+  .challenge {
+    padding: 12px;
+    column-gap: 6px;
+  }
+  .size-presets {
+    width: 100%;
+  }
+  .size-presets button {
+    flex: 1;
+    height: 42px;
+  }
+}
+@container (max-width: 365px) {
+  .challenge {
+    justify-content: space-between;
+  }
+  .challenge strong {
+    width: 100%;
+  }
+  .challenge label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .challenge-case td,
+  .challenge-case th {
+    padding: 9px 5px;
+  }
+}

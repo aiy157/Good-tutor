@@ -97,7 +97,7 @@ async def suggest_rule(request: Request, teaching: Teaching, selected: str = Dep
 @app.post("/api/exam")
 async def exam(request: Request, teaching: Confirmation, selected: str = Depends(lesson)) -> ExamResult:
     if selected == "mock":
-        return evaluate(teaching.topic, confirmed(teaching))
+        return evaluate(teaching.topic, confirmed(teaching), teaching.class_b_size)
     check_lengths(selected, teaching.text)
     if getattr(request.app.state, "public_live", False) and live.validate_preview(teaching).beliefs:
         await public_quota.reserve(request)

@@ -1,6 +1,7 @@
 """Deterministic Student. Only public problem facts and active rules enter play."""
 
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
 
 from .schemas import ActiveBelief, Attempt, Step
 from .teaching import OPERATIONS
@@ -15,9 +16,10 @@ class Classes:
 
     @property
     def prompt(self) -> str:
+        students = "student" if self.size_b == 1 else "students"
         return (
             f"Class A has {self.size_a} students with an average of {self.mean_a}. "
-            f"Class B has {self.size_b} students with an average of {self.mean_b}. "
+            f"Class B has {self.size_b} {students} with an average of {self.mean_b}. "
             "What is the average score of all students?"
         )
 
@@ -52,10 +54,13 @@ def play(case: Classes | Lists, beliefs: tuple[ActiveBelief, ...]) -> Attempt:
             ]
             return Attempt(answer=answer, steps=steps)
         if operations == OPERATIONS["weighted"]:
-            answer = f"{(a * n + b * m) / (n + m):g}"
+            quotient = Decimal(a * n + b * m) / (n + m)
+            rounded = quotient.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            answer = format(rounded, "f").rstrip("0").rstrip(".")
+            symbol = "=" if quotient == rounded else "≈"
             steps = [
                 Step(text=f"{a} × {n} = {a*n} and {b} × {m} = {b*m}", ids=[ids[0]]),
-                Step(text=f"({a*n} + {b*m}) ÷ ({n} + {m}) = {answer}", ids=[ids[1]]),
+                Step(text=f"({a*n} + {b*m}) ÷ ({n} + {m}) {symbol} {answer}", ids=[ids[1]]),
             ]
             return Attempt(answer=answer, steps=steps)
     if isinstance(case, Lists):

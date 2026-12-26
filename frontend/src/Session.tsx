@@ -10,11 +10,13 @@ import {
   Pencil,
   RotateCcw,
   ShieldCheck,
+  SlidersHorizontal,
 } from 'lucide-react'
 import { Filo, LessonArt } from './Filo'
 import { Notes, type Material } from './Notes'
 import { Dialog, MapView } from './shared'
 import {
+  classBLabel,
   lessons,
   localLengthWarning,
   localTooLong,
@@ -33,6 +35,7 @@ import {
   type Result,
 } from './lesson'
 import { Inspect } from './Inspect'
+import './challenge.css'
 
 type Common = {
   mode: Mode
@@ -257,7 +260,14 @@ export function Session({
   const [rule, setRule] = useState<Rule>('unknown')
   const [override, setOverride] = useState(false)
   const [prediction, setPrediction] = useState(-1)
-  const [history, setHistory] = useState<{ text: string; exam: Exam }[]>([])
+  const [sizeText, setSizeText] = useState('30')
+  const classBSize = Number(sizeText)
+  const validSize = /^\d{1,3}$/.test(sizeText) && classBSize >= 1 && classBSize <= 200
+  const equalSizes = topic === 'average' && classBSize === 10
+  const customSize = topic === 'average' && classBSize !== 30
+  const [history, setHistory] = useState<
+    { text: string; exam: Exam; interpretation: Interpretation; classBSize: number }[]
+  >([])
   const [assisted, setAssisted] = useState(Boolean(demo))
   const [popup, setPopup] = useState<'source' | 'coach' | 'pages' | 'restart' | null>(null)
   const [evidence, setEvidence] = useState(material)
@@ -341,17 +351,35 @@ export function Session({
     )
   }
   function test(value: number) {
+    if (!interpretation || (topic === 'average' && !validSize)) return
+    const payload = {
+      topic,
+      text,
+      rule,
+      proof: interpretation.proof,
+      ...(customSize ? { class_b_size: classBSize } : {}),
+    }
     return execute(
       localExamTimeout,
-      (signal) =>
-        request<Exam>('exam', { topic, text, rule, proof: interpretation?.proof }, signal, mode),
+      (signal) => request<Exam>('exam', payload, signal, mode),
       (data) => {
-        setHistory((h) => [...h, { text, exam: data }])
+        // Compare rule edits at the same size only. Keep the old result until a new test succeeds.
+        const attempt = { text, exam: data, interpretation, classBSize }
+        setHistory((h) => (stage === 'repair' ? [...h, attempt] : [attempt]))
         dirty(true)
         setPrediction(value)
         go(stage === 'repair' ? 'replay' : 'inspect')
       },
     )
+  }
+  function tryAnotherSize() {
+    if (!last || topic !== 'average') return
+    // Reuse the confirmed interpretation, even after a cancelled revision.
+    setText(last.text)
+    setRule(last.exam.rule)
+    setInterpretation(last.interpretation)
+    setOverride(last.exam.rule !== last.interpretation.rule)
+    go('predict')
   }
   function changeText(s: string) {
     setText(s)
@@ -388,11 +416,13 @@ export function Session({
   const quality = !exam
     ? ''
     : exam.diagnosis === 'verified'
-      ? lesson.quality
+      ? equalSizes
+        ? 'Equal sizes only · Weighting untested'
+        : lesson.quality
       : exam.diagnosis === 'stuck'
         ? 'Rule incomplete'
         : lesson.target + ' needs review'
-  const passed = exam?.diagnosis === 'verified'
+  const passed = exam?.diagnosis === 'verified' && !equalSizes
 
   if (popup === 'pages')
     return (
@@ -589,34 +619,74 @@ export function Session({
         )}
         {stage === 'predict' && (
           <>
-            <h1>{lesson.prediction}</h1>
+            <h1>{validSize ? lesson.prediction(classBSize) : 'How big is Class B?'}</h1>
             <p className="sub">{lesson.familiar}</p>
             <div className="panel predict">
               <div className="case-view">
                 {topic === 'average' ? (
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Class</th>
-                        <th>Students</th>
-                        <th>Average score</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>A</td>
-                        <td>10</td>
-                        <td>80</td>
-                      </tr>
-                      <tr>
-                        <td>B</td>
-                        <td>
-                          10 → <mark>30</mark>
-                        </td>
-                        <td>60</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                  <div className="challenge-case">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Class</th>
+                          <th>Students</th>
+                          <th>Average score</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>A</td>
+                          <td>10</td>
+                          <td>80</td>
+                        </tr>
+                        <tr>
+                          <td>B</td>
+                          <td>
+                            {!equalSizes && '10 → '}
+                            <mark>{validSize ? classBSize : '—'}</mark>
+                          </td>
+                          <td>60</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <fieldset className="challenge" disabled={busy} aria-label="Challenge Filo">
+                      <strong>
+                        <SlidersHorizontal size={17} /> Challenge Filo
+                      </strong>
+                      <label>
+                        Class B size
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          max={200}
+                          step={1}
+                          required
+                          value={sizeText}
+                          aria-invalid={!validSize}
+                          aria-describedby={validSize ? undefined : 'size-error'}
+                          onChange={(e) => setSizeText(e.target.value)}
+                        />
+                      </label>
+                      <div className="size-presets">
+                        {[10, 30, 90, 190].map((size) => (
+                          <button
+                            key={size}
+                            type="button"
+                            aria-pressed={validSize && classBSize === size}
+                            onClick={() => setSizeText(String(size))}
+                          >
+                            {size}
+                          </button>
+                        ))}
+                      </div>
+                      {!validSize && (
+                        <small role="alert" id="size-error">
+                          Enter a whole number from 1 to 200.
+                        </small>
+                      )}
+                    </fieldset>
+                  </div>
                 ) : (
                   <table>
                     <thead>
@@ -635,17 +705,39 @@ export function Session({
                 )}
                 <Filo pose="sealed" className="medium-filo" />
               </div>
-              <h2 aria-live="polite">{local && busy ? localExamWait : lesson.predictQuestion}</h2>
+              <h2 aria-live="polite">
+                {busy && local
+                  ? localExamWait
+                  : busy && mode === 'live_adaption'
+                    ? 'Filo is testing your rule…'
+                    : equalSizes
+                      ? 'What is the overall average?'
+                      : lesson.predictQuestion}
+              </h2>
               <div className="option-row">
                 {lesson.options.map((option, i) => (
-                  <button key={option} disabled={busy} className="btn" onClick={() => test(i)}>
+                  <button
+                    key={option}
+                    disabled={busy || !validSize}
+                    className="btn"
+                    onClick={() => test(i)}
+                  >
                     {option}
                   </button>
                 ))}
               </div>
-              <button className="link back" disabled={busy} onClick={() => go('teach')}>
+              <button
+                className="link back"
+                disabled={busy}
+                onClick={() => {
+                  if (!last) return go('teach')
+                  setText(last.text)
+                  setSizeText(String(last.classBSize))
+                  go('inspect')
+                }}
+              >
                 <ArrowLeft size={16} />
-                Back to your rule
+                {last ? 'Back to results' : 'Back to your rule'}
               </button>
             </div>
           </>
@@ -653,12 +745,17 @@ export function Session({
         {stage === 'inspect' && exam && (
           <Inspect
             {...{ exam, topic, prediction, text, edit, turn, refTitle, excerpt, showSource, gap }}
+            classBSize={classBSize}
+            tryAnotherSize={tryAnotherSize}
           />
         )}
         {stage === 'replay' && exam && (
           <>
             <h1>What changed for Filo?</h1>
-            <p className="sub">{exam.feedback}</p>
+            <p className="sub">
+              {customSize && <b>{classBLabel(classBSize)} · </b>}
+              {exam.feedback}
+            </p>
             <div className="panel split replay">
               <div className="paper">
                 <h4>Before</h4>
@@ -672,10 +769,12 @@ export function Session({
                   <Filo pose={passed ? 'happy' : 'confused'} className="medium-filo" />
                   <b className="speech">
                     {passed
-                      ? lesson.success
-                      : exam.diagnosis === 'stuck'
-                        ? 'I still need a rule.'
-                        : 'Can we look at that step?'}
+                      ? lesson.success(classBSize)
+                      : equalSizes && exam.diagnosis === 'verified'
+                        ? 'Can we try different class sizes?'
+                        : exam.diagnosis === 'stuck'
+                          ? 'I still need a rule.'
+                          : 'Can we look at that step?'}
                   </b>
                 </div>
                 <div className="compare">
@@ -683,7 +782,10 @@ export function Session({
                     Before<b>{history.at(-2)!.exam.cases[1].answer ?? 'Stuck'}</b>
                   </span>
                   <span>
-                    After<b className={passed ? 'good' : 'bad'}>{exam.cases[1].answer ?? 'Stuck'}</b>
+                    After
+                    <b className={exam.cases[1].passed ? 'good' : 'bad'}>
+                      {exam.cases[1].answer ?? 'Stuck'}
+                    </b>
                   </span>
                 </div>
                 <button className="link" onClick={() => go('inspect')}>
@@ -740,6 +842,7 @@ export function Session({
                 </h1>
                 <p className="sub">
                   {lesson.title}
+                  {customSize && ' · ' + classBLabel(classBSize)}
                   {gap ? ' · Separate practice results' : ''}
                 </p>
               </div>
@@ -811,7 +914,10 @@ export function Session({
                 before: score(history[0].exam),
                 after: score(exam),
                 assisted: assisted || earlierHelp,
-                quality: quality + (gap ? ' · Practice only' : ''),
+                quality:
+                  quality +
+                  (customSize ? ' · ' + classBLabel(classBSize) : '') +
+                  (gap ? ' · Practice only' : ''),
                 result,
                 verified: passed,
               }}
@@ -867,6 +973,7 @@ export function Session({
               setEvidence(newMaterial)
               setPopup(null)
               setHistory([])
+              setSizeText('30')
               setPrediction(-1)
               setResult(undefined)
               setAssisted(true)

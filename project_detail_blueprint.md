@@ -1,6 +1,6 @@
 # BlankSlate (Good-tutor) — Project Detail & Strategy Blueprint
 
-> **v0.5 · AI + Education, hosted Adaption pilot and local Qwen3**
+> **v0.6 · Challenge Filo, AI Evidence and Gemma Student training**
 > Keep the approved v0.2 experience. Work now focuses on Student fidelity, evidence, evaluation and deployment. See the [screen flow](product_functional_specifications.md) and [technical plan](technical_architecture.md).
 
 ## 1. Project Identity
@@ -53,7 +53,7 @@ The [desktop design review](design/ux-v1/README.md) defines Filo, a paper studen
 6. **Transfer.** Give the learner a fresh problem without showing the student's work. Report student performance and independent learner performance separately.
 
 ## 5. Solo scope and demo
-Freeze the nine views, Filo, Coach, PDF and PPTX parsers at v0.2. Only connect existing actions to the selected backend and disclose mode, consent and errors. Weighted average and Merge sort have independent solvers. For other subjects, Free recall offers a one-claim comparison to selected text via local Qwen3 or hosted Adaption and self-review in Mock. It cannot establish mastery.
+Keep the nine views, Filo, Coach, PDF and PPTX parsers. In Predict, **Challenge Filo** lets learners vary only Class B's size. At 10 students both rules agree. At 90 the shortcut still returns 70 while the independent calculation gives 62. Use this contrast to test an explanation before repairing it. **AI Evidence** in the library shows a real recorded refusal, paired wording change and links to the measurements. Neither feature adds a required demo step. Weighted average and Merge sort have independent solvers. Other subjects support one-claim comparison against selected text in AI modes or self-review in Mock.
 
 Use `python serve.py --mode adaption` for the supervised hosted pilot. The default 14-call limit covers a successful teach, test, repair and replay (eight calls) plus Free recall (one call). Keep `--mode local` and **Try the Qwen3 demo** for local practice with Qwen3 8B. Both modes use the same lesson actions and independent arithmetic checks. Restart and reload to switch. Keep Ollama on the development computer and label local and hosted evidence separately.
 
@@ -77,7 +77,7 @@ The [24 December result](adaption_pipeline/evidence/prompt-ab-findings.md) was 1
 The [22 December 2026 Adaption pilot](adaption_pipeline/evidence/adaption-web-20261222.md) completed all five calls on hosted `gemma-4-31b-it` in one synthetic app run. This verifies integration only. Training and a paired model comparison remain separate work. The [local Qwen3 log](adaption_pipeline/evidence/README.md) illustrates why the app checks both calculation and citations.
 
 1. Run `python serve.py --mode adaption --check` to verify model access without generation. Then use `python serve.py --mode adaption --smoke` for up to five billable calls on synthetic data through the lesson and notes routes. Review the [hosted pilot](technical_architecture.md#hosted-adaption-pilot) report in `.test-output/` before sharing any results. Record a silent correction of deliberately wrong teaching as a Student failure and withhold the learner diagnosis.
-2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) tests DeepSeek V4.1 Flash via hosted inference. Track rule following, incorrect abstention and unusable responses. This account lists different catalogs for inference and training. Select the training parent separately and check the supported dataset size and quote before starting AutoScientist. Only [v2 train.csv](adaption_pipeline/data/sft_v2/train.csv) is a candidate for upload.
+2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) tested DeepSeek V4.1 Flash separately. On 27 December, AutoScientist accepted an instruction LoRA run on Gemma 4 31B Instruct. [Training record](adaption_pipeline/evidence/gemma-sft.md) covers the 10,800 synthetic examples. Measure false stops on complete unusual rules alongside missing-rule abstention, citation validity and unusable outputs. Keep base Gemma in production pending a matched comparison.
 3. Compare both targets with the same [paired protocol](adaption_pipeline/README.md). Report valid solving, obedience to explicitly wrong teaching, abstention and failures together. Attribute improvement to fine-tuning only when the parent checkpoint, template and serving conditions match. If training is blocked, demonstrate real hosted inference with its limits and omit improvement claims.
 4. Use [Live Adaption](https://blankslate-filo.vercel.app) on Vercel Production with shared quotas of 12 paid actions per network per ten minutes and 100 per UTC day across the app. Keep a separate [Mock practice link](https://blankslate-filo.vercel.app/?practice=1) when Live is busy. The video shows a supervised run with the same hosted Gemma 4 31B model.
 

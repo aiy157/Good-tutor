@@ -23,9 +23,14 @@ class Teaching(StrictModel):
 class Confirmation(Teaching):
     rule: Rule
     proof: str | None = Field(default=None, max_length=1024)
+    class_b_size: int | None = Field(default=None, ge=1, le=200)
 
     @model_validator(mode="after")
     def matches_topic(self) -> Self:
+        if "class_b_size" in self.model_fields_set and (
+            self.topic != "average" or self.class_b_size is None
+        ):
+            raise ValueError("Only an average exam accepts a class B size from 1 to 200.")
         allowed = ("equal", "weighted") if self.topic == "average" else ("concat", "compare")
         if self.rule != "unknown" and self.rule not in allowed:
             raise ValueError("Choose a rule from this lesson.")

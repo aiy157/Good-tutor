@@ -37,6 +37,8 @@ export type RecordItem = {
   verified: boolean
 }
 
+export const classBLabel = (size: number) => 'Class B · ' + size + (size === 1 ? ' student' : ' students')
+
 export const lessons = {
   average: {
     title: 'Weighted average',
@@ -46,14 +48,22 @@ export const lessons = {
     example: 'Add both class averages, then divide by two.',
     fixed:
       'Multiply each average by its class size. Add the products and divide by the total number of students.',
-    prediction: 'What changes when one class grows?',
+    prediction: (size: number) =>
+      size === 10
+        ? 'What if both classes stay the same size?'
+        : size < 10
+          ? 'What changes when one class shrinks?'
+          : 'What changes when one class grows?',
     familiar: 'Both classes had 10 students. The average was 70.',
     predictQuestion: 'What is the new overall average?',
     options: ['Below 70', 'Exactly 70', 'Above 70', 'Unsure'],
-    predictionIndex: 0,
-    change: 'Only the size of Class B changed.',
+    predictionIndex: (expected: string) => Math.sign(Number(expected) - 70) + 1,
+    change: (size: number) =>
+      size === 10
+        ? 'Both classes still have 10 students.'
+        : 'Class B went from 10 to ' + size + (size === 1 ? ' student.' : ' students.'),
     nudge: 'Should both classes count equally?',
-    success: 'I counted all 40 students this time!',
+    success: (size: number) => 'I counted all ' + (10 + size) + ' students this time!',
     reference:
       'Each student counts equally. Multiply each class average by its size, add those totals and divide by the total number of students.',
     gap: 'The selection does not establish how to combine groups of different sizes.',
@@ -70,14 +80,14 @@ export const lessons = {
     question: 'How do you merge two sorted lists into a single sorted list?',
     example: 'Concatenate left then right.',
     fixed: 'Compare the first remaining items and take the smaller one each time. Append the remaining items when one list is empty.',
-    prediction: 'What happens when the lists overlap?',
+    prediction: () => 'What happens when the lists overlap?',
     familiar: 'The first pair was [1, 2] and [3, 4]. Together they made [1, 2, 3, 4].',
     predictQuestion: 'What should the combined list look like?',
     options: ['1, 4, 2, 3', '2, 3, 1, 4', '1, 2, 3, 4', 'Unsure'],
-    predictionIndex: 2,
-    change: 'Now the values of the two lists interleave.',
+    predictionIndex: () => 2,
+    change: () => 'Now the values of the two lists interleave.',
     nudge: 'Which value should follow 1?',
-    success: 'I compared the next two values each time!',
+    success: () => 'I compared the next two values each time!',
     reference:
       'Compare the first remaining values, take the smaller value and repeat. If one side is empty, append the other side. Keep both copies of equal values.',
     gap: 'The selection does not explain how to pick the next item from two sorted lists.',
@@ -175,7 +185,9 @@ export class LessonError extends Error {
 
 export async function request<T>(
   path: 'interpret' | 'exam' | 'notes/review',
-  data: { topic: Topic; text: string; rule?: Rule; proof?: string } | { text: string; passage: string },
+  data:
+    | { topic: Topic; text: string; rule?: Rule; proof?: string; class_b_size?: number }
+    | { text: string; passage: string },
   signal: AbortSignal,
   mode: Mode,
 ): Promise<T> {

@@ -1,0 +1,29 @@
+{
+  "bytes": 18142230,
+  "family": {
+    "merge_sort": 1080,
+    "minimum": 1080,
+    "packing": 1080,
+    "penalty": 1080,
+    "quiz_percent": 1080,
+    "shopping_total": 1080,
+    "square": 1080,
+    "stack": 1080,
+    "tile_cost": 1080,
+    "weighted_average": 1080
+  },
+  "kind": {
+    "counterfactual": 3600,
+    "missing": 3600,
+    "valid": 3600
+  },
+  "language": {
+    "en": 5400,
+    "th": 5400
+  },
+  "origin": "synthetic",
+  "rows": 10800,
+  "seed": 27122601,
+  "sha256": "848c23fab20822ae0482341b6c8f7c17162a80f7d12e9c8a7e6131c1dbeeab35",
+  "unique_questions": 3600
+}

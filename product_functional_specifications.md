@@ -1,6 +1,6 @@
 # SPECS.md — BlankSlate (Good-tutor)
 
-> **v0.5 · Hosted Adaption pilot and local Qwen3, v0.2 screens frozen**
+> **v0.6 · Challenge Filo and AI Evidence within the existing nine views**
 > [Hybrid Learning](project_detail_blueprint.md) combines two curated lessons with Custom Notes. [Playful Academic](design/ux-v1/README.md) is the visual reference. The adjustments below take precedence over details in the static mockups.
 
 ## 1. Product Goal
@@ -26,10 +26,10 @@ The [visual walkthrough](design/ux-v1/README.md) shows nine views and two option
 
 | View | Main interaction |
 |---|---|
-| Library | Try a demonstration, pick a lesson or import notes. |
+| Library | Try a demonstration, pick a lesson, import notes or inspect recorded tests in AI Evidence. |
 | Choose a topic | Check the extracted material and choose the passage to study. |
 | Teach | Read the Student's interpretation, edit it or confirm the rule. |
-| Predict | Keep Filo's answer sealed. Ask for the learner's judgment of the changed case. |
+| Predict | Keep Filo's answer sealed. In Weighted average offer Challenge Filo before the prediction. |
 | Inspect | Select a cited step to trace the teaching phrase, concept and action together. Keep references and Coach help separate. |
 | Repair and replay | Revise the rule in context and compare both attempts. Skip repair if unnecessary. |
 | Your turn | Clear the worked solution and companion from view while the learner answers a new question and explains it. |
@@ -54,7 +54,11 @@ The [visual walkthrough](design/ux-v1/README.md) shows nine views and two option
 
 ### Custom Notes review
 
-**Competition scope.** The six-step journey below applies to Weighted average and the merge step of Merge sort. The two preset exercises are fixed. Uploaded material provides a potential course reference. Page detection is heuristic. The app cannot certify every formula, diagram or conflicting passage.
+**Challenge Filo.** Keep Class A at 10 students averaging 80 and Class B averaging 60. Choose 10, 30 (default), 90, 190 or enter an integer from 1 to 200 for Class B. A new prediction retests the confirmed teaching. At 10 the rules agree, so show no blame and leave Group Size untested. At 90 the shortcut yields 70 versus 62. Preserve the chosen size through repair and keep the independent transfer task separate. Merge sort stays fixed.
+
+**AI Evidence.** The library opens recorded Student tests without making a paid request. Display the wording change, strict and fence-removed scores, prompt comparison, source reports and dated training status. Distinguish the public base model, trainer metrics and independent learning outcomes.
+
+**Competition scope.** Uploaded material provides a potential course reference. Page detection is heuristic. The app cannot certify every formula, diagram or conflicting passage.
 
 On curated lessons, a placeholder action such as “calculation” cannot support a diagnosis. Preserve the explanation for another attempt when model evidence fails validation.
 
@@ -108,4 +112,4 @@ In the [completed comparison](adaption_pipeline/evidence/prompt-ab-findings.md),
 
 The hosted lesson allows 12 paid actions per network per fixed ten-minute window, with a shared 100-action limit per UTC day. One repair and replay takes four actions. If a limit is reached, preserve the learner's work, show the retry time and offer a new Practice tab. If Live fails, never silently label a simulation as a model response.
 
-The [Student pilot](adaption_pipeline/autoscientist-pilot.md) tests DeepSeek V4.1 Flash through Adaption with synthetic teaching only. Production uses Gemma and Prompt A. No learner-facing control or model changes. Count missing or unusable model responses separately from a justified STUCK. Review Thai merge and weighted-average cases before any change of model. No learner data enters training or validation.
+The [Student pilot](adaption_pipeline/autoscientist-pilot.md) tested DeepSeek V4.1 Flash separately. [Gemma training](adaption_pipeline/evidence/gemma-sft.md) uses synthetic teaching only. Production uses base Gemma and Prompt A. Count unusable responses separately from a justified STUCK. Review Thai merge and weighted-average cases before any model change.

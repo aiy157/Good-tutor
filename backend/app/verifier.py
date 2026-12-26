@@ -26,19 +26,46 @@ FEEDBACK = {
 }
 
 
+class ChallengeClasses(Classes):
+    @property
+    def prompt(self) -> str:
+        return super().prompt + " Round the final answer to two decimal places if needed, rounding ties up."
+
+
+def questions(topic: Topic, class_b_size: int | None = None):
+    """Only Class B's size can vary. Never mutate the shared lesson fixtures."""
+    if class_b_size is None:
+        return LESSONS[topic]
+    if topic != "average" or type(class_b_size) is not int or not 1 <= class_b_size <= 200:
+        raise ValueError("Invalid challenge.")
+    first, second = LESSONS["average"]
+    if class_b_size == second.size_b:
+        return first, second
+    if class_b_size == first.size_b:
+        return first, first
+    return first, ChallengeClasses(first.size_a, first.mean_a, class_b_size, first.mean_b)
+
+
 def reference(case: Classes | Lists) -> str:
     if isinstance(case, Classes):
         total = sum(size * mean for size, mean in (
             (case.size_a, case.mean_a), (case.size_b, case.mean_b)
         ))
-        return f"{total / (case.size_a + case.size_b):g}"
+        # Round from the exact integer ratio, independent of Student replay.
+        count = case.size_a + case.size_b
+        hundredths, remainder = divmod(abs(total) * 100, count)
+        if remainder * 2 >= count:
+            hundredths += 1
+        whole, fraction = divmod(hundredths, 100)
+        sign = "-" if total < 0 and hundredths else ""
+        return f"{sign}{whole}.{fraction:02d}".rstrip("0").rstrip(".")
     return str(sorted(case.left + case.right))
 
 
-def evaluate(topic: Topic, teaching: Interpretation) -> ExamResult:
+def evaluate(topic: Topic, teaching: Interpretation, class_b_size: int | None = None) -> ExamResult:
     beliefs = teaching.student_input()
     cases = []
-    for question in LESSONS[topic]:
+    for question in questions(topic, class_b_size):
         attempt = play(question, beliefs) if beliefs else Attempt(answer=None, steps=[])
         expected = reference(question)
         cases.append(CheckedCase(
@@ -56,7 +83,7 @@ def evaluate(topic: Topic, teaching: Interpretation) -> ExamResult:
         diagnosis = "stuck"
         colors = ("yellow" if beliefs else "gray", "orange", "gray")
     elif cases[0].passed and teaching.rule in ("equal", "concat"):
-        # Only these two reviewed counterexamples establish a specific cause.
+        # Only these two reviewed operations establish a specific cause.
         # On these cases the last failed operation is halve or concatenate.
         diagnosis = "misconception"
         blamed = cases[1].steps[-1].ids[0]
@@ -65,6 +92,12 @@ def evaluate(topic: Topic, teaching: Interpretation) -> ExamResult:
         # A changed fixture or engine error cannot be attributed to the learner.
         raise ValueError("No reviewed diagnosis for these attempts.")
 
+    feedback = FEEDBACK[topic][diagnosis]
+    if class_b_size == 10 and diagnosis == "verified":
+        # Matching duplicate cases cannot establish that group size was understood.
+        colors = ("green", "gray", "green")
+        feedback = "Both classes have 10 students. Both rules agree here. Try a different size to tell them apart."
+
     return ExamResult(
         rule=teaching.rule,
         beliefs=teaching.beliefs,
@@ -72,5 +105,5 @@ def evaluate(topic: Topic, teaching: Interpretation) -> ExamResult:
         nodes=[Concept(label=name, status=color) for name, color in zip(LABELS[topic], colors)],
         blamedId=blamed,
         diagnosis=diagnosis,
-        feedback=FEEDBACK[topic][diagnosis],
+        feedback=feedback,
     )

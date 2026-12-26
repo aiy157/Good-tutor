@@ -15,7 +15,9 @@ const target = isPublic ? 'https://blankslate-filo.vercel.app' : process.env.TES
 if (!isPublic) assert.match(target, /^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/?$/)
 const { origin } = new URL(target)
 const part = process.env.TEST_PART || (isPublic ? 'demo' : 'all')
-assert(['demo', 'notes', 'merge', 'all'].includes(part), 'Choose demo, notes, merge or all.')
+assert(['demo', 'notes', 'merge', 'challenge', 'all'].includes(part), 'Choose demo, notes, merge, challenge or all.')
+const challenge = part === 'challenge'
+const expectedAverage = challenge ? '62' : '65'
 const mode = 'live_adaption'
 const timeout = 75000
 const report = {
@@ -119,7 +121,22 @@ try {
     )
     for (const b of preview.beliefs) assert(b.quote && text.includes(b.quote))
     const changed = rule === 'weighted' || rule === 'compare'
-    if (!changed) await click('Yes, test my rule')
+    if (!changed) {
+      await click('Yes, test my rule')
+      if (challenge) {
+        await click('10')
+        const control = await post('Exactly 70', '/api/exam', {
+          ...teaching, rule, proof: preview.proof, class_b_size: 10,
+        })
+        assert.deepEqual(control.cases.map((c) => c.answer), ['70', '70'])
+        assert.equal(control.blamedId, null)
+        await page.getByText('Both rules give 70 for equal classes.', { exact: true }).waitFor()
+        assert.equal(await page.locator('mark.blame').count(), 0)
+        await click('Try another class size')
+        await click('90')
+        report.checks.push('equal-size-no-blame', 'reuse-confirmation')
+      }
+    }
     const exam = await post(
       changed ? 'Replay both cases' : topic === 'merge' ? 'Unsure' : 'Exactly 70',
       '/api/exam',
@@ -127,19 +144,20 @@ try {
         ...teaching,
         rule,
         proof: preview.proof,
+        ...(challenge ? { class_b_size: 90 } : {}),
       },
     )
     assert(isDeepStrictEqual(exam.beliefs, preview.beliefs), 'Confirmed teaching changed.')
     const sorted = '[1, 2, 3, 4]'
     assert.deepEqual(
       exam.cases.map((c) => c.expected),
-      topic === 'merge' ? [sorted, sorted] : ['70', '65'],
+      topic === 'merge' ? [sorted, sorted] : ['70', expectedAverage],
     )
     assert.deepEqual(
       exam.cases.map((c) => c.answer),
       topic === 'merge'
         ? [sorted, changed ? sorted : '[1, 4, 2, 3]']
-        : ['70', changed ? '65' : '70'],
+        : ['70', changed ? expectedAverage : '70'],
     )
     assert.equal(exam.diagnosis, changed ? 'verified' : 'misconception')
     assert.equal(exam.blamedId, changed ? null : ids.at(-1))
@@ -149,7 +167,7 @@ try {
     return exam
   }
 
-  if (part === 'demo' || part === 'all') {
+  if (part === 'demo' || part === 'all' || challenge) {
     await home()
     const exam = await teach(
       'Try a 60-second demo',
@@ -157,7 +175,7 @@ try {
       'equal',
     )
     await page.getByText('Why did Filo get 70?', { exact: true }).waitFor()
-    assert.deepEqual(await page.locator('.attempt .compare b').allTextContents(), ['70', '65'])
+    assert.deepEqual(await page.locator('.attempt .compare b').allTextContents(), ['70', expectedAverage])
     await click('[B1]')
     assert.equal(await page.locator('.quote mark').textContent(), exam.beliefs[0].quote)
     await click('[B2]')
@@ -165,7 +183,8 @@ try {
     await click('What Filo saw')
     const shown = await page.locator('dialog').innerText()
     for (const b of exam.beliefs) assert(shown.includes(b.statement))
-    assert(!shown.includes('65') && !shown.includes('Exactly 70'))
+    assert(!shown.includes(expectedAverage) && !shown.includes('Exactly 70'))
+    if (challenge) assert.match(shown, /Class B has 90 students/)
     await click('Close')
     await click('Edit my rule')
     await click('Use the demo correction')
@@ -175,7 +194,8 @@ try {
       'weighted',
     )
     await page.getByText('What changed for Filo?', { exact: true }).waitFor()
-    assert.deepEqual(await page.locator('.replay .compare b').allTextContents(), ['70', '65'])
+    assert.deepEqual(await page.locator('.replay .compare b').allTextContents(), ['70', expectedAverage])
+    if (challenge) report.checks.push('class-b-90-repair-to-62')
     await click('Try it yourself')
     await page.getByRole('spinbutton').fill('15')
     await page.getByLabel('Count each item once.').check()

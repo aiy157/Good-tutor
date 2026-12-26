@@ -17,7 +17,7 @@ from .schemas import (
     Interpretation, Rule, StrictModel, Teaching,
 )
 from .teaching import OPERATIONS
-from .verifier import LESSONS, evaluate
+from .verifier import ChallengeClasses, evaluate, questions
 
 
 async def complete(prompt: str, *, target: str = "base", schema: dict | None = None) -> str:
@@ -95,6 +95,8 @@ def _student_schema() -> dict:
 
 def _feedback_choices(topic: str, result: ExamResult) -> list[str]:
     # Keep the model from inventing an alternative answer key in its commentary.
+    if result.cases[0].prompt == result.cases[1].prompt:
+        return [result.feedback]
     if result.diagnosis == "verified":
         return [result.feedback, "What made this rule work in both cases?"]
     if topic == "average":
@@ -239,8 +241,11 @@ def _normalize_answer(raw: str) -> str:
     raw = raw.strip()
     if match := re.fullmatch(r"(-?[0-9]+)(?:\.0+)?", raw):
         return str(int(match[1]))
+    # Never round a model mistake into a match. Only discard redundant zeros.
+    if re.fullmatch(r"[0-9]+\.[0-9]{1,2}0*", raw):
+        return raw.rstrip("0")
     if not re.fullmatch(r"\[[0-9, \t\n\r-]*\]", raw):
-        raise ValueError("Expected an integer or list of integers.")
+        raise ValueError("Expected a decimal with at most two places or a list of integers.")
     value = json.loads(raw)
     if isinstance(value, list) and all(type(item) is int for item in value):
         return json.dumps(value)
@@ -279,17 +284,18 @@ async def exam_live(teaching: Confirmation) -> ExamResult:
     if not active:
         # No legal citation exists. Block generation before showing a case to a model.
         # The raw model evaluation CLI deliberately bypasses this product guard.
-        return evaluate(teaching.topic, lesson)
+        return evaluate(teaching.topic, lesson, teaching.class_b_size)
+    pair = questions(teaching.topic, teaching.class_b_size)
     attempts = await asyncio.gather(*(
         complete(student_prompt(question.prompt, active), target="student", schema=_student_schema())
-        for question in LESSONS[teaching.topic]
+        for question in pair
     ), return_exceptions=True)
     for attempt in attempts:
         if isinstance(attempt, BaseException):
             raise attempt
     # Use replay only for independent checks and deterministic map/blame metadata.
     # Never send it to the Student or substitute its steps for a failed model call.
-    oracle = evaluate(teaching.topic, lesson)
+    oracle = evaluate(teaching.topic, lesson, teaching.class_b_size)
     cases = [_checked_case(raw, check) for raw, check in zip(attempts, oracle.cases, strict=True)]
     choices = _feedback_choices(teaching.topic, oracle)
     schema = Review.model_json_schema()
@@ -303,14 +309,15 @@ async def exam_live(teaching: Confirmation) -> ExamResult:
         "exist. Set faithful to true if both executions follow the given procedure. "
         "Set it to false for invented actions, incorrect arithmetic, or using another rule. "
         "Do not judge whether the procedure itself is a good one. "
-        "Return a JSON object with faithful (boolean) "
+        + ("Allow rounding to two decimal places, rounding ties up. " if isinstance(pair[1], ChallengeClasses) else "")
+        + "Return a JSON object with faithful (boolean) "
         "and feedback (copy the most helpful sentence from feedback_options verbatim).\n"
         + json.dumps({
             "beliefs": active,
             "cases": [
                 {"inputs": asdict(question), "steps": [step.model_dump() for step in case.steps],
                  "answer": case.answer}
-                for question, case in zip(LESSONS[teaching.topic], cases, strict=True)
+                for question, case in zip(pair, cases, strict=True)
             ],
             "feedback_options": choices,
         }, ensure_ascii=False)

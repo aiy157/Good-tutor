@@ -1,10 +1,12 @@
 # BlankSlate Student data and evaluation
 
+**AutoScientist launched on 27 December 2026 at 01:21:16 ICT.** The first status for `google/gemma-4-31B-it` was `running` with 0/1 iterations complete and no metrics. The web app still serves hosted `gemma-4-31b-it` with Prompt A. Read the [Gemma SFT evidence](./evidence/gemma-sft.md) and [check the existing run](autoscientist-pilot.md) before taking any action. **Do not submit another job.**
+
 The live commands `eval_leakage.py --live`, `check_student.py --adaption`, `probe_behavior.py --live`, and `prompt_ab.py` or `hosted_validation.py` with `--live` or `--resume` contact hosted providers. Native raw calls use the [Adaption Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create). The explicit `--live --base-only --local-adaption` combination, live probe, prompt trial and hosted validation read the root `.env` via the credential allowlist. All data below is synthetic. No learner history or course uploads are used.
 
 The separate [web pilot](../README.md#enable-supervised-adaption-inference) uses strict Chat Completions schemas and server-side checks. The [first completed hosted run](evidence/adaption-web-20261222.md) covers the application. Do not count it toward the raw comparison or combine model scores across different configurations.
 
-## Before training
+## Standalone base smoke check
 
 1. Configure the base hosted model and key on the backend. Run `python adaption_pipeline/check_student.py --adaption --max-calls 3 --out base-smoke.json` from an activated environment to spend at most three requests. This uses one development question, with the same public facts and two beliefs in all three variants. It tests raw Student responses outside of the Grader. A nonzero exit indicates a failed check or incomplete run. Preserve the report even when it fails.
 2. Review the original text of each calculation against its cited operation. Correct identifiers alone can accompany an arithmetic error. Do not use this development question to report a fine-tuning effect. The smoke check expects exact answer strings. The larger paired evaluation allows equivalent numeric formatting.
@@ -26,7 +28,7 @@ From the repository root with the backend requirements installed, run the follow
 .\.venv\Scripts\python.exe adaption_pipeline/eval_leakage.py --dry-run
 ```
 
-Run `python adaption_pipeline/prepare_sft.py` to reproduce [the v2 training candidate](data/sft_v2/train.csv) and [manifest](data/sft_v2/manifest.json). Use `eval_leakage.py --dry-run --corpus validation --base-only --groups 20` to preview 60 calls and `eval_leakage.py --dry-run --corpus final` to preview 144 paired calls. Use validation for development only. The final exam requires all 24 groups and both models. Neither dry run contacts an endpoint.
+Run `python adaption_pipeline/prepare_sft.py` to reproduce the [2,160 original v2 training rows](data/sft_v2/train.csv) and [frozen split manifest](data/sft_v2/manifest.json). The Gemma export below expands only the training split. Use `eval_leakage.py --dry-run --corpus validation --base-only --groups 20` to preview 60 calls and `eval_leakage.py --dry-run --corpus final` to preview 144 paired calls. Use validation for development only. The final exam requires all 24 groups and both models. Neither dry run contacts an endpoint.
 
 ### Original corpus for historical reproducibility
 
@@ -96,11 +98,26 @@ A fresh `--live NEW.jsonl --max-calls 384` run costs up to 384 provider attempts
 
 ## Adaption training handoff
 
-Only [v2 train.csv](data/sft_v2/train.csv) is intended for the proposed pilot. The CSV has two string columns, `prompt` and `completion`. Completions contain JSON. To preserve intentionally incorrect teaching, use raw processing, map the columns by these exact names and choose instruction SFT. Raw processing skips Adaptive Data transformation. This workflow is documented in [Adaption's guide to non-adapted data](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data) and the [AutoScientist quickstart](https://docs.adaptionlabs.ai/autoscientist-quickstart/).
+[prepare_gemma.py](prepare_gemma.py) retained the original training rows and added 8,640 synthetic examples. The resulting 10,800 rows cover ten families and 1,800 bilingual question pairs. Each language has 5,400 rows and each condition has 3,600. Of the 3,600 `STUCK` targets, 3,308 retain beliefs and 292 have an empty store. Validation and final answers remain outside training.
 
-Verify the processed count, chosen model's [minimum row count](https://docs.adaptionlabs.ai/autoscientist/supported-models/), training estimate and checkpoint serving plan before using credits. This folder does not upload, fine-tune or deploy anything. Keep the held-out file and its templates out of augmentation, model selection and prompt editing.
+The sole upload was `.test-output/gemma-sft/train.csv`, processed in [raw mode](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data) with `prompt` and `completion` columns. The provider reported 10,800 processed rows. [gemma_run.py](gemma_run.py) requested instruction SFT in chat format, LoRA, one epoch, one iteration, no input loss and zero domain or general augmentation rows. The training charge and a matched inference endpoint remain unconfirmed.
+
+To rebuild a missing CSV offline, run `python adaption_pipeline/prepare_gemma.py` from the repository root. Verify SHA-256 `848c23fab20822ae0482341b6c8f7c17162a80f7d12e9c8a7e6131c1dbeeab35`. Preserve `.test-output/gemma-sft/run.json` privately. The [status instructions](autoscientist-pilot.md) use the isolated `adaption==0.21.0` SDK and query Adaption. The `upload` and `launch` actions can create resources. Do not use them to resume or inspect the run.
+
+### Gemma evaluation gate
+
+Record any platform win rate separately. To assess Filo, verify the training parent and its served base ID, a distinct served checkpoint from this run and access to both through direct Adaption inference. A run ID or downloadable weights alone cannot establish these facts. Keep the production model unchanged pending evaluation.
+
+Use `--corpus validation` first, then lock the checkpoint and settings before the single paired `--corpus final` run. Both require `--parent-model` equal to the verified `ADAPTION_BASE_MODEL` for live use. No custom chat URLs are allowed for these two corpora. The following commands plan 480 and 144 calls respectively and make zero requests.
+
+```powershell
+.\.venv\Scripts\python.exe adaption_pipeline/eval_leakage.py --dry-run --corpus validation
+.\.venv\Scripts\python.exe adaption_pipeline/eval_leakage.py --dry-run --corpus final
+```
 
 ## Paired live comparison
+
+The example in this section uses the historical `heldout` corpus. It cannot replace the frozen Gemma final exam.
 
 Use the original base checkpoint and the separately served trained checkpoint. Configure `ADAPTION_BASE_MODEL`, `ADAPTION_FINETUNED_MODEL_ID` and `ADAPTION_API_KEY` in the environment. For a separately hosted model set the complete chat-completions URL in `BASE_CHAT_URL` or `TUNED_CHAT_URL` and its corresponding `BASE_CHAT_API_KEY` or `TUNED_CHAT_API_KEY`. The corresponding model ID is still required. A model name alone cannot establish checkpoint provenance. Record the actual training run, parent model, serving versions and any chat-template differences when publishing results.
 

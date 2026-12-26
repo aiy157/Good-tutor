@@ -1,8 +1,76 @@
 # Filo Student · Adaption hosted validation และ AutoScientist
 
-24 ธ.ค. 2026 · ผู้ใช้เลือก **DeepSeek V4.1 Flash** สำหรับทดสอบ Filo บน Adaption ด้วยเครดิตของบัญชี ไม่มีการรันโมเดลในเครื่อง เว็บเดิมยังใช้ Gemma 4 31B และ Prompt A ผู้ใช้จะเลือกโมเดลฝึกแยกต่างหาก ยังไม่ได้อัปโหลดข้อมูลหรือสร้าง training job
+**เริ่มฝึก Gemma 4 31B Instruct บน AutoScientist แล้ว** เมื่อ 27 ธ.ค. 2026 เวลา 01:21:16 ICT สถานะแรกเป็น `running` จบ 0 จาก 1 iteration ยังไม่มีคะแนนหรือ checkpoint ให้ดาวน์โหลด ดู [หลักฐาน Gemma SFT](./evidence/gemma-sft.md) สำหรับสถานะที่บันทึกไว้ ยังไม่ยืนยันราคาฝึกหรือ endpoint สำหรับเปรียบเทียบโมเดลคู่ที่ตรงกัน เว็บยังใช้ hosted `gemma-4-31b-it` และ Prompt A
 
-## รุ่นที่ทดสอบผ่าน Adaption ได้
+## ติดตามงานเดิม
+
+**ใช้ `status` เท่านั้น ห้ามสั่ง `upload` หรือ `launch` ซ้ำ** เก็บ `.test-output/gemma-sft/run.json` ในเครื่อง ไฟล์นี้มี dataset ID, run ID และผลล่าสุด อย่าเผยแพร่ไฟล์หรือคีย์
+
+อ่านสถานะที่บันทึกล่าสุดในเครื่องโดยไม่เรียก API จากโฟลเดอร์รากของโครงการ
+
+```powershell
+(Get-Content -Raw -LiteralPath .test-output/gemma-sft/run.json | ConvertFrom-Json).result
+```
+
+คำสั่งถัดไปติดต่อ Adaption เพื่ออ่านสถานะจริงและอัปเดตไฟล์เดิม ใช้ SDK `adaption==0.21.0` ที่ติดตั้งแยกไว้ใน `.test-output/adaption-sdk` และอ่าน `ADAPTION_API_KEY` จาก environment หรือ `.env` ของโครงการ
+
+```powershell
+$previousPath = $env:PYTHONPATH
+try {
+    $env:PYTHONPATH = (Resolve-Path -LiteralPath .test-output/adaption-sdk).Path
+    .\.venv\Scripts\python.exe adaption_pipeline/gemma_run.py status
+} finally {
+    $env:PYTHONPATH = $previousPath
+}
+```
+
+หาก CSV หาย ให้สร้างเฉพาะไฟล์ฝึกกับ manifest จากข้อมูลที่ล็อกไว้ด้วย `.\.venv\Scripts\python.exe adaption_pipeline/prepare_gemma.py` แบบออฟไลน์ หากไฟล์สถานะหาย [gemma_run.py](gemma_run.py) จะค้นหาชุดข้อมูลชื่อ `BlankSlate-Filo-848c23fab20822ae` และงานเดิมของชุดนั้น หากไม่พบ พบซ้ำ hash ไม่ตรง หรือผลการสร้างยังไม่ชัดเจน ให้ตรวจใน dashboard ก่อน ห้ามลบ `launch_requested` หรือสร้างงานใหม่เพื่อแก้ปัญหาการอ่านสถานะ
+
+## ค่าที่ส่งให้ AutoScientist
+
+| รายการ | ค่าที่ใช้ |
+|---|---|
+| Training ID | `google/gemma-4-31B-it` รุ่นข้อความ |
+| ไฟล์เดียวที่อัปโหลด | `.test-output/gemma-sft/train.csv` ผ่าน [raw processing](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data/) ครบ 10,800 แถว |
+| SHA-256 | `848c23fab20822ae0482341b6c8f7c17162a80f7d12e9c8a7e6131c1dbeeab35` |
+| คอลัมน์ CSV | `prompt` และ `completion` โดย completion เป็น JSON ผลตอบกลับตอนสร้างงานระบุ `original_prompt` และ `original_completion` |
+| วิธีฝึก | Instruction SFT, chat format, LoRA, 1 epoch, สูงสุด 1 iteration, `train_on_inputs=False` |
+| Augmentation | domain 0 แถว และ general 0 แถว เพื่อรักษากฎสมมติและคำตอบ `STUCK` |
+
+## ชุดข้อมูลที่ล็อกไว้
+
+| ไฟล์ | ขนาด | การใช้งาน |
+|---|---:|---|
+| [train.csv เดิมของ v2](data/sft_v2/train.csv) | 720 กลุ่ม / 2,160 แถว | เป็นส่วนหนึ่งของชุดฝึก Gemma |
+| [ชุดฝึกจาก prepare_gemma.py](prepare_gemma.py) | 3,600 กลุ่ม / 10,800 แถว | รวมชุดเดิมและตัวอย่างใหม่ 8,640 แถว |
+| [validation.jsonl](data/sft_v2/validation.jsonl) | 80 กลุ่ม / 240 แถว | ใช้ประเมินเพื่อเลือก checkpoint เก็บเฉลยแยกไว้ |
+| [final.jsonl](data/sft_v2/final.jsonl) | 24 กลุ่ม / 72 แถว | ใช้เปรียบเทียบครั้งเดียวหลังล็อกโมเดลและการตั้งค่า |
+
+ชุดฝึก Gemma มี 1,800 คู่คำถามไทยและอังกฤษที่ใช้ตัวเลขเดียวกัน ภาษาละ 5,400 แถว แต่ละคำถามมี valid, counterfactual และ missing อย่างละหนึ่งแถว รวม 3,600 แถวต่อเงื่อนไข ในกลุ่ม missing มี 292 แถวที่ไม่มี belief อีก 3,308 แถวยังมีข้อมูลแต่ขาดกฎที่จำเป็น ต้องตอบ `STUCK` ทั้งสองแบบ
+
+สิบหัวข้อครอบคลุมค่าเฉลี่ยถ่วงน้ำหนักและ Merge Sort ที่ใช้ในเว็บ รวมถึงการซื้อของ การจัดบรรจุ ค่าต่ำสุด สแตก กำลังสอง ค่าปรับ ราคากระเบื้อง และร้อยละ คำตอบ Merge แบบเปรียบเทียบอ้างสองกฎ การต่อรายการอ้างหนึ่งกฎ กฎสมมติใช้ฝึก Student เท่านั้น ห้ามนำไปเป็นเฉลยของ Grader
+
+ตัวสร้างข้อมูลตรวจ [manifest ของ v2](data/sft_v2/manifest.json) ก่อนเพิ่มตัวอย่างด้วย seed `27122601` และตรวจ prompt ซ้ำ คำตอบกับ scorer และ citation ID เทียบกับกฎที่มีอยู่ ตรวจจำนวนแถวและ hash ของไฟล์ที่ส่งจริงได้จาก [manifest ของ Gemma](evidence/gemma-sft-manifest.json)
+
+ชุด validation ใช้แม่แบบเดิมกับเลขชุดอื่น ส่วน final ใช้หกหัวข้อและแม่แบบที่แยกจากชุดฝึกและ validation การตรวจซ้ำหลังแทนตัวเลขไม่รับประกันว่าโจทย์ทุกคู่ต่างกันด้านความหมาย เก็บ validation, final, ผลประเมิน และข้อมูลผู้เรียนออกจากการฝึกเสมอ
+
+## เมื่อ AutoScientist จบงาน
+
+1. บันทึกสถานะ เวลาเสร็จ จำนวน iteration, `best_win_rate` และ `download_available` ตามจริง แยก [Training Winrates](https://docs.adaptionlabs.ai/autoscientist/interpreting-results) ของแพลตฟอร์มออกจากผลสอบ Filo หากคะแนนเป็นค่าว่างให้ระบุว่ายังไม่มีข้อมูล
+2. ยืนยันว่า Adaption ให้เรียกทั้ง Base และ checkpoint ที่ฝึกจาก parent เดียวกันได้จริง ตรวจชื่อรุ่นและรุ่นที่ให้บริการจากหลักฐานของผู้ให้บริการ อย่าใช้ run ID หรือ [ไฟล์ checkpoint](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) แทน inference ID หากยังยืนยันไม่ได้ให้หยุดที่รายงานสถานะและผลจากแพลตฟอร์ม
+3. เมื่อยืนยันได้แล้ว ให้ใช้ [แผนประเมินแบบจับคู่](README.md#gemma-evaluation-gate) ผ่าน direct Adaption ทั้งสองรุ่น กำหนด `--parent-model` ให้ตรงกับ `ADAPTION_BASE_MODEL` ที่ตรวจสอบแล้ว ชุด validation ครบ 80 กลุ่มใช้ 480 คำขอ ส่วน final ครบ 24 กลุ่มใช้ 144 คำขอ คำสั่ง `--dry-run` ตรวจแผนโดยไม่เรียกโมเดล
+
+### เกณฑ์ตัดสินที่กำหนดไว้ก่อนเห็นคะแนน
+
+- เลือก checkpoint ด้วย validation เท่านั้น ต้องผ่านครบสามเงื่อนไขมากกว่า Base โดยไม่เพิ่ม false abstention, invalid JSON หรือคำตอบเมื่อขาดกฎ ตรวจ regression ค่าเฉลี่ยและ Merge ภาษาไทยแยก ถ้าไม่ผ่านให้เก็บผลและคงระบบเดิม
+- หลังล็อกการตั้งค่า ประเมิน final ทั้ง 24 กลุ่มแบบจับคู่ รายงานทั้งชนะ เสีย และเสมอ แยก valid, counterfactual, missing, false stops, invalid และ citation errors ตรวจ trace ผิดเลขหรืออ้างกฎผิดแม้ ID ถูกด้วยมือ รวมกรณี invalid ที่อาจมีคำตอบหลุด ถ้าขาดกฎต้องได้ STUCK 24/24 จึงจะผ่านเกณฑ์ด้านนี้ ผลขนาดเล็กเป็นหลักฐานเฉพาะชุดทดสอบ
+- การฝึกเสร็จไม่สลับโมเดลบนเว็บโดยอัตโนมัติ คง hosted Gemma และ Prompt A สำหรับเดโมจนกว่าจะยืนยัน endpoint ผ่านเกณฑ์ด้านบน และตรวจ schema กับ flow จริงครบก่อน freeze 27 ธ.ค. 2026 เวลา 15:30 ICT
+
+## ผลและตัวเลือกเดิม ณ 24 ธ.ค. 2026
+
+ผู้ใช้เลือก **DeepSeek V4.1 Flash** สำหรับการทดสอบ hosted validation แยกจากงานฝึก Gemma รายการด้านล่างสะท้อนสิทธิ์บัญชีในวันนั้น
+
+### รุ่นที่ทดสอบผ่าน Adaption ได้
 
 ตรวจ `GET /api/v1/models?type=hosted` ด้วย key โครงการ ได้ HTTP 200 รายการขึ้นกับสิทธิ์ของบัญชี ดู [ราคาและชนิด input](https://docs.adaptionlabs.ai/inference-stacks/models/) และ [Chat Completions](https://docs.adaptionlabs.ai/api/resources/chat/subresources/completions/methods/create)
 
@@ -18,7 +86,7 @@
 | 8 | Qwen-SEA-LION-v5-397B-A17B-Plus | `qwen-SEA-LION-v5-397b-a17b-plus` |  |
 | 9 | DeepSeek V4.1 Flash | `deepseek-v4.1-flash-1017` | **เลือกทดสอบ** |
 
-## โมเดลฝึกใน AutoScientist
+### โมเดลฝึกใน AutoScientist
 
 ตรวจ `GET /api/v1/autoscientist/models` ได้ HTTP 200 ทั้ง 17 รุ่นด้านล่างคือรายการจากบัญชี ซึ่งอาจต่างจากตัวเลือกเมื่อกรองตามประเภทและขนาดของ dataset ยังไม่พบ DeepSeek รุ่นที่เลือกในกลุ่มนี้
 
@@ -42,23 +110,9 @@
 | `Qwen/Qwen3.6-27B` | sft, dpo | lora, full |
 | `Qwen/Qwen3.6-35B-A3B` | sft, dpo | lora |
 
-ใน [AutoScientist](https://docs.adaptionlabs.ai/runbooks/autoscientist-app-walkthrough) เลือก All sizes เพื่อพิจารณาทุกรุ่นที่ใช้ได้ ตรวจ Model name ในขั้น 4 และค่าใช้จ่ายในขั้น 5 ก่อนยืนยัน [ตารางขั้นต่ำ](https://docs.adaptionlabs.ai/autoscientist/supported-models/) ระบุ SFT ทั่วไปอย่างน้อย 1,000 แถว และ 10,000 ในบางรุ่น เช่น Gemma 4 31B text ต้องตรวจรุ่นที่รับข้อมูล text-only ขนาด 2,160 แถวอีกครั้งก่อนเลือก
+ชุดฝึก 2,160 แถวเดิมต่ำกว่า [จำนวนขั้นต่ำ](https://docs.adaptionlabs.ai/autoscientist/supported-models/) 10,000 แถวของ Gemma 4 31B text จึงเพิ่มเฉพาะข้อมูลฝึกเป็น 10,800 แถว
 
-## ชุดข้อมูลที่ล็อกไว้
-
-| ไฟล์ | ขนาด | ใช้เมื่อไร |
-|---|---:|---|
-| [train.csv](data/sft_v2/train.csv) | 720 กลุ่ม / 2,160 แถว | ไฟล์เดียวที่จะใช้ฝึกหลังผ่านเงื่อนไขด้านล่าง |
-| [validation.jsonl](data/sft_v2/validation.jsonl) | 80 กลุ่ม / 240 แถว | ใช้ทดสอบผ่าน API ทีละโจทย์ เก็บเฉลยแยกไว้ |
-| [final.jsonl](data/sft_v2/final.jsonl) | 24 กลุ่ม / 72 แถว | เก็บแยก ใช้ครั้งเดียวหลังล็อกโมเดลและการตั้งค่า |
-
-ใช้ชุดใหม่แทน CSV เดิม 1,260 แถว เพิ่มสุทธิ 900 แถว เก็บชุดเดิมเพื่อทำซ้ำผลเก่า แยกโจทย์ไทยและอังกฤษอย่างละ 1,080 แถวในชุดฝึก ทุกคำถามมี valid, counterfactual และ missing อย่างละหนึ่งแถว รวม 720 แถวต่อเงื่อนไข 45 จาก 720 กรณี missing ว่างจริง อีก 675 กรณีแทนกฎที่จำเป็นด้วยข้อมูลประกอบโดยคง ID และลำดับเดิม สลับตำแหน่งและเลข ID ข้ามโจทย์ ฝึกทั้งการคำนวณและการคัดลอกผลสุดท้ายเป็น JSON ตรง schema
-
-10 หัวข้อมีค่าเฉลี่ยถ่วงน้ำหนักและ Merge Sort ที่ใช้ในเว็บ รวมถึงการซื้อของ การจัดบรรจุ ค่าต่ำสุด สแตก กำลังสอง ค่าปรับ ราคากระเบื้อง และร้อยละ คำตอบ Merge แบบเปรียบเทียบอ้างสองกฎ การต่อรายการอ้างหนึ่งกฎ การสอนผิดเป็นข้อมูลจำลองเพื่อประเมิน Student เท่านั้น ห้ามใช้เป็นเฉลยของ Grader
-
-ตัวอย่างสองภาษาใช้เลขชุดเดียวกัน มีเพียง 360 กลุ่มต้นฉบับใน train แยกทั้งสองภาษาและทั้งสามเงื่อนไขพร้อมกัน validation ใช้แม่แบบเดิมและเลขคนละชุด จึงวัดการประยุกต์ในขอบเขตที่ฝึกเท่านั้น final ใช้ 6 หัวข้อและแม่แบบที่แยกจาก train และ validation ตรวจคำถามหลังแทนตัวเลขเทียบกับชุด Base, probe, A/B และ smoke แล้ว การตรวจนี้ไม่รับประกันว่าโจทย์ต่างความหมายทุกคู่ ห้ามใช้ผลประเมินเป็นตัวอย่างฝึก [Manifest และ SHA-256](data/sft_v2/manifest.json)
-
-## ทดสอบ Filo บน Adaption
+### ทดสอบ Filo บน Adaption
 
 [ผล DeepSeek V4.1 Flash](evidence/deepseek-v41-findings.md) ทำครบ 60 ครั้ง ผ่าน 51 ข้อและผ่านครบสามเงื่อนไข 11/20 กลุ่ม เก็บประวัติและคะแนนไว้แล้ว
 
@@ -75,17 +129,3 @@ $journal = 'adaption_pipeline/evidence/deepseek-v41-validation-20261224.jsonl'
 ```
 
 การใช้ `--live NEW.jsonl --max-calls 60` แทน `--dry-run` จะใช้เครดิตจริง `--resume JOURNAL --max-calls N` ทำเฉพาะข้อที่ค้างตามเพดานสะสมของ journal ที่หยุดแล้ว ใช้ `--google-dns` เมื่อจำเป็น ประเมินรุ่นอื่นด้วย input, schema และเกณฑ์เดียวกันเสมอ
-
-## ก่อนฝึก
-
-1. เลือกรุ่นฝึกแยกต่างหาก ตรวจจำนวนแถวขั้นต่ำและราคา ใช้ [raw processing](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data/) กับ CSV ชุดฝึกไฟล์เดียว map `prompt` และ `completion` ตามชื่อเดิม ห้ามส่ง validation, final หรือข้อมูลผู้เรียนเข้า training
-2. เมื่ออนุมัติให้เริ่ม แผนเบื้องต้นคือ instruction SFT + LoRA หนึ่ง iteration ตรวจว่าแพลตฟอร์มคงตัวอย่าง counterfactual และ STUCK ครบ ระบุรุ่นที่เลือกให้ชัดเจนและเก็บ run ID
-3. ดู [Training Winrates](https://docs.adaptionlabs.ai/autoscientist/interpreting-results) บน Adaption สำหรับการเปรียบเทียบบนข้อมูลที่แพลตฟอร์มสร้างจากชุดฝึก แยกผลนั้นจากคะแนนการทำตามกฎและการอ้างอิงในข้อสอบ Filo
-4. ถ้าต้องการเทียบ Base กับ tuned ด้วยโจทย์ของเรา ต้องตรวจสิทธิ์เรียกทั้งสองรุ่นบน Adaption และยืนยันว่า parent เดียวกันก่อน [ไฟล์ checkpoint](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) หรือ run ID เพียงอย่างเดียวยังยืนยันการเรียกใช้งานผ่าน API ไม่ได้ หากไม่มีเส้นทางดังกล่าว ให้รายงานผลของแพลตฟอร์มแยกไว้
-5. `eval_leakage.py --corpus final --dry-run` ตรวจแผน 144 calls เท่านั้น การรัน raw จริงต้องระบุ `--parent-model` ให้ตรงกับ Base ID และใช้ direct Adaption ทั้งคู่ เก็บ final ไว้หลังล็อก checkpoint
-
-## เกณฑ์ตัดสินที่เสนอไว้ก่อนเห็นคะแนน
-
-- เลือก checkpoint ด้วย validation เท่านั้น ต้องผ่านครบสามเงื่อนไขมากกว่า Base โดยไม่เพิ่ม false abstention, invalid JSON หรือคำตอบเมื่อขาดกฎ ตรวจ regression ค่าเฉลี่ยและ Merge ภาษาไทยแยก ถ้าไม่ผ่านให้เก็บผลและคงระบบเดิม
-- หลังล็อกการตั้งค่า ประเมิน final ทั้ง 24 กลุ่มแบบจับคู่ รายงานทั้งชนะ เสีย และเสมอ แยก valid, counterfactual, missing, false stops, invalid และ citation errors ตรวจ trace ผิดเลขหรืออ้างกฎผิดแม้ ID ถูกด้วยมือ รวมกรณี invalid ที่อาจมีคำตอบหลุด ถ้าขาดกฎต้องได้ STUCK 24/24 จึงจะผ่านเกณฑ์ด้านนี้ ผลขนาดเล็กเป็นหลักฐานเฉพาะชุดทดสอบ
-- หากผลไม่ดีขึ้น รายงานตามจริง ก่อนเปลี่ยนเว็บต้องตรวจ finite schema ของ Student และทดสอบ flow จริงซ้ำ ถ้ายังไม่มี Adaption endpoint ที่ทดสอบแล้ว หรือไม่พร้อมภายใน 26 ธ.ค. 18:00 ICT ให้คง hosted Gemma สำหรับเดโมและแยกผลทดลองออกจากเว็บ ก่อน freeze 27 ธ.ค. 15:30 ICT
