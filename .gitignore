@@ -15,6 +15,10 @@ __pycache__/
 /.vercel/
 /submission/DEVPOST.md
 /submission/VIDEO.md
+/submission/footage/
+/submission/kit/
+/submission/*.zip
+/submission/START-LIVE.cmd
 *.local
 *.pem
 *.key

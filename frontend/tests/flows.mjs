@@ -1,16 +1,22 @@
-// End-to-end checks against a running local Mock demo using a fresh Chromium profile.
+// Mock only. The public Vercel deployment requires an explicit --public opt-in.
 import { chromium } from 'playwright-core'
 import { mkdir, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
-const url = process.env.TEST_URL || 'http://127.0.0.1:8080'
+const args = process.argv.slice(2)
+const isPublic = args.length === 1 && args[0] === '--public'
+assert(!args.length || isPublic, 'Usage: node frontend/tests/flows.mjs [--public]')
+assert(!isPublic || !process.env.TEST_URL, 'Unset TEST_URL before using --public.')
+const url = isPublic
+  ? 'https://blankslate-filo.vercel.app'
+  : process.env.TEST_URL || 'http://127.0.0.1:8080'
 assert(
-  /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::[1-9]\d{0,4})?\/?$/.test(url),
+  isPublic || /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::[1-9]\d{0,4})?\/?$/.test(url),
   'Mock tests require a loopback HTTP server.',
 )
 const { origin } = new URL(url)
-const out = resolve(process.env.TEST_OUTPUT || '.test-output')
+const out = resolve(isPublic ? '.test-output/public-vercel' : process.env.TEST_OUTPUT || '.test-output')
 await mkdir(out, { recursive: true })
 const launch = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
@@ -21,7 +27,7 @@ const page = await browser.newPage({
   reducedMotion: 'reduce',
   serviceWorkers: 'block',
 })
-page.setDefaultTimeout(5500)
+page.setDefaultTimeout(isPublic ? 20000 : 5500)
 const errors = []
 const posts = []
 page.on('pageerror', (error) => errors.push(String(error)))
@@ -48,7 +54,8 @@ try {
   assert.equal(health.status(), 200, 'Mock health check failed.')
   const config = await health.json()
   assert(config.status === 'ok' && config.mode === 'mock', 'Refusing to run outside Mock mode.')
-  await page.route('**/*', async (route) => {
+  console.log('Verified Mock mode at ' + origin)
+  await page.context().route('**/*', async (route) => {
     const req = route.request()
     const target = new URL(req.url())
     const mockPost =
@@ -59,7 +66,17 @@ try {
       errors.push('Blocked unexpected destination, method or lesson mode')
       return route.abort()
     }
-    if (mockPost) posts.push(req.postDataJSON())
+    if (mockPost) {
+      const body = req.postDataJSON()
+      if (
+        !Object.keys(body).every((k) => ['topic', 'text', 'rule'].includes(k)) ||
+        JSON.stringify(body).includes('CANARY235')
+      ) {
+        errors.push('Blocked unexpected Mock payload')
+        return route.abort()
+      }
+      posts.push(body)
+    }
     // Redirected requests can bypass Playwright route handlers.
     const response = await route.fetch({ maxRedirects: 0 }).catch(() => null)
     if (!response || (response.status() >= 300 && response.status() < 400)) {

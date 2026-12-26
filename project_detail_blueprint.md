@@ -59,11 +59,11 @@ Use `python serve.py --mode adaption` for the supervised hosted pilot. The defau
 
 | Video | One continuous example |
 |---|---|
-| 0–25 s | Teach Filo to average two class means equally. Ask what happens if the lower-scoring class grows. |
-| 25–75 s | Show the prediction, 70 versus 65, the citation for “divide by two” and the exact rules Filo received. |
-| 75–120 s | Repair the rule. Replay, then let the learner solve a new problem independently. |
-| 120–160 s | Show the missing-rule guard and the hosted Adaption smoke test. Include a raw paired comparison only after a complete run. |
-| 160–175 s | Close on the difference between Filo passing and the learner applying the idea. |
+| 0–13 s | Open on Filo's 70 versus the checked 65 and ask which words caused the mistake. |
+| 13–54 s | Show Live Adaption, teach both steps and predict what happens when the second class grows. |
+| 54–100 s | Click B2, inspect the Student input and explain which steps the model and Python handle. |
+| 100–122 s | Weight each class by size. Replay the same questions to see the second answer change to 65. |
+| 122–160 s | Solve the order-time problem independently and close on the three separate outcomes. |
 
 ## 6. Adaption evidence
 Distinguish the application's citation guard from the raw Student benchmark. Empty confirmed teaching prevents an exam from reaching either model. The benchmark deliberately sends missing-rule examples to both targets and measures their actual replies. Always report which path produced an observed `STUCK`.
@@ -79,12 +79,14 @@ The [22 December 2026 Adaption pilot](adaption_pipeline/evidence/adaption-web-20
 1. Run `python serve.py --mode adaption --check` to verify model access without generation. Then use `python serve.py --mode adaption --smoke` for up to five billable calls on synthetic data through the lesson and notes routes. Review the [hosted pilot](technical_architecture.md#hosted-adaption-pilot) report in `.test-output/` before sharing any results. Record a silent correction of deliberately wrong teaching as a Student failure and withhold the learner diagnosis.
 2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) tests DeepSeek V4.1 Flash via hosted inference. Track rule following, incorrect abstention and unusable responses. This account lists different catalogs for inference and training. Select the training parent separately and check the supported dataset size and quote before starting AutoScientist. Only [v2 train.csv](adaption_pipeline/data/sft_v2/train.csv) is a candidate for upload.
 3. Compare both targets with the same [paired protocol](adaption_pipeline/README.md). Report valid solving, obedience to explicitly wrong teaching, abstention and failures together. Attribute improvement to fine-tuning only when the parent checkpoint, template and serving conditions match. If training is blocked, demonstrate real hosted inference with its limits and omit improvement claims.
-4. Publish the React and FastAPI practice demo on Vercel in Mock mode. Use hosted Adaption in a supervised session for the video. The Docker and Render option remains available.
+4. The [public practice demo](https://blankslate-filo.vercel.app) runs React and FastAPI on Vercel in Mock mode. Use hosted Adaption in a supervised session for the video. The Docker and Render option remains available.
 
 ## 7. Delivery plan
-Finish the web release, documentation, checks and recording plan by Saturday 26 December 2026 ICT. Reserve Sunday 27 December for the public demo video and Devpost submission. Aim to submit by 20:00 ICT, ahead of the [official deadline](https://forgehacks-december-2026.devpost.com/rules) at 00:00 ICT on 28 December.
-- [ ] Public frontend and backend, with end-to-end preset and upload checks.
-- [ ] Show a changed condition, repair, replay, fresh independent task and saved progress with three separate outcomes.
-- [ ] Demonstrate insufficient evidence, optional Coach help and a Student input that excludes private material.
-- [x] Include redacted evidence of real Adaption inference. Report a comparison only after a complete paired run.
-- [ ] Publish source, README, architecture diagram and a public demo video under three minutes.
+Web release verified Saturday 26 December 2026 ICT. Reserve Sunday 27 December for the public demo video and Devpost submission. Aim to submit by 20:00 ICT, ahead of the [official deadline](https://forgehacks-december-2026.devpost.com/rules) at 00:00 ICT on 28 December.
+
+- [x] Run [public browser checks](frontend/tests/flows.mjs) for both lessons, PDF/PPTX imports and mobile layouts.
+- [x] Verify a changed condition, repair, replay, fresh independent task and saved progress with three separate outcomes.
+- [x] Verify insufficient evidence, optional Coach help and exclusion of private notes from the Student input.
+- [x] Include [redacted evidence of real Adaption inference](adaption_pipeline/evidence/live-browser-20261226.md). Report a training effect only after a matched paired run.
+- [x] Publish [source and README](https://github.com/aiy157/Good-tutor) and an [architecture diagram](submission/architecture.svg).
+- [ ] Publish a demo video of at most three minutes and submit the reviewed Devpost entry.

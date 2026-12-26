@@ -1,13 +1,16 @@
 # BlankSlate
 
-Teach Filo a rule. Predict what happens when one condition changes, trace Filo’s answer back to your words, then try an unfamiliar problem yourself.
+**ForgeHacks December 2026 · AI + Education**
 
-**ForgeHacks December 2026 · AI + Education**  
-Teach “add the two averages and divide by two.” Filo gets 70 for two equal classes. Change just one class size and Filo still gets 70. The independent calculation gives 65. Click B2 to find the words that caused the mistake, repair the rule, and try a fresh problem without Filo.
+[Try the public demo](https://blankslate-filo.vercel.app) · [See live Adaption results](adaption_pipeline/evidence/live-browser-20261226.md) · [Read the model evaluation](#adaption-experiment) · [Run with your own key](#enable-supervised-adaption-inference)
+
+**What if an AI student followed your mistake?** Teach Filo to add two class averages and divide by two. With ten students in each class, 70 is correct. Change one class to thirty students. Filo still gets 70, but the combined average is 65. Click **[B2]** to find the exact words that caused the mistake, repair the rule and solve a new problem yourself.
+
+**Try it in a minute** · Choose **Try a 60-second demo → Yes, test my rule → Exactly 70 → [B2] → What Filo saw**. Close the panel and choose **Edit my rule → Use the demo correction**. The public site runs in **Mock** mode. It needs no account and makes no paid model calls.
 
 ![The Inspect screen links the learner’s words to the rule and the two results](submission/inspect.png)
 
-**For judges** · The public build is a clearly labeled Mock practice session with no account or API key. Choose **Try a 60-second demo → Yes, test my rule → Exactly 70 → [B2] → Edit my rule**. The [hosted Adaption pilot](adaption_pipeline/evidence/adaption-web-20261222.md) documents real model calls. To reproduce live mode with your own key follow [the live instructions](#enable-supervised-adaption-inference). No fine-tuning claim is made.
+**What the AI does** · In supervised **Live Adaption** mode, Gemma 4 31B extracts the learner’s rule, attempts each case in a separate request and reviews whether Filo followed the rule. Python checks the citations and arithmetic. A separate notes reviewer can compare one claim against a selected passage. The live app uses a hosted base model. The experiments below measure model behavior. We have yet to measure student learning outcomes.
 
 ![How Filo gets 70 when the answer is 65](submission/architecture.svg)
 
@@ -35,6 +38,8 @@ Open [BlankSlate](http://127.0.0.1:8080). If the environment and production buil
 
 ### Local Qwen3 8B
 
+Stop the previous server and run `.\.venv\Scripts\python.exe serve.py --mode local` from the repository root for this optional mode.
+
 Install Ollama and make sure `ollama list` includes the local `qwen3:8b` model. The launcher checks the [local model list](https://docs.ollama.com/api/tags), reuses a running service or starts a loopback-only instance if necessary. It never pulls a model. The default Ollama port is 11434. Set `LOCAL_OLLAMA_PORT` to change it. Web and inference ports must be different.
 
 Confirm **Local Qwen3 8B** in the footer and `local_ollama` at `/api/health`. This health route checks configuration. The first inference can take minutes on a cold laptop. Student calls use separate contexts and run one at a time. The selected passage and your explanation are limited to 2,000 characters each in this mode. Shorten a long explanation or select fewer pages for AI review. No course file is sent to Filo. Qwen runs without the Adaption key or its request budget.
@@ -51,6 +56,8 @@ npm run dev --prefix frontend -- --host 127.0.0.1
 ```
 
 ## Enable supervised Adaption inference
+
+**26 December · [Recorded session and redacted log](adaption_pipeline/evidence/live-browser-20261226.md)**. The complete two-round lesson used eight hosted calls. The citation led to “divide by two”, the corrected rule produced 65, and the independent task and saved progress checks passed.
 
 **24 December · [Live browser evidence](adaption_pipeline/evidence/live-browser-20261224.md)**. The weighted average lesson, Merge Sort repair and a Custom Notes contradiction passed in Chrome using Adaption. See the record for two earlier failures and the fixes. The public practice deployment does not expose this key.
 
@@ -77,11 +84,11 @@ The pilot uses synthetic examples through all three FastAPI routes. It requires 
 
 Open [BlankSlate Live](http://127.0.0.1:8083) and verify `live_adaption` at [/api/health](http://127.0.0.1:8083/api/health). Health checks configuration only. A complete teach, test, repair and replay costs eight model calls, plus one for optional Free recall. The local Adaption launcher defaults to 14 model attempts per process on loopback port 8083. Set `LIVE_MAX_CALLS` and `PORT` in the shell to override. The separate environment-only deployment defaults to 60 calls. Both allow eight paid web requests per minute. Failed attempts count. Starting another process creates a new budget, so use account-level controls for monetary limits.
 
-Set `ADAPTION_FINETUNED_MODEL_ID` in the process environment only for a tested Student endpoint. A training run ID or [downloadable LoRA](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) alone does not provide one. See [deployment](DEPLOY.md) for the Render Blueprint.
+Set `ADAPTION_FINETUNED_MODEL_ID` in the process environment only for a tested Student endpoint. A training run ID or [downloadable LoRA](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) alone does not provide one. See [deployment](DEPLOY.md) for Vercel and the alternative Render Blueprint.
 
 ## Follow a lesson
 
-1. Click **Try the Qwen3 demo** in Local or **Try a 60-second demo** in Mock. Confirm the example, then commit your own prediction.
+1. Click **Try the Qwen3 demo** in Local or **Try a 60-second demo** in Mock or Live. Confirm the example, then commit your own prediction.
 2. In **Inspect**, select the citation next to the second operation. Review the matching phrase, the concept, the independent calculation and **What Filo saw**.
 3. Choose **Edit my rule**. Rewrite the rule or choose **Use the demo correction**. Teach Filo, confirm the interpretation and replay.
 4. Answer the new problem and select the method you used. A hint marks that task as assisted. A fresh unassisted pass earns a concept checkmark.
@@ -98,6 +105,8 @@ The **Merge sort** lesson focuses on the merge step. Try “Concatenate left the
 - The Student receives public problem facts and the confirmed statements. A separate checker computes expected answers. The rules are described in [the architecture](technical_architecture.md) and [functional specification](product_functional_specifications.md).
 
 ## Checks
+
+With Chrome installed, run `node frontend/tests/flows.mjs --public` from the repository root to check the deployed practice site. Leave `TEST_URL` unset. This opt-in test targets only the public demo, checks Mock mode first and uses synthetic lessons and fixtures. Screenshots go to `.test-output/public-vercel/`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v

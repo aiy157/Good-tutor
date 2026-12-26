@@ -2,6 +2,8 @@
 
 ## Vercel practice demo
 
+The [public site](https://blankslate-filo.vercel.app) serves the GitHub `main` branch. Check [the API status](https://blankslate-filo.vercel.app/api/health) for `status=ok` and `mode=mock`. The health route alone cannot verify a lesson.
+
 Import the repository at its root using the Other preset and `vercel.json`. The React build is under `frontend/dist`. The Python function in `api/index.py` serves the API in Mock mode only. Do not upload any key. Verify the public home page and `/api/health`, then try the synthetic lesson and file imports. For real Adaption calls, use the [supervised launcher](README.md#enable-supervised-adaption-inference). Keep a single process so signed previews and rate limits remain consistent.
 
 ## Alternative Docker deployment on Render

@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-26",
+  "appRevision": "72d6ab8",
+  "input": "synthetic weighted average lesson",
+  "runs": [
+    {
+      "build": "stale local frontend",
+      "browser": {
+        "utc": "2026-12-26T07:57:35.097Z",
+        "mode": "live_adaption",
+        "part": "demo",
+        "requests": [
+          {
+            "path": "/api/interpret",
+            "status": 200,
+            "elapsedMs": 12849
+          },
+          {
+            "path": "/api/exam",
+            "status": 200,
+            "elapsedMs": 14668
+          }
+        ],
+        "checks": [],
+        "passed": false
+      },
+      "providerResponses": [
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "build": "fresh production build",
+      "browser": {
+        "utc": "2026-12-26T08:01:26.767Z",
+        "mode": "live_adaption",
+        "part": "demo",
+        "requests": [
+          {
+            "path": "/api/interpret",
+            "status": 200,
+            "elapsedMs": 8252
+          },
+          {
+            "path": "/api/exam",
+            "status": 200,
+            "elapsedMs": 15213
+          },
+          {
+            "path": "/api/interpret",
+            "status": 200,
+            "elapsedMs": 5115
+          },
+          {
+            "path": "/api/exam",
+            "status": 200,
+            "elapsedMs": 7282
+          }
+        ],
+        "checks": [
+          "weighted-average",
+          "citation-highlight",
+          "student-input",
+          "repair",
+          "transfer",
+          "save-reload"
+        ],
+        "passed": true
+      },
+      "providerResponses": [
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
