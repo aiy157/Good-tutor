@@ -1,6 +1,26 @@
 # BlankSlate on Adaption · 26 December 2026
 
-**Filo repeated the learner's mistake, then changed its answer after the learner edited the rule.** Chrome ran the weighted average lesson against a local FastAPI server. Adaption served the untuned `gemma-4-31b-it` model for all eight calls in the completed session. The later public release has separate [Live](https://blankslate-filo.vercel.app) and [Mock](https://blankslate-filo.vercel.app/?practice=1) entry points.
+**Filo repeated the learner's mistake, then changed its answer after the learner edited the rule.** Try the [Live lesson](https://blankslate-filo.vercel.app) or [Mock practice](https://blankslate-filo.vercel.app/?practice=1).
+
+## Public Vercel deployment
+
+Chrome exercised revision `6f24b14` in Live Adaption mode at the public URL. The [browser report](public-browser-20261226.json) records **9 successful lesson requests**. The [public runner](../../frontend/tests/adaption.mjs) used only synthetic examples. These are browser observations. The per-call provider statuses below come from the separately recorded session.
+
+| Live scenario | Lesson requests | Observed result |
+|---|---:|---|
+| Weighted average | 4 | Filo returned 70 against the checked 65. Citation B2 highlighted the source. The repair, independent answer of 15 and saved progress survived the flow. |
+| Merge sort | 4 | Concatenating the lists failed on the changed case. Comparing remaining elements and appending the remainder resolved it. |
+| Free recall | 1 | The notes reviewer flagged “four sides” as contradictory and provided exact quotes from the claim and the passage. |
+
+The separate Mock suite passed both topics, Thai input, PDF and PPTX import, the Coach, opt-in saving and mobile layouts after deployment. One earlier reload timed out while deployment was changing. A simulated HTTP 429 in Chrome preserved the learner's text, showed the retry delay and opened Mock practice in a separate tab. [Offline quota tests](../../backend/tests/test_public_quota.py) also exercise competing requests for the final slot and failure of the private store.
+
+## Production quota check
+
+In the same ten-minute window, three additional synthetic notes requests returned HTTP 200. After 12 successful actions on this connection, the next Live request returned **HTTP 429** with a **64-second** retry delay. The explicit Mock tab still returned a valid interpretation. The site-wide daily cap was tested with isolated fixtures to preserve the public allowance.
+
+## Recorded session
+
+Chrome ran the weighted average lesson against a local FastAPI server. Adaption served the untuned `gemma-4-31b-it` model for all eight calls in the completed session. The video uses this session.
 
 | What changed | Equal classes | Second class grows | Independent check |
 |---|---:|---:|---|

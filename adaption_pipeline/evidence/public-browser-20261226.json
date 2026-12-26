@@ -1,0 +1,92 @@
+{
+  "appRevision": "6f24b14",
+  "runs": [
+    {
+      "utc": "2026-12-26T13:10:16.466Z",
+      "origin": "https://blankslate-filo.vercel.app",
+      "mode": "live_adaption",
+      "part": "demo",
+      "requests": [
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1351
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 1874
+        },
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1122
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2712
+        }
+      ],
+      "checks": [
+        "weighted-average",
+        "citation-highlight",
+        "student-input",
+        "repair",
+        "transfer",
+        "save-reload"
+      ],
+      "passed": true
+    },
+    {
+      "utc": "2026-12-26T13:10:55.817Z",
+      "origin": "https://blankslate-filo.vercel.app",
+      "mode": "live_adaption",
+      "part": "notes",
+      "requests": [
+        {
+          "path": "/api/notes/review",
+          "status": 200,
+          "elapsedMs": 1106
+        }
+      ],
+      "checks": [
+        "notes-contradiction-with-exact-quotes"
+      ],
+      "passed": true
+    },
+    {
+      "utc": "2026-12-26T13:11:04.093Z",
+      "origin": "https://blankslate-filo.vercel.app",
+      "mode": "live_adaption",
+      "part": "merge",
+      "requests": [
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1424
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 1997
+        },
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 6588
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2196
+        }
+      ],
+      "checks": [
+        "merge-sort",
+        "merge-repair"
+      ],
+      "passed": true
+    }
+  ]
+}
