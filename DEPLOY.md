@@ -1,10 +1,16 @@
-# BlankSlate public preview
+# BlankSlate deployments
 
-## Vercel practice demo
+## Vercel public demo
 
-The [public site](https://blankslate-filo.vercel.app) serves the GitHub `main` branch. Check [the API status](https://blankslate-filo.vercel.app/api/health) for `status=ok` and `mode=mock`. The health route alone cannot verify a lesson.
+The [public demo](https://blankslate-filo.vercel.app) and [explicit Mock practice](https://blankslate-filo.vercel.app/?practice=1) share the same Vercel project. Deploy from the repository root with the Other preset and `vercel.json`. GitHub `main` builds React into `frontend/dist`. The Python entry point is `api/index.py` with dependencies in the root `requirements.txt`.
 
-Import the repository at its root using the Other preset and `vercel.json`. The React build is under `frontend/dist`. The Python function in `api/index.py` serves the API in Mock mode only. Do not upload any key. Verify the public home page and `/api/health`, then try the synthetic lesson and file imports. For real Adaption calls, use the [supervised launcher](README.md#enable-supervised-adaption-inference). Keep a single process so signed previews and rate limits remain consistent.
+1. Keep Preview and Development without hosted credentials. The Vercel entry point defaults to Mock. For a new deployment, change the exact production origin in `backend/app/public_quota.py` and `frontend/src/lesson.ts` before enabling Live.
+2. Connect a [private Blob store](https://vercel.com/docs/cli/blob) to Production only. Use the integration's `BLOB_READ_WRITE_TOKEN` or its `BLOB_STORE_ID` with runtime OIDC. Keep the same store across releases. The [Python SDK](https://vercel.com/docs/vercel-blob/python-sdk-reference) writes one-byte, create-only slots. Storage availability and [operation limits](https://vercel.com/docs/vercel-blob/usage-and-pricing) affect Live availability.
+3. Set `ADAPTION_API_KEY` and a distinct, random `BLANKSLATE_PREVIEW_SECRET` as Sensitive Production variables. Use at least 32 random bytes encoded as unpadded URL-safe text for the signing key. Never place either value in a `VITE_*` variable, Git or a CLI argument. Set `BLANKSLATE_PUBLIC_LIVE=1` in Production and redeploy. This entry point pins hosted Gemma 4 31B for all roles.
+4. Verify [Live health](https://blankslate-filo.vercel.app/api/health) reports `live_adaption` and [practice health](https://blankslate-filo.vercel.app/api/health?practice=1) reports `mock`. Run `node frontend/tests/flows.mjs --public` for practice. With `TEST_URL` and `TEST_PART` unset, `node frontend/tests/adaption.mjs --live --public` uses up to eight real model calls on one synthetic lesson. The health route alone cannot establish model access.
+5. To pause spending, set `BLANKSLATE_PUBLIC_LIVE=0` and redeploy. Verify that the main health route now reports `mock`. Protect or remove any still-accessible older Live deployments. Revoke the provider key immediately if it is exposed.
+
+Each paid action requires an available slot in both a ten-minute network window (12) and a UTC calendar day (100 across all clients). A lesson with one repair uses four actions. Each action can make at most three model calls. Failed attempts may consume slots. No automatic reset on redeploy. These controls bound request counts, not currency. If a counter cannot be reserved, no model is called. The user can explicitly open Practice in another tab.
 
 ## Alternative Docker deployment on Render
 

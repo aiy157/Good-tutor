@@ -272,11 +272,21 @@ async def _local_complete(url: str, prompt: str, schema: dict | None) -> str:
 
 
 @contextmanager
+def reserved_calls(calls: int):
+    """Bind the exact call ceiling to one route, including concurrent Student tasks."""
+    reservation = _Reservation(calls)
+    token = _web.set(reservation)
+    try:
+        yield reservation
+    finally:
+        _web.reset(token)
+
+
+@contextmanager
 def web_request(calls: int = 1):
     """Reserve an entire route before starting. The CLI has an independent cap."""
     global _calls
     now = monotonic()
-    reservation = _Reservation(calls)
     with _lock:
         while _requests and _requests[0] <= now - 60:
             _requests.popleft()
@@ -286,14 +296,13 @@ def web_request(calls: int = 1):
             raise LimitError("Insufficient budget for this request.")
         _calls += calls
         _requests.append(now)
-    token = _web.set(reservation)
-    try:
-        yield
-    finally:
-        with _lock:
-            _calls -= reservation.remaining
-            reservation.remaining = 0
-        _web.reset(token)
+    with reserved_calls(calls) as reservation:
+        try:
+            yield
+        finally:
+            with _lock:
+                _calls -= reservation.remaining
+                reservation.remaining = 0
 
 
 def _consume_call(reservation: _Reservation) -> None:

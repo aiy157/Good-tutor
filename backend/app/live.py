@@ -4,6 +4,7 @@ import asyncio
 from dataclasses import asdict
 import hmac
 import json
+import os
 import re
 import secrets
 import time
@@ -105,15 +106,33 @@ class PreviewError(ValueError):
     """The browser needs to show and confirm a fresh interpretation."""
 
 
-# One local worker. Restarting expires outstanding previews without keeping
-# learner text in a cache. Only positions in the original teaching go on the wire.
+# Local launches without a shared key expire previews on restart. Hosted workers
+# share a signing key and use Unix time so a fresh instance can verify a preview.
 _PREVIEW_KEY = secrets.token_bytes(32)
 _PREVIEW_TTL = 30 * 60
+_CLOCK_SKEW = 5
+
+
+def _shared_preview_key() -> bytes | None:
+    value = os.getenv("BLANKSLATE_PREVIEW_SECRET")
+    if value is None:
+        return None
+    if len(value) < 32 or not value.isascii() or not value.isprintable() or " " in value:
+        raise PreviewError("Invalid shared preview configuration.")
+    return value.encode("ascii")
+
+
+def shared_preview_configured() -> bool:
+    """Public deployments require a shared secret before accepting a lesson."""
+    try:
+        return _shared_preview_key() is not None
+    except PreviewError:
+        return False
 
 
 def _signature(teaching: Teaching, payload: str) -> str:
     data = json.dumps([teaching.topic, teaching.text, payload]).encode()
-    return hmac.digest(_PREVIEW_KEY, data, "sha256").hex()
+    return hmac.digest(_shared_preview_key() or _PREVIEW_KEY, data, "sha256").hex()
 
 
 def _interpretation(rule: Rule, quotes: list[str], proof: str | None = None) -> Interpretation:
@@ -192,19 +211,20 @@ async def interpret_live(teaching: Teaching) -> Interpretation:
         spans[i:i+2] = [(left, right)]
     if len(spans) != len(OPERATIONS[rule]):
         raise ValueError("Every operation needs a supporting quote.")
-    payload = json.dumps([int(time.monotonic()), rule, spans], separators=(",", ":"))
+    payload = json.dumps([int(time.time()), rule, spans], separators=(",", ":"))
     proof = f"{payload}.{_signature(teaching, payload)}"
     return _interpretation(rule, [teaching.text[a:b] for a, b in spans], proof)
 
 
-def _confirmed(teaching: Confirmation) -> Interpretation:
+def validate_preview(teaching: Confirmation) -> Interpretation:
+    """Reject stale or mismatched teaching with PreviewError before reserving calls."""
     token = teaching.proof or ""
     payload, _, signature = token.rpartition(".")
     if (len(token) > 256 or not token.isascii()
             or not hmac.compare_digest(signature, _signature(teaching, payload))):
         raise PreviewError("Preview the current explanation again before testing.")
     issued, original_rule, spans = json.loads(payload)
-    if not 0 <= time.monotonic() - issued < _PREVIEW_TTL:
+    if not -_CLOCK_SKEW <= time.time() - issued < _PREVIEW_TTL:
         raise PreviewError("This preview expired. Review the explanation again.")
     # An override is a new explicit teaching choice. Its source is the choice
     # itself, so the original suggestion's words must never be highlighted.
@@ -254,7 +274,7 @@ def _checked_case(raw: str, check: CheckedCase) -> CheckedCase:
 
 
 async def exam_live(teaching: Confirmation) -> ExamResult:
-    lesson = _confirmed(teaching)
+    lesson = validate_preview(teaching)
     active = [b.model_dump() for b in lesson.student_input()]
     if not active:
         # No legal citation exists. Block generation before showing a case to a model.

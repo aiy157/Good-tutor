@@ -16,6 +16,8 @@ import { Notes, type Material } from './Notes'
 import {
   lessons,
   modeLabels,
+  practiceAvailableEvent,
+  publicDemo,
   readProgress,
   storageKey,
   type Topic,
@@ -206,10 +208,20 @@ export default function App() {
   const [dirty, setDirty] = useState(false)
   const [info, setInfo] = useState(false)
   const [mode, setMode] = useState<Mode | null>(null)
+  const [liveLimited, setLiveLimited] = useState(false)
+  const practice = new URLSearchParams(window.location.search).getAll('practice').includes('1')
+  const offerPractice =
+    publicDemo && !practice && (mode === 'unavailable' || (mode === 'live_adaption' && liveLimited))
+  useEffect(() => {
+    const offer = () => setLiveLimited(true)
+    window.addEventListener(practiceAvailableEvent, offer)
+    return () => window.removeEventListener(practiceAvailableEvent, offer)
+  }, [])
   useEffect(() => {
     const control = new AbortController()
     const timer = setTimeout(() => control.abort('timeout'), 10000)
-    fetch('/api/health', { signal: control.signal, cache: 'no-store' })
+    const healthPath = practice ? '/api/health?practice=1' : '/api/health'
+    fetch(healthPath, { signal: control.signal, cache: 'no-store' })
       .then((r) => {
         if (!r.ok) throw new Error('Lesson mode unavailable')
         return r.json()
@@ -220,14 +232,15 @@ export default function App() {
           mode === 'mock' ||
           mode === 'live_adaption' ||
           (mode === 'local_ollama' && model === 'qwen3:8b')
-        setMode(status === 'ok' && recognized ? mode : 'unavailable')
+        // Never submit teaching to a model from an explicit practice tab.
+        setMode(status === 'ok' && recognized && (!practice || mode === 'mock') ? mode : 'unavailable')
       })
       .catch(() => {
         if (!control.signal.aborted || control.signal.reason === 'timeout') setMode('unavailable')
       })
       .finally(() => clearTimeout(timer))
     return () => control.abort()
-  }, [])
+  }, [practice])
   useEffect(() => {
     window.scrollTo(0, 0)
     setError('')
@@ -330,7 +343,7 @@ export default function App() {
           <Session mode={mode} {...session} dirty={setDirty} save={save} progress={progress} />
         )}
       </main>
-      <footer className="wrap row between">
+      <footer className="wrap row between" style={{ flexWrap: 'wrap' }}>
         {screen !== 'library' ? (
           <button className="link muted" onClick={() => go('library')}>
             <ArrowLeft size={15} />
@@ -338,6 +351,11 @@ export default function App() {
           </button>
         ) : (
           <span>BlankSlate</span>
+        )}
+        {offerPractice && (
+          <a className="link" href="/?practice=1" target="_blank" rel="noopener noreferrer">
+            Practice (Mock, new tab)
+          </a>
         )}
         <button className="link muted" onClick={() => setInfo(true)}>
           {mode ? modeLabels[mode] : 'Connecting'} · How this demo works

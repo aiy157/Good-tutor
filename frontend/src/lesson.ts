@@ -134,11 +134,25 @@ export type NotesReview = {
   learner_quote: string
 }
 
+export const publicDemo = window.location.origin === 'https://blankslate-filo.vercel.app'
+export const practiceAvailableEvent = 'blankslate:live-unavailable'
+
+function retryHint(header: string | null) {
+  if (!header || !/^[1-9]\d{0,6}$/.test(header)) return ''
+  const seconds = Number(header)
+  const amount = seconds < 120 ? seconds : Math.ceil(seconds / 60)
+  const unit = seconds < 120 ? 'second' : 'minute'
+  return ' Try again in ' + amount + ' ' + unit + (amount === 1 ? '.' : 's.')
+}
+
 export class LessonError extends Error {
   constructor(
     readonly status: number,
     mode?: Mode,
+    retryAfter: string | null = null,
   ) {
+    const practiceHint =
+      publicDemo && mode === 'live_adaption' ? ' Open Practice (Mock) in the footer to start a new tab.' : ''
     super(
       (
         {
@@ -147,12 +161,12 @@ export class LessonError extends Error {
           429:
             mode === 'local_ollama'
               ? 'Qwen3 is busy. Wait a moment and try again.'
-              : 'The live demo limit has been reached. Your work is still here.',
+              : 'Live demo limit reached. Your work is still here.' + retryHint(retryAfter) + practiceHint,
           502: 'The model response could not be verified. No result was recorded.',
           503:
             mode === 'local_ollama'
               ? 'Local Qwen3 is unavailable. Check that Ollama is running with qwen3:8b installed, then try again. Your work is still here.'
-              : 'Lesson service unavailable. Your work is still here.',
+              : 'Lesson service unavailable. Your work is still here.' + practiceHint,
         } as Record<number, string>
       )[status] || 'Request failed. Please try again.',
     )
@@ -166,13 +180,22 @@ export async function request<T>(
   mode: Mode,
 ): Promise<T> {
   if (mode === 'unavailable') throw new LessonError(503)
+  const signalUnavailable = () => {
+    if (publicDemo && mode === 'live_adaption') window.dispatchEvent(new Event(practiceAvailableEvent))
+  }
   const response = await fetch('/api/' + path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Lesson-Mode': mode },
     body: JSON.stringify(data),
     signal,
+  }).catch((error) => {
+    if (!signal.aborted || signal.reason === 'timeout') signalUnavailable()
+    throw error
   })
-  if (!response.ok) throw new LessonError(response.status, mode)
+  if (!response.ok) {
+    if (response.status === 429 || response.status >= 500) signalUnavailable()
+    throw new LessonError(response.status, mode, response.headers.get('Retry-After'))
+  }
   return response.json()
 }
 

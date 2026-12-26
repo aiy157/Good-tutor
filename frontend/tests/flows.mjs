@@ -9,7 +9,7 @@ const isPublic = args.length === 1 && args[0] === '--public'
 assert(!args.length || isPublic, 'Usage: node frontend/tests/flows.mjs [--public]')
 assert(!isPublic || !process.env.TEST_URL, 'Unset TEST_URL before using --public.')
 const url = isPublic
-  ? 'https://blankslate-filo.vercel.app'
+  ? 'https://blankslate-filo.vercel.app/?practice=1'
   : process.env.TEST_URL || 'http://127.0.0.1:8080'
 assert(
   isPublic || /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::[1-9]\d{0,4})?\/?$/.test(url),
@@ -43,6 +43,7 @@ const snap = async (name) => {
 const home = async () => {
   await page.goto(url)
   await text('What will you teach me?')
+  if (isPublic) await text('Mock · How this demo works')
 }
 async function teach(value) {
   await page.getByLabel('Your explanation').fill(value)
@@ -50,11 +51,12 @@ async function teach(value) {
   await click('Yes, test my rule')
 }
 try {
-  const health = await page.request.get(origin + '/api/health', { maxRedirects: 0 })
+  const healthPath = isPublic ? '/api/health?practice=1' : '/api/health'
+  const health = await page.request.get(origin + healthPath, { maxRedirects: 0 })
   assert.equal(health.status(), 200, 'Mock health check failed.')
   const config = await health.json()
   assert(config.status === 'ok' && config.mode === 'mock', 'Refusing to run outside Mock mode.')
-  console.log('Verified Mock mode at ' + origin)
+  console.log('Verified Mock mode at ' + url)
   await page.context().route('**/*', async (route) => {
     const req = route.request()
     const target = new URL(req.url())

@@ -2,15 +2,17 @@
 
 **ForgeHacks December 2026 · AI + Education**
 
-[Try the public demo](https://blankslate-filo.vercel.app) · [See live Adaption results](adaption_pipeline/evidence/live-browser-20261226.md) · [Read the model evaluation](#adaption-experiment) · [Run with your own key](#enable-supervised-adaption-inference)
+[Try Live Adaption](https://blankslate-filo.vercel.app) · [Practice without AI](https://blankslate-filo.vercel.app/?practice=1) · [See live results](adaption_pipeline/evidence/live-browser-20261226.md) · [Read the model evaluation](#adaption-experiment)
 
 **What if an AI student followed your mistake?** Teach Filo to add two class averages and divide by two. With ten students in each class, 70 is correct. Change one class to thirty students. Filo still gets 70, but the combined average is 65. Click **[B2]** to find the exact words that caused the mistake, repair the rule and solve a new problem yourself.
 
-**Try it in a minute** · Choose **Try a 60-second demo → Yes, test my rule → Exactly 70 → [B2] → What Filo saw**. Close the panel and choose **Edit my rule → Use the demo correction**. The public site runs in **Mock** mode. It needs no account and makes no paid model calls.
+**Try it in a minute** · Choose **Try a 60-second demo → Yes, test my rule → Exactly 70 → [B2] → What Filo saw**. Close the panel and choose **Edit my rule → Use the demo correction**. Check the footer for **Live Adaption**. Use synthetic examples and keep personal material out of the demo.
+
+The public demo allows **12 paid actions per network every 10 minutes** and **100 actions per UTC day** across the site. A lesson with one revision takes four actions. If Live is busy, the [Mock tab](https://blankslate-filo.vercel.app/?practice=1) offers a deterministic version without paid calls. [Run your own server](#enable-supervised-adaption-inference) for a separate allowance.
 
 ![The Inspect screen links the learner’s words to the rule and the two results](submission/inspect.png)
 
-**What the AI does** · In supervised **Live Adaption** mode, Gemma 4 31B extracts the learner’s rule, attempts each case in a separate request and reviews whether Filo followed the rule. Python checks the citations and arithmetic. A separate notes reviewer can compare one claim against a selected passage. The live app uses a hosted base model. The experiments below measure model behavior. We have yet to measure student learning outcomes.
+**What the AI does** · In **Live Adaption** mode, Gemma 4 31B extracts the learner’s rule, attempts each case in a separate request and reviews whether Filo followed the rule. Python checks the citations and arithmetic. A separate notes reviewer can compare one claim against a selected passage. The live app uses a hosted base model. The experiments below measure model behavior. We have yet to measure student learning outcomes.
 
 ![How Filo gets 70 when the answer is 65](submission/architecture.svg)
 
@@ -106,7 +108,7 @@ The **Merge sort** lesson focuses on the merge step. Try “Concatenate left the
 
 ## Checks
 
-With Chrome installed, run `node frontend/tests/flows.mjs --public` from the repository root to check the deployed practice site. Leave `TEST_URL` unset. This opt-in test targets only the public demo, checks Mock mode first and uses synthetic lessons and fixtures. Screenshots go to `.test-output/public-vercel/`.
+With Chrome installed, run `node frontend/tests/flows.mjs --public` from the repository root to check the deployed Mock practice tab. Leave `TEST_URL` unset. It checks Mock mode first and uses synthetic lessons and fixtures. Screenshots go to `.test-output/public-vercel/`. The separate `node frontend/tests/adaption.mjs --live --public` test exercises the hosted AI path. Leave `TEST_PART` unset for one synthetic lesson, up to eight billable calls. See [public deployment and limits](DEPLOY.md).
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v

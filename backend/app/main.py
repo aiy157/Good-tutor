@@ -6,7 +6,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from . import live, provider
+from . import live, provider, public_quota
 from .notes_live import NotesRequest, NotesReview, review_notes
 from .schemas import Confirmation, ExamResult, Interpretation, Teaching
 from .teaching import confirmed, interpret
@@ -21,8 +21,15 @@ async def invalid_input(request: Request, exc: RequestValidationError):
     return JSONResponse({"detail": "Check request fields and lengths."}, status_code=422)
 
 
-def mode(response: Response) -> str:
+def mode(request: Request, response: Response) -> str:
     response.headers["Cache-Control"] = "no-store"
+    if getattr(request.app.state, "public_live", False):
+        if request.method == "GET" and request.query_params.get("practice") == "1":
+            return "mock"
+        if request.method == "POST" and request.headers.get("X-Lesson-Mode") == "mock":
+            return "mock"
+        if not public_quota.configured():
+            raise HTTPException(503, "Public model configuration unavailable.")
     try:
         return provider.web_mode()
     except provider.ProviderError:
@@ -45,7 +52,14 @@ async def lesson(request: Request, selected: str = Depends(mode)) -> AsyncIterat
         body = await request.json()
         calls = 0 if isinstance(body, dict) and body.get("rule") == "unknown" else 3
     try:
-        with provider.local_request() if local else provider.web_request(calls=calls):
+        if local:
+            budget = provider.local_request()
+        elif getattr(request.app.state, "public_live", False):
+            # Reserve storage inside the validated route, before inference.
+            budget = provider.reserved_calls(calls)
+        else:
+            budget = provider.web_request(calls=calls)
+        with budget:
             async with asyncio.timeout((640 if exam else 420) if local else 65):
                 yield selected
     except live.PreviewError:
@@ -71,24 +85,30 @@ def check_lengths(selected: str, *fields: str) -> None:
 
 
 @app.post("/api/interpret", response_model_exclude_none=True)
-async def suggest_rule(teaching: Teaching, selected: str = Depends(lesson)) -> Interpretation:
+async def suggest_rule(request: Request, teaching: Teaching, selected: str = Depends(lesson)) -> Interpretation:
     if selected == "mock":
         return interpret(teaching)
     check_lengths(selected, teaching.text)
+    if getattr(request.app.state, "public_live", False):
+        await public_quota.reserve(request)
     return await live.interpret_live(teaching)
 
 
 @app.post("/api/exam")
-async def exam(teaching: Confirmation, selected: str = Depends(lesson)) -> ExamResult:
+async def exam(request: Request, teaching: Confirmation, selected: str = Depends(lesson)) -> ExamResult:
     if selected == "mock":
         return evaluate(teaching.topic, confirmed(teaching))
     check_lengths(selected, teaching.text)
+    if getattr(request.app.state, "public_live", False) and live.validate_preview(teaching).beliefs:
+        await public_quota.reserve(request)
     return await live.exam_live(teaching)
 
 
 @app.post("/api/notes/review")
-async def check_notes(notes: NotesRequest, selected: str = Depends(lesson)) -> NotesReview:
+async def check_notes(request: Request, notes: NotesRequest, selected: str = Depends(lesson)) -> NotesReview:
     if selected == "mock":
         raise HTTPException(503, "Live notes review is disabled.")
     check_lengths(selected, notes.text, notes.passage)
+    if getattr(request.app.state, "public_live", False):
+        await public_quota.reserve(request)
     return await review_notes(notes)

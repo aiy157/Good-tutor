@@ -1,6 +1,6 @@
 # BlankSlate on Adaption · 26 December 2026
 
-**Filo repeated the learner's mistake, then changed its answer after the learner edited the rule.** Chrome ran the weighted average lesson against a local FastAPI server. Adaption served the untuned `gemma-4-31b-it` model for all eight calls in the completed session. The [public practice site](https://blankslate-filo.vercel.app) runs Mock mode.
+**Filo repeated the learner's mistake, then changed its answer after the learner edited the rule.** Chrome ran the weighted average lesson against a local FastAPI server. Adaption served the untuned `gemma-4-31b-it` model for all eight calls in the completed session. The later public release has separate [Live](https://blankslate-filo.vercel.app) and [Mock](https://blankslate-filo.vercel.app/?practice=1) entry points.
 
 | What changed | Equal classes | Second class grows | Independent check |
 |---|---:|---:|---|

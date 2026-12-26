@@ -1,4 +1,4 @@
-// Run against a supervised loopback server in Live Adaption mode.
+// Run against a supervised loopback server or opt in to the public Live deployment.
 // Requests use synthetic teaching only. Up to 8 calls per lesson and 1 for notes.
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -6,16 +6,21 @@ import { isDeepStrictEqual } from 'node:util'
 
 import { writeFile } from 'node:fs/promises'
 
-const target = process.env.TEST_URL || ''
-assert(process.argv.includes('--live'), 'Pass --live to use Adaption credits for synthetic data.')
-assert.match(target, /^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/?$/)
+const args = process.argv.slice(2)
+const isPublic = args.includes('--public')
+assert(args.includes('--live'), 'Pass --live to use Adaption credits for synthetic data.')
+assert(args.length === (isPublic ? 2 : 1), 'Usage: node frontend/tests/adaption.mjs --live [--public]')
+assert(!isPublic || process.env.TEST_URL === undefined, 'Unset TEST_URL before using --public.')
+const target = isPublic ? 'https://blankslate-filo.vercel.app' : process.env.TEST_URL || ''
+if (!isPublic) assert.match(target, /^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/?$/)
 const { origin } = new URL(target)
-const part = process.env.TEST_PART || 'all'
+const part = process.env.TEST_PART || (isPublic ? 'demo' : 'all')
 assert(['demo', 'notes', 'merge', 'all'].includes(part), 'Choose demo, notes, merge or all.')
 const mode = 'live_adaption'
 const timeout = 75000
 const report = {
   utc: new Date().toISOString(),
+  origin,
   mode,
   part,
   requests: [],
@@ -31,25 +36,33 @@ const browser = await chromium.launch({
 
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' })
-  page.setDefaultTimeout(15000)
+  page.setDefaultTimeout(isPublic ? 30000 : 15000)
   const health = await page.request.get(origin + '/api/health', { maxRedirects: 0 })
   assert.equal(health.status(), 200)
   const config = await health.json()
   assert(config.status === 'ok' && config.mode === mode, 'Refusing to run outside Live Adaption.')
+  console.log('Verified Live Adaption at', origin, 'for', part)
 
   // Allow only same-origin reads and one expected synthetic POST per explicit action.
   let allowed
   const errors = []
   page.on('pageerror', () => errors.push('Uncaught page error'))
-  await page.route('**/*', async (route) => {
+  await page.context().route('**/*', async (route) => {
     const req = route.request()
     const url = new URL(req.url())
-    let safe = url.origin === origin && req.method() === 'GET'
+    let safe = url.origin === origin && !url.username && !url.password && req.method() === 'GET'
     if (req.method() === 'POST' && allowed) {
-      safe =
-        req.url() === origin + allowed.path &&
-        req.headers()['x-lesson-mode'] === mode &&
-        isDeepStrictEqual(req.postDataJSON(), allowed.body)
+      const headers = req.headers()
+      try {
+        safe =
+          req.url() === origin + allowed.path &&
+          headers.origin === origin &&
+          headers['x-lesson-mode'] === mode &&
+          headers['content-type'] === 'application/json' &&
+          isDeepStrictEqual(req.postDataJSON(), allowed.body)
+      } catch {
+        safe = false
+      }
       if (safe) allowed = undefined
     }
     if (!safe) {
@@ -59,7 +72,7 @@ try {
     // Playwright normally follows redirects without re-running route handlers.
     const response = await route.fetch({ maxRedirects: 0, timeout }).catch(() => null)
     if (!response) {
-      errors.push('Local service unreachable or timed out')
+      errors.push('Lesson service unreachable or timed out')
       return route.abort()
     }
     if (response.status() >= 300 && response.status() < 400) {
