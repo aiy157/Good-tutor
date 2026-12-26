@@ -63,6 +63,10 @@ npm run dev --prefix frontend -- --host 127.0.0.1
 
 ## Enable supervised Adaption inference
 
+**27 December ICT · [Public Challenge and demo checks](adaption_pipeline/evidence/public-challenge-20261227.json)**. On build `212428a`, three automated Chrome lessons exercised hosted base Gemma. The 10-student control produced no blame. Reusing the teaching at 90 exposed B2 and a repair from 70 to 62. The default case still repaired to 65. A custom size of 54 tested rounding from 63.125 to 63.13. All three lessons passed transfer and save/reload. A separate interaction opened AI Evidence and switched its recorded example without a POST. All 13 lesson requests returned 200 across two ten-minute windows. The route design implies 27 model calls, with no independent billing count.
+
+To repeat only the challenge in PowerShell, set `$env:TEST_PART = 'challenge'` and run `node frontend/tests/adaption.mjs --live --public`. This spends up to five public actions. Use `rounding` for the four-action custom-size test. Remove the override with `Remove-Item Env:TEST_PART` afterwards. For offline checks use `node frontend/tests/evidence.mjs` after building and `node frontend/tests/challenge.mjs` with the local Mock server running.
+
 **26 December · [Recorded session and redacted log](adaption_pipeline/evidence/live-browser-20261226.md)**. The complete two-round lesson used eight hosted calls. The citation led to “divide by two”, the corrected rule produced 65, and the independent task and saved progress checks passed.
 
 **24 December · [Live browser evidence](adaption_pipeline/evidence/live-browser-20261224.md)**. The weighted average lesson, Merge Sort repair and a Custom Notes contradiction passed in Chrome using Adaption. See the record for two earlier failures and the fixes. The public practice deployment does not expose this key.

@@ -1,0 +1,127 @@
+{
+  "commit": "212428a",
+  "runs": [
+    {
+      "utc": "2026-12-26T18:27:30.583Z",
+      "origin": "https://blankslate-filo.vercel.app",
+      "mode": "live_adaption",
+      "part": "challenge",
+      "requests": [
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1422
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2857
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2649
+        },
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1182
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2360
+        }
+      ],
+      "checks": [
+        "equal-size-no-blame",
+        "reuse-confirmation",
+        "class-b-90-repair-to-62",
+        "weighted-average",
+        "citation-highlight",
+        "student-input",
+        "repair",
+        "transfer",
+        "save-reload"
+      ],
+      "passed": true
+    },
+    {
+      "utc": "2026-12-26T18:28:34.000Z",
+      "origin": "https://blankslate-filo.vercel.app",
+      "mode": "live_adaption",
+      "part": "demo",
+      "requests": [
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 9357
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2015
+        },
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1243
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2561
+        }
+      ],
+      "checks": [
+        "evidence-panel",
+        "wording-switch",
+        "weighted-average",
+        "citation-highlight",
+        "student-input",
+        "repair",
+        "transfer",
+        "save-reload"
+      ],
+      "passed": true
+    },
+    {
+      "utc": "2026-12-26T18:30:42.220Z",
+      "origin": "https://blankslate-filo.vercel.app",
+      "mode": "live_adaption",
+      "part": "rounding",
+      "requests": [
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1204
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 2835
+        },
+        {
+          "path": "/api/interpret",
+          "status": 200,
+          "elapsedMs": 1078
+        },
+        {
+          "path": "/api/exam",
+          "status": 200,
+          "elapsedMs": 5256
+        }
+      ],
+      "checks": [
+        "class-b-54-repair-to-63.13",
+        "weighted-average",
+        "citation-highlight",
+        "student-input",
+        "repair",
+        "transfer",
+        "save-reload"
+      ],
+      "passed": true
+    }
+  ]
+}

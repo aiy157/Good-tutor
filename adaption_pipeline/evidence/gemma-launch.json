@@ -1,0 +1,21 @@
+{
+  "training_csv_sha256": "848c23fab20822ae0482341b6c8f7c17162a80f7d12e9c8a7e6131c1dbeeab35",
+  "run": {
+    "model": "google/gemma-4-31B-it",
+    "status": "running",
+    "created_at": "2026-12-26T18:21:16.290000Z",
+    "completed_at": null,
+    "iterations_completed": 0.0,
+    "max_iterations": 1.0,
+    "best_win_rate": null,
+    "training_method": "instruction",
+    "column_mapping": {
+      "prompt": "original_prompt",
+      "completion": "original_completion",
+      "reasoning_trace": null,
+      "chosen": null,
+      "rejected": null
+    },
+    "download_available": false
+  }
+}

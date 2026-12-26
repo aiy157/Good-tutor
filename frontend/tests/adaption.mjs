@@ -15,9 +15,13 @@ const target = isPublic ? 'https://blankslate-filo.vercel.app' : process.env.TES
 if (!isPublic) assert.match(target, /^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/?$/)
 const { origin } = new URL(target)
 const part = process.env.TEST_PART || (isPublic ? 'demo' : 'all')
-assert(['demo', 'notes', 'merge', 'challenge', 'all'].includes(part), 'Choose demo, notes, merge, challenge or all.')
-const challenge = part === 'challenge'
-const expectedAverage = challenge ? '62' : '65'
+assert(
+  ['demo', 'notes', 'merge', 'challenge', 'rounding', 'all'].includes(part),
+  'Choose demo, notes, merge, challenge, rounding or all.',
+)
+const challenge = part === 'challenge' || part === 'rounding'
+const classSize = part === 'rounding' ? 54 : challenge ? 90 : 30
+const expectedAverage = classSize === 54 ? '63.13' : classSize === 90 ? '62' : '65'
 const mode = 'live_adaption'
 const timeout = 75000
 const report = {
@@ -123,7 +127,9 @@ try {
     const changed = rule === 'weighted' || rule === 'compare'
     if (!changed) {
       await click('Yes, test my rule')
-      if (challenge) {
+      if (part === 'rounding') {
+        await page.getByRole('spinbutton', { name: 'Class B size' }).fill('54')
+      } else if (challenge) {
         await click('10')
         const control = await post('Exactly 70', '/api/exam', {
           ...teaching, rule, proof: preview.proof, class_b_size: 10,
@@ -144,7 +150,7 @@ try {
         ...teaching,
         rule,
         proof: preview.proof,
-        ...(challenge ? { class_b_size: 90 } : {}),
+        ...(challenge ? { class_b_size: classSize } : {}),
       },
     )
     assert(isDeepStrictEqual(exam.beliefs, preview.beliefs), 'Confirmed teaching changed.')
@@ -184,7 +190,7 @@ try {
     const shown = await page.locator('dialog').innerText()
     for (const b of exam.beliefs) assert(shown.includes(b.statement))
     assert(!shown.includes(expectedAverage) && !shown.includes('Exactly 70'))
-    if (challenge) assert.match(shown, /Class B has 90 students/)
+    if (challenge) assert(shown.includes(`Class B has ${classSize} students`))
     await click('Close')
     await click('Edit my rule')
     await click('Use the demo correction')
@@ -195,7 +201,7 @@ try {
     )
     await page.getByText('What changed for Filo?', { exact: true }).waitFor()
     assert.deepEqual(await page.locator('.replay .compare b').allTextContents(), ['70', expectedAverage])
-    if (challenge) report.checks.push('class-b-90-repair-to-62')
+    if (challenge) report.checks.push(`class-b-${classSize}-repair-to-${expectedAverage}`)
     await click('Try it yourself')
     await page.getByRole('spinbutton').fill('15')
     await page.getByLabel('Count each item once.').check()
