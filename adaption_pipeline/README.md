@@ -118,6 +118,12 @@ To rebuild a missing CSV offline, run `python adaption_pipeline/prepare_gemma.py
 
 ### Gemma evaluation gate
 
+The [27 December access check](evidence/gemma-access-20261227.json) found no callable adapter. `python adaption_pipeline/verify_adapter.py` checks the private archive offline with Python 3.11+ and `zstandard`. Verification checks the artifact only.
+
+For the Adaption-only pilot, both paired arms use structured Chat Completions with the production Student schema. [paired_gate.py](paired_gate.py) checks alternating call order, prompt hashes, complete coverage and the two direct model IDs. It re-scores each raw response. The adapted model must pass more full groups with no increase in missing-rule answers, false stops, invalid responses or unsupported citations. Final also requires 24/24 strict abstentions. Review arithmetic, citations and Thai merge and weighted-average traces by hand.
+
+Once Adaption confirms the adapter ID, supply `ADAPTION_BASE_MODEL`, `ADAPTION_FINETUNED_MODEL_ID` and the key through the environment. The live validation command uses `--live --corpus validation --parent-model gemma-4-31b-it --max-calls 480 --out PATH`. For final use `--live --corpus final --parent-model gemma-4-31b-it --max-calls 144 --out NEW_PATH --reviewed-validation PATH --reviewed-sha256 DIGEST`. The digest identifies the manually reviewed validation JSON file. The CLI recomputes the validation gate before sending any final prompt. These live commands spend credits and never deploy a model.
+
 The 53.83% training win rate cannot establish a change in strict abstention, citation accuracy or any Filo score. Verify the training parent and its served base ID, a distinct served checkpoint from this run and access to both through direct Adaption inference. A run ID or downloadable weights alone cannot establish these facts. Keep the production model unchanged pending evaluation.
 
 Use `--corpus validation` first, then lock the checkpoint and settings before the single paired `--corpus final` run. Both require `--parent-model` equal to the verified `ADAPTION_BASE_MODEL` for live use. No custom chat URLs are allowed for these two corpora. The following commands plan 480 and 144 calls respectively and make zero requests.

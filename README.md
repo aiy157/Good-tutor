@@ -134,6 +134,8 @@ With the Qwen web server running, `node frontend/tests/ollama.mjs` runs the real
 
 ## Adaption experiment
 
+**[Adaption access check](adaption_pipeline/evidence/gemma-access-20261227.json) · 27 December, 12:04 ICT.** Both API routes returned HTTP 200 for base Gemma and 404 for the exact AutoScientist training name. The public app uses the base. The 72 final items remain sealed until both models can answer the [matched evaluation](adaption_pipeline/README.md#gemma-evaluation-gate).
+
 **[AutoScientist finished training Gemma 4 31B Instruct](adaption_pipeline/evidence/gemma-result.json)** on 27 December 2026 at 01:54:19 ICT. One LoRA iteration used [10,800 synthetic English and Thai examples](adaption_pipeline/evidence/gemma-sft.md). The adapter is available for download. **53.83%** is AutoScientist’s internal best win rate. The public app still uses base Gemma with Prompt A. We have yet to test the adapter against its parent on Filo’s exam.
 
 **Hosted Student validation** used the same 60 bilingual inputs, order and structured output schema for both hosted models. Each group asks one question under three teaching conditions. A group passes only if all three replies pass. Neither run used the trained adapter.

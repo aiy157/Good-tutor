@@ -30,7 +30,7 @@ export const trainingStatus = {
   iterations: 1,
   trainerWinRate: 0.5383,
   target: 0.8,
-  comparison: 'Filo’s separate test needs a hosted version of the adapter.',
+  comparison: 'Adaption offered no hosted version of this adapter for Filo’s test.',
 }
 
 // The same 120 outputs scored twice. "Unwrapped" strips one outer Markdown fence.

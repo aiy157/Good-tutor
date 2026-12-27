@@ -1,5 +1,7 @@
 # SPECS.md — BlankSlate (Good-tutor)
 
+**AI Evidence · 27 December 2026.** Label the deployed Student as base Gemma. Link to the [training report and access check](adaption_pipeline/evidence/gemma-sft.md) from the training card. An unavailable adapter has no test score. Keep historical validation, internal training comparisons and the pending paired test separate. Only Adaption serves live lessons.
+
 > **v0.6 · Challenge Filo and AI Evidence within the existing nine views**
 > [Hybrid Learning](project_detail_blueprint.md) combines two curated lessons with Custom Notes. [Playful Academic](design/ux-v1/README.md) is the visual reference. The adjustments below take precedence over details in the static mockups.
 

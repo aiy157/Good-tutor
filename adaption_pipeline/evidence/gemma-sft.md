@@ -2,11 +2,18 @@
 
 **27 December 2026, 01:21–01:54 ICT** · [AutoScientist completed one LoRA SFT iteration](gemma-result.json) on `google/gemma-4-31B-it`. The adapted model won **53.83%** of the trainer's internal comparisons with stock Gemma, below the configured 80% target. The job finished at the one-iteration limit. [Adaption derives these comparisons from the uploaded dataset](https://docs.adaptionlabs.ai/autoscientist/interpreting-results/). The API did not return a comparison count. We cannot estimate uncertainty from that percentage or infer a Filo accuracy gain.
 
-**Deployment check at 07:35 ICT.** The [model catalogue](https://docs.adaptionlabs.ai/api/resources/models/methods/list/) returned the same nine IDs both with and without the hosted filter. They included base `gemma-4-31b-it` and no model ID for the new adapter. Production therefore serves base Gemma. The 72 final items are reserved for a matched test once both checkpoints can be served on Adaption.
+**Deployment check at 12:04 ICT.** Production serves base `gemma-4-31b-it`. Our [model catalogue](https://docs.adaptionlabs.ai/api/resources/models/methods/list/) returned the same nine models with and without the hosted filter. The Stack picker showed those nine options. The [AutoScientist results](https://docs.adaptionlabs.ai/runbooks/autoscientist-app-walkthrough/) displayed a training model name and an export option. We tested that exact name on both inference routes using the same account, synthetic counting prompt and settings as the corresponding base control.
+
+| Adaption API | Base Gemma | AutoScientist training name |
+|---|---|---|
+| Structured Chat Completions | HTTP 200, model ID matched | HTTP 404, `model_not_found` |
+| Responses | HTTP 200, model ID matched | HTTP 404, Model not found |
+
+These [access checks](gemma-access-20261227.json) establish availability for this account at the time of testing. Neither 404 produced a Student answer. We assigned no exam score and sent none of the 72 final items. A direct inference ID mapped to this checkpoint is still needed for a [matched comparison](../README.md#gemma-evaluation-gate).
 
 ## Checkpoint inspection
 
-We [downloaded the checkpoint](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) privately and checked the archive, adapter configuration, tensor offsets and trainer state without executing any model code. The [sanitized record](gemma-checkpoint.json) includes the archive digest. Training completed 30/30 steps over one epoch. The rank-8 adapter contains 220 tensors for the query and value projections.
+We [downloaded the checkpoint](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) privately. Training completed 30/30 steps over one epoch. The [offline verifier](../verify_adapter.py) checked the [archive digest](gemma-checkpoint.json), rank-8 configuration, shapes, byte ranges and 10,956,800 finite parameters in 220 query and value projection tensors. All 110 LoRA B matrices contained nonzero values. This confirms the archive contains adapter weights. It does not measure model behavior.
 
 | Training step | 6 | 12 | 18 | 24 | 30 |
 |---|---:|---:|---:|---:|---:|

@@ -4,6 +4,8 @@
 
 เว็บสาธารณะยังใช้ hosted Base `gemma-4-31b-it` และ Prompt A ยังไม่ยืนยันราคาฝึกสุดท้ายหรือ endpoint ของ parent และ adapter ที่ใช้เทียบกันได้ ดู [สรุปงานฝึก](./evidence/gemma-sft.md)
 
+**ตรวจซ้ำเวลา 12:04 ICT วันที่ 27 ธ.ค.** [ผลตรวจสิทธิ์](evidence/gemma-access-20261227.json) ยืนยันว่า Chat Completions และ Responses ตอบ 200 สำหรับ Base และ 404 สำหรับชื่อจากหน้า Training model ทั้งคู่ คงเว็บไว้ที่ Base ผ่าน Adaption เท่านั้น เก็บข้อสอบ final ทั้งหมดไว้จนกว่าจะได้ hosted model ID ที่ยืนยันว่าตรงกับ checkpoint และผ่าน [เกณฑ์ validation](README.md#gemma-evaluation-gate) แล้ว ห้ามฝึกซ้ำเพื่อหวังให้เกิด endpoint
+
 ## ผลทดสอบ Student บนข้อสอบเดียวกัน
 
 ทดสอบโมเดลที่ให้บริการอยู่สองรุ่นบนโจทย์ไทยและอังกฤษชุดเดียวกัน 60 ข้อ ค่า hash ของโจทย์ ลำดับคำขอ และ schema ตรงกัน แต่ละกลุ่มต้องผ่านทั้งสามเงื่อนไขจึงได้คะแนนกลุ่ม **ทั้งสองรอบไม่ได้ใช้ adapter ที่ฝึกเสร็จ**

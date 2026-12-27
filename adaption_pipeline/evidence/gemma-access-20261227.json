@@ -1,0 +1,23 @@
+{
+  "purpose": "Adaption inference availability only",
+  "base": "gemma-4-31b-it",
+  "candidate": "Exact training model name from the private AutoScientist results page",
+  "checkpoint": "gemma-checkpoint.json",
+  "hosted_models": 9,
+  "all_models": 9,
+  "candidate_listed": false,
+  "stack_picker_options": 9,
+  "same_api_key": true,
+  "input": "One synthetic addition exercise outside all evaluation splits",
+  "temperature": 0,
+  "max_output_tokens": 1200,
+  "store": false,
+  "observations": [
+    {"utc":"2026-12-27T05:03:08.798006Z","route":"chat/completions","target":"candidate","http":404,"error":"model_not_found"},
+    {"utc":"2026-12-27T05:03:14.296129Z","route":"responses","target":"candidate","http":404,"error":"Model not found"},
+    {"utc":"2026-12-27T05:04:35.514019Z","route":"chat/completions","target":"base","http":200,"matched_model":true},
+    {"utc":"2026-12-27T05:04:41.347898Z","route":"responses","target":"base","http":200,"matched_model":true}
+  ],
+  "final_cases_sent": 0,
+  "paired_score": null
+}

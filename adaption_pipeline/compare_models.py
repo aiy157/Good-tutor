@@ -161,13 +161,20 @@ def plan(groups: int, corpus: str = "heldout") -> list[dict]:
     return selected
 
 
-async def run_live(rows, report, output):
-    from app.provider import MAX_OUTPUT, capture_usage, preflight, complete
+async def run_live(rows, report, output, reviewed_validation=None):
+    from app.provider import MAX_OUTPUT, capture_usage, preflight, complete, ProviderError
+    from app.live import _student_schema
+    if __package__:
+        from . import paired_gate as gate
+    else:
+        import paired_gate as gate
 
     targets = ("base",) if report["mode"] == "base-only" else TARGETS
     models = {target: preflight(target) for target in targets}
     urls = {t: os.getenv(t.upper() + "_CHAT_URL", "").strip() for t in targets}
-    if report.get("corpus") in ("validation", "final"):
+    split = report.get("corpus")
+    structured = split in ("validation", "final") and "tuned" in targets
+    if split in ("validation", "final"):
         if models["base"] != report.get("parent_model") or any(urls.values()):
             raise ValueError("Pilot requires the declared parent and direct Adaption models.")
     if "tuned" in targets and models["base"] == models["tuned"] and urls["base"] == urls["tuned"]:
@@ -180,6 +187,12 @@ async def run_live(rows, report, output):
         "temperature": 0, "max_output_tokens": MAX_OUTPUT,
         "attempts": {t: [] for t in targets}, "complete": False,
     })
+    if structured:
+        report.update(gate.protocol())
+        if split == "final":
+            if not reviewed_validation:
+                raise ValueError("Final requires a reviewed validation report.")
+            gate.require_validation(reviewed_validation, report.get("reviewed_sha256"), report["targets"])
     # Reserve a new path before spending any calls. Never overwrite a previous run.
     with output.open("x", encoding="utf-8") as f:
         json.dump(report, f)
@@ -191,7 +204,15 @@ async def run_live(rows, report, output):
                 start = perf_counter()
                 try:
                     with capture_usage() as usage:
-                        raw = await complete(public, target=target)
+                        if structured:
+                            try:
+                                raw = await complete(public, target=target, schema=_student_schema())
+                            except ProviderError as exc:
+                                if str(exc) != "Incomplete or unsupported provider response.":
+                                    raise
+                                raw = ""  # Unusable reply consumes its slot as INVALID.
+                        else:
+                            raw = await complete(public, target=target)
                 except Exception as exc:
                     report["failure"] = {"group": row["group"], "kind": row["kind"],
                                          "target": target, "type": type(exc).__name__}
@@ -209,6 +230,8 @@ async def run_live(rows, report, output):
             report["paired"] = paired(report["attempts"])
         report["metrics"] = {t: metrics(report["attempts"][t]) for t in targets}
         report["finished"] = datetime.now(timezone.utc).isoformat()
+        if structured and report["groups"] == CORPORA[split]:
+            report["gate"] = gate.review_report({**report, "complete": True}, split, report["targets"])
         report["complete"] = True
     finally:
         output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -224,7 +247,9 @@ def cli(argv=None):
                         help="Use the local launcher's key and direct hosted base for --live --base-only.")
     parser.add_argument("--google-dns", action="store_true", help="Resolve only Adaption via Google Public DNS.")
     parser.add_argument("--corpus", choices=CORPORA, default="heldout")
-    parser.add_argument("--parent-model", help="Exact Adaption parent ID for raw pilot inference.")
+    parser.add_argument("--parent-model", help="Exact Adaption parent ID for pilot inference.")
+    parser.add_argument("--reviewed-validation", type=Path, help="Full paired validation report for final.")
+    parser.add_argument("--reviewed-sha256", help="Digest of the manually reviewed validation report.")
     parser.add_argument("--groups", type=int, help="Three calls per model per group. Defaults to all.")
     parser.add_argument("--max-calls", type=int, default=0, help="Required live request ceiling.")
     parser.add_argument("--out", type=Path, help="New JSON file. Required for live comparisons.")
@@ -240,6 +265,11 @@ def cli(argv=None):
             parser.error("Pilot inference uses direct Adaption models only.")
     if args.corpus == "final" and (args.base_only or args.groups != CORPORA["final"]):
         parser.error("Reserve the complete final exam for a paired run. Use validation during development.")
+    if args.corpus == "final" and args.live:
+        if not args.reviewed_validation or not args.reviewed_sha256:
+            parser.error("Final requires --reviewed-validation and --reviewed-sha256.")
+    elif args.reviewed_validation or args.reviewed_sha256:
+        parser.error("Validation approval applies only to live final.")
     count = (3 if args.base_only else 6) * args.groups
     if args.local_adaption and (not args.live or not args.base_only or os.getenv("BASE_CHAT_URL")):
         parser.error("--local-adaption requires --live --base-only without BASE_CHAT_URL.")
@@ -271,10 +301,12 @@ def cli(argv=None):
                 if provider.preflight("base") != args.parent_model:
                     raise ValueError("Base model differs from the declared parent.")
                 report["parent_model"] = args.parent_model
+                if args.reviewed_sha256:
+                    report["reviewed_sha256"] = args.reviewed_sha256.lower()
                 asyncio.run(provider.check_hosted_access(base_only=args.base_only))
             elif args.local_adaption:
                 asyncio.run(provider.check_hosted_access(base_only=True))
-            asyncio.run(run_live(rows, report, args.out))
+            asyncio.run(run_live(rows, report, args.out, args.reviewed_validation))
         elif args.out:
             with args.out.open("x", encoding="utf-8") as f:
                 json.dump(report, f, indent=2)
