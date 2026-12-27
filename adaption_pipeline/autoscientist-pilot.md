@@ -1,8 +1,21 @@
 # Filo Student · Adaption hosted validation และ AutoScientist
 
-**เริ่มฝึก Gemma 4 31B Instruct บน AutoScientist แล้ว** เมื่อ 27 ธ.ค. 2026 เวลา 01:21:16 ICT สถานะแรกเป็น `running` จบ 0 จาก 1 iteration ยังไม่มีคะแนนหรือ checkpoint ให้ดาวน์โหลด ดู [หลักฐาน Gemma SFT](./evidence/gemma-sft.md) สำหรับสถานะที่บันทึกไว้ ยังไม่ยืนยันราคาฝึกหรือ endpoint สำหรับเปรียบเทียบโมเดลคู่ที่ตรงกัน เว็บยังใช้ hosted `gemma-4-31b-it` และ Prompt A
+**[AutoScientist ฝึก Gemma 4 31B Instruct สำเร็จ](evidence/gemma-result.json)** เมื่อ 27 ธ.ค. 2026 เริ่มเวลา 01:21:16 ICT และจบเวลา 01:54:19 ICT สถานะ `succeeded` ครบ 1/1 iteration มี LoRA adapter ให้ดาวน์โหลด ค่า `best_win_rate` **53.83%** เป็นผลประเมินภายใน AutoScientist เท่านั้น ยังวัดผลต่างระหว่าง Base กับรุ่นที่ฝึกเพิ่มบนข้อสอบ Filo ไม่ได้
 
-## ติดตามงานเดิม
+เว็บสาธารณะยังใช้ hosted Base `gemma-4-31b-it` และ Prompt A ยังไม่ยืนยันราคาฝึกสุดท้ายหรือ endpoint ของ parent และ adapter ที่ใช้เทียบกันได้ ดู [สรุปงานฝึก](./evidence/gemma-sft.md)
+
+## ผลทดสอบ Student บนข้อสอบเดียวกัน
+
+ทดสอบโมเดลที่ให้บริการอยู่สองรุ่นบนโจทย์ไทยและอังกฤษชุดเดียวกัน 60 ข้อ ค่า hash ของโจทย์ ลำดับคำขอ และ schema ตรงกัน แต่ละกลุ่มต้องผ่านทั้งสามเงื่อนไขจึงได้คะแนนกลุ่ม **ทั้งสองรอบไม่ได้ใช้ adapter ที่ฝึกเสร็จ**
+
+| ผลทดสอบ | กฎปกติ | กฎสมมติ | กฎไม่ครบและตอบ STUCK | ผ่านรายข้อ | ผ่านทั้งกลุ่ม |
+|---|---:|---:|---:|---:|---:|
+| [Base Gemma 4 31B · 27 ธ.ค.](evidence/gemma-base-20261227.json) | 20/20 | 8/20 | 16/20 | 44/60 | 7/20 |
+| [DeepSeek V4.1 Flash · 24 ธ.ค.](evidence/deepseek-v41-validation-20261224.json) | 19/20 | 15/20 | 17/20 | 51/60 | 11/20 |
+
+Base Gemma ตอบทั้งที่กฎไม่ครบ 4/20 ข้อ หยุดทั้งที่สอนครบ 10/40 ข้อ และอ้างอิงผิด 2/40 ข้อ ส่วน DeepSeek ตอบทั้งที่กฎไม่ครบ 1/20 ข้อ หยุดทั้งที่สอนครบ 3/40 ข้อ และมีผลตอบกลับที่อ่านไม่ได้ 5/60 ข้อ สองข้อในนั้นอยู่ในกลุ่มกฎไม่ครบ จึงไม่ได้คะแนน `STUCK` ข้อมูลชุดเล็กนี้ใช้เปรียบเทียบพฤติกรรมของโมเดลที่ให้บริการบนข้อสอบชุดนี้เท่านั้น
+
+## ตรวจบันทึกงานที่เสร็จแล้ว
 
 **ใช้ `status` เท่านั้น ห้ามสั่ง `upload` หรือ `launch` ซ้ำ** เก็บ `.test-output/gemma-sft/run.json` ในเครื่อง ไฟล์นี้มี dataset ID, run ID และผลล่าสุด อย่าเผยแพร่ไฟล์หรือคีย์
 
@@ -54,9 +67,9 @@ try {
 
 ชุด validation ใช้แม่แบบเดิมกับเลขชุดอื่น ส่วน final ใช้หกหัวข้อและแม่แบบที่แยกจากชุดฝึกและ validation การตรวจซ้ำหลังแทนตัวเลขไม่รับประกันว่าโจทย์ทุกคู่ต่างกันด้านความหมาย เก็บ validation, final, ผลประเมิน และข้อมูลผู้เรียนออกจากการฝึกเสมอ
 
-## เมื่อ AutoScientist จบงาน
+## ก่อนทดสอบรุ่นที่ฝึกเสร็จ
 
-1. บันทึกสถานะ เวลาเสร็จ จำนวน iteration, `best_win_rate` และ `download_available` ตามจริง แยก [Training Winrates](https://docs.adaptionlabs.ai/autoscientist/interpreting-results) ของแพลตฟอร์มออกจากผลสอบ Filo หากคะแนนเป็นค่าว่างให้ระบุว่ายังไม่มีข้อมูล
+1. ตรวจ [ผลการฝึกที่บันทึกไว้](evidence/gemma-result.json) งานนี้ใช้ LoRA rank 8 กับ `q_proj,v_proj` เป็นเวลา 1 epoch ที่ learning rate 0.0001 แยก [Training Winrates](https://docs.adaptionlabs.ai/autoscientist/interpreting-results) ของแพลตฟอร์มออกจากผลสอบ Filo เสมอ
 2. ยืนยันว่า Adaption ให้เรียกทั้ง Base และ checkpoint ที่ฝึกจาก parent เดียวกันได้จริง ตรวจชื่อรุ่นและรุ่นที่ให้บริการจากหลักฐานของผู้ให้บริการ อย่าใช้ run ID หรือ [ไฟล์ checkpoint](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) แทน inference ID หากยังยืนยันไม่ได้ให้หยุดที่รายงานสถานะและผลจากแพลตฟอร์ม
 3. เมื่อยืนยันได้แล้ว ให้ใช้ [แผนประเมินแบบจับคู่](README.md#gemma-evaluation-gate) ผ่าน direct Adaption ทั้งสองรุ่น กำหนด `--parent-model` ให้ตรงกับ `ADAPTION_BASE_MODEL` ที่ตรวจสอบแล้ว ชุด validation ครบ 80 กลุ่มใช้ 480 คำขอ ส่วน final ครบ 24 กลุ่มใช้ 144 คำขอ คำสั่ง `--dry-run` ตรวจแผนโดยไม่เรียกโมเดล
 
@@ -112,9 +125,9 @@ try {
 
 ชุดฝึก 2,160 แถวเดิมต่ำกว่า [จำนวนขั้นต่ำ](https://docs.adaptionlabs.ai/autoscientist/supported-models/) 10,000 แถวของ Gemma 4 31B text จึงเพิ่มเฉพาะข้อมูลฝึกเป็น 10,800 แถว
 
-### ทดสอบ Filo บน Adaption
+### ตรวจผล DeepSeek รอบ 24 ธ.ค. ย้อนหลัง
 
-[ผล DeepSeek V4.1 Flash](evidence/deepseek-v41-findings.md) ทำครบ 60 ครั้ง ผ่าน 51 ข้อและผ่านครบสามเงื่อนไข 11/20 กลุ่ม เก็บประวัติและคะแนนไว้แล้ว
+[บันทึก DeepSeek V4.1 Flash](evidence/deepseek-v41-findings.md) สรุปข้อมูล ณ 24 ธ.ค. ก่อนทดสอบ Base Gemma และฝึก LoRA ในวันที่ 27 ธ.ค.
 
 ใช้ [hosted_validation.py](hosted_validation.py) กับ validation 20 กลุ่มแรก โดยใช้เลขชุดเดียวกันทั้งไทยและอังกฤษ 10 หัวข้อ × 2 ภาษา × 3 สถานะ คิดเป็น 60 คำขอ เก็บเฉลยไว้ฝั่งตัวตรวจ ส่งเฉพาะ Prompt A กับ question และ beliefs ใช้ structured Chat Completions แบบเว็บที่ temperature 0 และ max_completion_tokens 1,200 เก็บผลดิบจากโจทย์สังเคราะห์ บันทึกข้อที่ API ตอบกลับแต่ระบบอ่านไม่ได้เป็น INVALID และไม่ส่งซ้ำ คำขอที่เจอปัญหาเครือข่ายหรือ HTTP หยุดเพื่อให้ตรวจจำนวนครั้งก่อน resume
 

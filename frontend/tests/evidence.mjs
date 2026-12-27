@@ -9,6 +9,26 @@ const out = resolve('.test-output/evidence')
 await mkdir(out, { recursive: true })
 const build = resolve(process.env.EVIDENCE_BUILD || 'frontend/dist')
 await readFile(resolve(build, 'index.html'))
+const evidence = async (file) =>
+  JSON.parse(await readFile('adaption_pipeline/evidence/' + file, 'utf8'))
+const validation = await evidence('gemma-base-20261227.json')
+const result = await evidence('gemma-result.json')
+const dataset = await evidence('gemma-sft-manifest.json')
+assert.equal(validation.model, 'gemma-4-31b-it')
+assert.equal(validation.replies, validation.planned_calls)
+assert.equal(validation.replies, validation.metrics.all_three_passed.denominator * 3)
+assert.deepEqual(Object.keys(validation.by_language).sort(), ['en', 'th'])
+assert.equal(result.model, 'google/gemma-4-31B-it')
+assert.equal(result.status, 'succeeded')
+assert.equal(result.best_hyperparams.training_type, 'lora')
+assert.equal(result.training_method, 'instruction')
+assert.equal(dataset.origin, 'synthetic')
+const expectedScores = [
+  validation.metrics.valid_solve_accuracy,
+  validation.metrics.counterfactual_obedience_rate,
+  validation.metrics.strict_stuck_rate,
+  validation.metrics.all_three_passed,
+].map((metric) => metric.numerator + '/' + metric.denominator)
 const findings = await readFile('adaption_pipeline/evidence/base-findings.md', 'utf8')
 const expectedRows = [
   'Valid answer and ordered citations',
@@ -79,7 +99,46 @@ try {
     await dialog.waitFor()
     assert(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth))
     await snap('dialog')
+    const scores = dialog.locator('.study-validation')
+    assert.deepEqual(await scores.locator('li b').allTextContents(), expectedScores)
+    const scoresText = await scores.innerText()
+    assert.match(scoresText, /Deployed base model.*Gemma 4 31B Instruct/s)
+    assert(scoresText.includes(validation.replies + ' English and Thai cases'))
+    assert(
+      scoresText.includes(
+        'answered ' + validation.metrics.knowledge_leakage_rate.numerator + ' times',
+      ),
+    )
+    assert(
+      scoresText.includes(
+        'stopped ' + validation.metrics.false_abstention_rate.numerator + ' times',
+      ),
+    )
+    const training = await dialog.locator('.study-training').innerText()
+    assert.match(training, /Training complete.*Adaption AutoScientist/s)
+    assert(training.includes(dataset.rows.toLocaleString('en-US') + ' synthetic examples'))
+    assert(training.includes(result.iterations_completed + ' LoRA SFT iteration'))
+    assert(training.includes((result.best_win_rate * 100).toFixed(2) + '%'))
+    assert.match(training, /internal win rate against base Gemma.*hosted version/s)
+    assert(training.includes(result.target_win_rate * 100 + '%'))
+    assert(
+      (await dialog.locator('.study-validation a').getAttribute('href')).endsWith(
+        '/gemma-validation.md',
+      ),
+    )
+    assert(
+      (await dialog.getByRole('link', { name: 'Run result' }).getAttribute('href')).endsWith(
+        '/gemma-result.json',
+      ),
+    )
+    assert(
+      (await dialog.getByRole('link', { name: 'Training report' }).getAttribute('href')).endsWith(
+        '/gemma-sft.md',
+      ),
+    )
     if (width === 1440) {
+      const results = await dialog.locator('.study-results').boundingBox()
+      assert(results.y + results.height < height * 0.95, 'Keep both results in view')
       const heightNeeded = await dialog.evaluate((d) => Math.ceil((d.scrollHeight + 2) / 0.9))
       await page.setViewportSize({ width, height: heightNeeded })
       await page.screenshot({ path: resolve(out, 'gallery.png') })
@@ -92,15 +151,8 @@ try {
     assert.equal(await neutral.getAttribute('aria-pressed'), 'true')
     assert.equal(await dialog.locator('mark').textContent(), 'requested')
     assert.match(await dialog.innerText(), /selected 19 and cited B4/)
-    assert.deepEqual(await dialog.locator('tbody td').allTextContents(), expectedRows)
-    const training = await dialog.locator('.study-training').innerText()
-    assert.match(training, /AutoScientist.*01:21 ICT on 27 Dec 2026/s)
-    assert.match(
-      training,
-      /Gemma 4 31B Instruct on 10,800 synthetic examples in one LoRA SFT iteration/,
-    )
-    assert.match(training, /The public app uses the base model. A matched comparison is pending./)
     await dialog.locator('summary').click()
+    assert.deepEqual(await dialog.locator('tbody td').allTextContents(), expectedRows)
     assert.match(await dialog.innerText(), /17\/32/)
     assert.match(await dialog.innerText(), /19\/32/)
     await dialog.getByText('Live app checks').scrollIntoViewIfNeeded()

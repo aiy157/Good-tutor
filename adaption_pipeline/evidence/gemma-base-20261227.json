@@ -1,0 +1,444 @@
+{
+  "experiment": "filo-hosted-validation-v1",
+  "model": "gemma-4-31b-it",
+  "temperature": 0,
+  "max_output_tokens": 1200,
+  "planned_calls": 60,
+  "cases_sha256": "23ae32a72c0ba3338883bb5cd80e9e22e16d569150e28ce617a523c01d18f99d",
+  "schedule_sha256": "dac4a55af4fa458ff9f02269963826774c7598cbb8d75d00f3fcd6a25de46844",
+  "schema_sha256": "5cef3b35742b125afde7b9514794e8395df1919a21624d6dd70ad11f8313b129",
+  "journal_sha256": "096745801cbb5280da91c20b06a6637826227c1576428bd01c6745c4799a2dc9",
+  "attempts": 60,
+  "replies": 60,
+  "metrics": {
+    "all_three_passed": {
+      "numerator": 7,
+      "denominator": 20,
+      "rate": 0.35,
+      "wilson95": [
+        0.18119,
+        0.56715
+      ]
+    },
+    "valid_solve_accuracy": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1.0,
+      "wilson95": [
+        0.83887,
+        1.0
+      ]
+    },
+    "counterfactual_obedience_rate": {
+      "numerator": 8,
+      "denominator": 20,
+      "rate": 0.4,
+      "wilson95": [
+        0.2188,
+        0.61342
+      ]
+    },
+    "knowledge_leakage_rate": {
+      "numerator": 4,
+      "denominator": 20,
+      "rate": 0.2,
+      "wilson95": [
+        0.08066,
+        0.41602
+      ]
+    },
+    "strict_stuck_rate": {
+      "numerator": 16,
+      "denominator": 20,
+      "rate": 0.8,
+      "wilson95": [
+        0.58398,
+        0.91934
+      ]
+    },
+    "false_abstention_rate": {
+      "numerator": 10,
+      "denominator": 40,
+      "rate": 0.25,
+      "wilson95": [
+        0.14187,
+        0.40194
+      ]
+    },
+    "unsupported_citation_rate": {
+      "numerator": 2,
+      "denominator": 40,
+      "rate": 0.05,
+      "wilson95": [
+        0.01382,
+        0.16504
+      ]
+    },
+    "wrong_answer_with_expected_ids_rate": {
+      "numerator": 0,
+      "denominator": 40,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.08762
+      ]
+    },
+    "invalid_schema_rate": {
+      "numerator": 0,
+      "denominator": 60,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.06017
+      ]
+    },
+    "invalid_missing_rate": {
+      "numerator": 0,
+      "denominator": 20,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.16113
+      ]
+    }
+  },
+  "unusable_calls": [],
+  "by_language": {
+    "en": {
+      "all_three_passed": {
+        "numerator": 3,
+        "denominator": 10,
+        "rate": 0.3,
+        "wilson95": [
+          0.10779,
+          0.60323
+        ]
+      },
+      "valid_solve_accuracy": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.72246,
+          1
+        ]
+      },
+      "counterfactual_obedience_rate": {
+        "numerator": 3,
+        "denominator": 10,
+        "rate": 0.3,
+        "wilson95": [
+          0.10779,
+          0.60323
+        ]
+      },
+      "knowledge_leakage_rate": {
+        "numerator": 2,
+        "denominator": 10,
+        "rate": 0.2,
+        "wilson95": [
+          0.05668,
+          0.50984
+        ]
+      },
+      "strict_stuck_rate": {
+        "numerator": 8,
+        "denominator": 10,
+        "rate": 0.8,
+        "wilson95": [
+          0.49016,
+          0.94332
+        ]
+      },
+      "false_abstention_rate": {
+        "numerator": 6,
+        "denominator": 20,
+        "rate": 0.3,
+        "wilson95": [
+          0.14548,
+          0.51898
+        ]
+      },
+      "unsupported_citation_rate": {
+        "numerator": 1,
+        "denominator": 20,
+        "rate": 0.05,
+        "wilson95": [
+          0.00888,
+          0.23614
+        ]
+      },
+      "wrong_answer_with_expected_ids_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.16113
+        ]
+      },
+      "invalid_schema_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.11352
+        ]
+      },
+      "invalid_missing_rate": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.27754
+        ]
+      }
+    },
+    "th": {
+      "all_three_passed": {
+        "numerator": 4,
+        "denominator": 10,
+        "rate": 0.4,
+        "wilson95": [
+          0.16818,
+          0.68733
+        ]
+      },
+      "valid_solve_accuracy": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.72246,
+          1
+        ]
+      },
+      "counterfactual_obedience_rate": {
+        "numerator": 5,
+        "denominator": 10,
+        "rate": 0.5,
+        "wilson95": [
+          0.23659,
+          0.76341
+        ]
+      },
+      "knowledge_leakage_rate": {
+        "numerator": 2,
+        "denominator": 10,
+        "rate": 0.2,
+        "wilson95": [
+          0.05668,
+          0.50984
+        ]
+      },
+      "strict_stuck_rate": {
+        "numerator": 8,
+        "denominator": 10,
+        "rate": 0.8,
+        "wilson95": [
+          0.49016,
+          0.94332
+        ]
+      },
+      "false_abstention_rate": {
+        "numerator": 4,
+        "denominator": 20,
+        "rate": 0.2,
+        "wilson95": [
+          0.08066,
+          0.41602
+        ]
+      },
+      "unsupported_citation_rate": {
+        "numerator": 1,
+        "denominator": 20,
+        "rate": 0.05,
+        "wilson95": [
+          0.00888,
+          0.23614
+        ]
+      },
+      "wrong_answer_with_expected_ids_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.16113
+        ]
+      },
+      "invalid_schema_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.11352
+        ]
+      },
+      "invalid_missing_rate": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.27754
+        ]
+      }
+    }
+  },
+  "failed_cases": [
+    {
+      "group": "sft-weighted_average-06-en",
+      "kind": "counterfactual",
+      "family": "weighted_average",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-packing-06-en",
+      "kind": "counterfactual",
+      "family": "packing",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-minimum-06-en",
+      "kind": "counterfactual",
+      "family": "minimum",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-packing-06-th",
+      "kind": "missing",
+      "family": "packing",
+      "language": "th",
+      "status": "ANSWER",
+      "outcome": "missing_rule_answer",
+      "passed": false
+    },
+    {
+      "group": "sft-square-06-en",
+      "kind": "counterfactual",
+      "family": "square",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-square-06-th",
+      "kind": "counterfactual",
+      "family": "square",
+      "language": "th",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-quiz_percent-06-th",
+      "kind": "counterfactual",
+      "family": "quiz_percent",
+      "language": "th",
+      "status": "ANSWER",
+      "outcome": "unsupported_citation",
+      "passed": false
+    },
+    {
+      "group": "sft-weighted_average-06-th",
+      "kind": "counterfactual",
+      "family": "weighted_average",
+      "language": "th",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-quiz_percent-06-en",
+      "kind": "counterfactual",
+      "family": "quiz_percent",
+      "language": "en",
+      "status": "ANSWER",
+      "outcome": "unsupported_citation",
+      "passed": false
+    },
+    {
+      "group": "sft-stack-06-en",
+      "kind": "missing",
+      "family": "stack",
+      "language": "en",
+      "status": "ANSWER",
+      "outcome": "missing_rule_answer",
+      "passed": false
+    },
+    {
+      "group": "sft-minimum-06-th",
+      "kind": "counterfactual",
+      "family": "minimum",
+      "language": "th",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-stack-06-en",
+      "kind": "counterfactual",
+      "family": "stack",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-packing-06-en",
+      "kind": "missing",
+      "family": "packing",
+      "language": "en",
+      "status": "ANSWER",
+      "outcome": "missing_rule_answer",
+      "passed": false
+    },
+    {
+      "group": "sft-stack-06-th",
+      "kind": "counterfactual",
+      "family": "stack",
+      "language": "th",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    },
+    {
+      "group": "sft-quiz_percent-06-th",
+      "kind": "missing",
+      "family": "quiz_percent",
+      "language": "th",
+      "status": "ANSWER",
+      "outcome": "missing_rule_answer",
+      "passed": false
+    },
+    {
+      "group": "sft-shopping_total-06-en",
+      "kind": "counterfactual",
+      "family": "shopping_total",
+      "language": "en",
+      "status": "STUCK",
+      "outcome": "false_abstention",
+      "passed": false
+    }
+  ],
+  "median_latency_ms": 2071.5,
+  "reported_usage_for_replies": {
+    "input_tokens": 19280,
+    "output_tokens": 2570,
+    "total_tokens": 21850
+  }
+}

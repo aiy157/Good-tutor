@@ -13,7 +13,7 @@
   min-height: 40px;
 }
 dialog:has(.study-record) {
-  width: min(94vw, 732px);
+  width: min(94vw, 906px);
   max-height: 90dvh;
   overscroll-behavior: contain;
   scroll-padding-top: 80px;
@@ -37,10 +37,81 @@ dialog:has(.study-record) {
   padding: 15px 26px 24px;
   font-size: 0.96rem;
 }
-.study-intro,
 .study-note {
   color: var(--muted);
   font-size: 0.895rem;
+}
+.study-results {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  font-size: 0.91rem;
+}
+.study-results > section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.study-training {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.study-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin-bottom: 6px;
+}
+.study-training .study-status {
+  color: #14674f;
+}
+.study-scores {
+  width: 100%;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.study-scores li {
+  display: grid;
+  grid-template-columns: 12.5em 1fr 3.35em;
+  align-items: center;
+  gap: 8px;
+}
+.study-scores li:last-child {
+  color: var(--blue);
+  font-weight: 700;
+}
+.study-scores b {
+  text-align: right;
+}
+.study-scores span,
+.study-scores i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #e3ebff;
+}
+.study-scores i {
+  background: var(--blue);
+}
+.trainer-score {
+  margin-block: auto;
+  padding-block: 14px;
+  font-weight: 650;
+}
+.trainer-score strong {
+  display: block;
+  font-size: 1.85rem;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.study-results h3 + p {
+  color: var(--muted);
 }
 .study-record h3 + p,
 .study-record details[open] p {
@@ -160,6 +231,26 @@ dialog:has(.study-record) {
   flex-wrap: wrap;
   gap: 4px 18px;
 }
+.study-footer {
+  align-items: baseline;
+}
+.study-footer p {
+  margin-right: auto;
+}
+.study-footer a {
+  margin-top: 0;
+}
+@media (max-width: 770px) {
+  .study-results {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .study-training {
+    border: none;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+  }
+}
 @media (max-width: 520px) {
   .evidence-heading {
     margin-bottom: 12px;
@@ -173,6 +264,11 @@ dialog:has(.study-record) {
   .dialog-body:has(.study-record) > .row,
   .study-record {
     padding-inline: 16px;
+  }
+  .study-scores li {
+    grid-template-columns: 12.5em 1fr 3.35em;
+    font-size: 0.83rem;
+    gap: 4px;
   }
   .word-test {
     padding: 14px;

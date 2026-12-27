@@ -88,7 +88,7 @@ async def execute(client, action):
         raise SystemExit("Run scope mismatch. Inspect the existing run.")
     state["result"] = run.model_dump(mode="json", include={
         "status", "model", "created_at", "completed_at", "training_method", "iterations_completed",
-        "max_iterations", "best_win_rate", "download_available", "best_hyperparams", "column_mapping",
+        "max_iterations", "target_win_rate", "best_win_rate", "download_available", "best_hyperparams", "column_mapping",
     })
     save(state)
     print(json.dumps(state["result"]))

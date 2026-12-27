@@ -1,6 +1,6 @@
 # BlankSlate Student data and evaluation
 
-**AutoScientist launched on 27 December 2026 at 01:21:16 ICT.** The first status for `google/gemma-4-31B-it` was `running` with 0/1 iterations complete and no metrics. The web app still serves hosted `gemma-4-31b-it` with Prompt A. Read the [Gemma SFT evidence](./evidence/gemma-sft.md) and [check the existing run](autoscientist-pilot.md) before taking any action. **Do not submit another job.**
+**[AutoScientist succeeded](evidence/gemma-result.json) on 27 December 2026 at 01:54:19 ICT.** The `google/gemma-4-31B-it` experiment started at 01:21:16 ICT, completed its single LoRA iteration and produced a downloadable adapter. The internal best win rate was **53.83%**. A matched parent and adapter comparison remains pending. The web app serves hosted base `gemma-4-31b-it` with Prompt A. See the [Gemma SFT evidence](./evidence/gemma-sft.md) and [runbook](autoscientist-pilot.md). **Do not submit another job.**
 
 The live commands `eval_leakage.py --live`, `check_student.py --adaption`, `probe_behavior.py --live`, and `prompt_ab.py` or `hosted_validation.py` with `--live` or `--resume` contact hosted providers. Native raw calls use the [Adaption Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create). The explicit `--live --base-only --local-adaption` combination, live probe, prompt trial and hosted validation read the root `.env` via the credential allowlist. All data below is synthetic. No learner history or course uploads are used.
 
@@ -14,7 +14,19 @@ The separate [web pilot](../README.md#enable-supervised-adaption-inference) uses
 
 ## Hosted Student validation
 
-[Results for DeepSeek V4.1 Flash](evidence/deepseek-v41-findings.md) · [Saved journal](evidence/deepseek-v41-validation-20261224.jsonl) · [Scored report](evidence/deepseek-v41-validation-20261224.json)
+The two hosted runs used 60 identical English and Thai prompts, temperature zero and a 1,200-token output limit. The reports have matching `cases_sha256`, `schedule_sha256` and `schema_sha256`. Each of 20 groups has three teaching conditions. Both runs used existing hosted models and excluded the adapter.
+
+| Scored report | Valid | Counterfactual | Strict STUCK | Passed checks | All three passed |
+|---|---:|---:|---:|---:|---:|
+| [Gemma 4 31B base · 27 Dec](evidence/gemma-base-20261227.json) | 20/20 | 8/20 | 16/20 | 44/60 | 7/20 |
+| [DeepSeek V4.1 Flash · 24 Dec](evidence/deepseek-v41-validation-20261224.json) | 19/20 | 15/20 | 17/20 | 51/60 | 11/20 |
+
+| Hosted Student | Answered with missing rule | Stopped with complete rule | Unsupported citation | Invalid reply |
+|---|---:|---:|---:|---:|
+| Gemma 4 31B base | 4/20 | 10/40 | 2/40 | 0/60 |
+| DeepSeek V4.1 Flash | 1/20 | 3/40 | 0/40 | 5/60 |
+
+Two of DeepSeek’s five invalid replies occurred with a missing rule. Those count as failures and receive no credit for abstention. The samples are small, and the languages share numeric cases. Interpret the results as a descriptive comparison on this set. The separate [DeepSeek findings](evidence/deepseek-v41-findings.md) and [journal](evidence/deepseek-v41-validation-20261224.jsonl) document the earlier run. Reserve claims about tuning for the [paired evaluation](#gemma-evaluation-gate).
 
 Run `python adaption_pipeline/hosted_validation.py --model deepseek-v4.1-flash-1017 --dry-run` to verify the 60-slot plan. The first 20 bilingual validation groups use the existing Student prompt and structured schema. Follow the [hosted runbook](autoscientist-pilot.md) to inspect a saved journal or request a paid run. Each unusable returned envelope counts as a failed slot. Transport failures stop the batch. The separate prompt A/B experiment retains its original retry policy. Neither the selected model nor the CLI updates the web service.
 
@@ -100,13 +112,13 @@ A fresh `--live NEW.jsonl --max-calls 384` run costs up to 384 provider attempts
 
 [prepare_gemma.py](prepare_gemma.py) retained the original training rows and added 8,640 synthetic examples. The resulting 10,800 rows cover ten families and 1,800 bilingual question pairs. Each language has 5,400 rows and each condition has 3,600. Of the 3,600 `STUCK` targets, 3,308 retain beliefs and 292 have an empty store. Validation and final answers remain outside training.
 
-The sole upload was `.test-output/gemma-sft/train.csv`, processed in [raw mode](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data) with `prompt` and `completion` columns. The provider reported 10,800 processed rows. [gemma_run.py](gemma_run.py) requested instruction SFT in chat format, LoRA, one epoch, one iteration, no input loss and zero domain or general augmentation rows. The training charge and a matched inference endpoint remain unconfirmed.
+The sole upload was `.test-output/gemma-sft/train.csv`, processed in [raw mode](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data) with `prompt` and `completion` columns. The provider reported 10,800 processed rows. [gemma_run.py](gemma_run.py) requested instruction SFT in chat format with zero domain or general augmentation rows. The [completed run](evidence/gemma-result.json) records one epoch, LoRA rank 8 on `q_proj,v_proj`, learning rate 0.0001 and `train_on_inputs=false`. The final charge and matched inference endpoints remain unconfirmed.
 
 To rebuild a missing CSV offline, run `python adaption_pipeline/prepare_gemma.py` from the repository root. Verify SHA-256 `848c23fab20822ae0482341b6c8f7c17162a80f7d12e9c8a7e6131c1dbeeab35`. Preserve `.test-output/gemma-sft/run.json` privately. The [status instructions](autoscientist-pilot.md) use the isolated `adaption==0.21.0` SDK and query Adaption. The `upload` and `launch` actions can create resources. Do not use them to resume or inspect the run.
 
 ### Gemma evaluation gate
 
-Record any platform win rate separately. To assess Filo, verify the training parent and its served base ID, a distinct served checkpoint from this run and access to both through direct Adaption inference. A run ID or downloadable weights alone cannot establish these facts. Keep the production model unchanged pending evaluation.
+The 53.83% training win rate cannot establish a change in strict abstention, citation accuracy or any Filo score. Verify the training parent and its served base ID, a distinct served checkpoint from this run and access to both through direct Adaption inference. A run ID or downloadable weights alone cannot establish these facts. Keep the production model unchanged pending evaluation.
 
 Use `--corpus validation` first, then lock the checkpoint and settings before the single paired `--corpus final` run. Both require `--parent-model` equal to the verified `ADAPTION_BASE_MODEL` for live use. No custom chat URLs are allowed for these two corpora. The following commands plan 480 and 144 calls respectively and make zero requests.
 

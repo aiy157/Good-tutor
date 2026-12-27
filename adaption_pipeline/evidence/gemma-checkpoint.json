@@ -1,0 +1,39 @@
+{
+  "source": "AutoScientist checkpoint (private archive)",
+  "archive_sha256": "ce3bc5663f45c6f01fcb053aad008d981d52ccfb6832e086a60bc2e6ef14659b",
+  "archive_bytes": 46225531,
+  "base_model": "google/gemma-4-31B-it",
+  "peft_type": "LORA",
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "lora_r": 8,
+  "lora_alpha": 8,
+  "adapter_tensors": 220,
+  "epoch": 1.0,
+  "steps": 30,
+  "max_steps": 30,
+  "evaluation": [
+    {
+      "step": 6,
+      "eval_loss": 1.03546142578125
+    },
+    {
+      "step": 12,
+      "eval_loss": 0.5697479248046875
+    },
+    {
+      "step": 18,
+      "eval_loss": 0.3528175354003906
+    },
+    {
+      "step": 24,
+      "eval_loss": 0.30591487884521484
+    },
+    {
+      "step": 30,
+      "eval_loss": 0.2890293598175049
+    }
+  ]
+}

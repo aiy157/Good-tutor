@@ -12,7 +12,7 @@
   - Best Use of Adaption ($100)
   - The Adaption Prize ($100)
 
-The [event page](https://forgehacks-december-2026.devpost.com/) lists two separate Adaption awards. Verify the available account balance and the training quote before committing credits to a run.
+The [event page](https://forgehacks-december-2026.devpost.com/) lists two separate Adaption awards. The [completed Gemma run](adaption_pipeline/evidence/gemma-result.json) records one iteration. Its final cost remains unconfirmed. Check pricing and remaining credits before any additional training.
 
 ## 2. Problem Statement & Core Insight
 Students preparing for logic-heavy exams (Algorithms, Statistics, Discrete Math) frequently suffer from the **Illusion of Competence**: reading slides feels like understanding, until a trick exam question exposes missing steps or flawed assumptions.
@@ -68,17 +68,21 @@ Use `python serve.py --mode adaption` for the supervised hosted pilot. The defau
 ## 6. Adaption evidence
 Distinguish the application's citation guard from the raw Student benchmark. Empty confirmed teaching prevents an exam from reaching either model. The benchmark deliberately sends missing-rule examples to both targets and measures their actual replies. Always report which path produced an observed `STUCK`.
 
-The [untuned baseline](adaption_pipeline/evidence/base-findings.md) found 0/40 answers with missing rules and 10/40 false stops under complete counterfactual teaching. The priority for a follow-up experiment is faithful application of a complete rule under conflicting terminology while preserving strict abstention. Do not advertise a reduction from zero or use this diagnostic set for a new generalization claim.
+The [original English baseline](adaption_pipeline/evidence/base-findings.md) found 0/40 answers with missing rules and 10/40 false stops under complete counterfactual teaching. The training objective was to reduce false stops on unfamiliar rules while preserving strict abstention. Keep this diagnostic set separate from bilingual validation.
 
-The [paired prompt comparison](adaption_pipeline/README.md#prompt-comparison-before-training) uses 32 fresh bilingual groups before any training decision. Prioritize complete three-condition success under the web schema, then inspect regressions, unsupported answers, false stops and citation errors. An A/B difference between instructions on one hosted checkpoint cannot establish a fine-tuning effect. Keep these evaluation cases outside AutoScientist training.
+The [paired prompt comparison](adaption_pipeline/README.md#prompt-comparison-before-training) used 32 fresh bilingual groups before training. Prioritize complete three-condition success under the web schema, then inspect regressions, unsupported answers, false stops and citation errors. An A/B difference between instructions on one hosted checkpoint cannot establish a fine-tuning effect. Keep these evaluation cases outside AutoScientist training.
 
 The [24 December result](adaption_pipeline/evidence/prompt-ab-findings.md) was 17/32 for A and 19/32 for B with structured output. Only four groups changed outcome. Keep A for the demo while planning a separate, matched training evaluation. Both prompts achieved 6/8 across the two lesson families.
 
-The [22 December 2026 Adaption pilot](adaption_pipeline/evidence/adaption-web-20261222.md) completed all five calls on hosted `gemma-4-31b-it` in one synthetic app run. This verifies integration only. Training and a paired model comparison remain separate work. The [local Qwen3 log](adaption_pipeline/evidence/README.md) illustrates why the app checks both calculation and citations.
+The [22 December 2026 Adaption pilot](adaption_pipeline/evidence/adaption-web-20261222.md) completed all five calls on hosted `gemma-4-31b-it` in one synthetic app run. This verifies integration only. The [local Qwen3 log](adaption_pipeline/evidence/README.md) illustrates why the app checks both calculation and citations.
+
+**Hosted validation.** [Base Gemma](adaption_pipeline/evidence/gemma-base-20261227.json) passed 44/60 checks and 7/20 complete groups. [DeepSeek V4.1 Flash](adaption_pipeline/evidence/deepseek-v41-validation-20261224.json) passed 51/60 and 11/20 groups on the same inputs. Base Gemma answered four incomplete lessons and stopped on ten complete ones. Neither validation run used the adapter.
+
+**Training result.** On 27 December 2026 at 01:54:19 ICT AutoScientist completed one LoRA iteration on Gemma 4 31B Instruct using [10,800 synthetic examples](adaption_pipeline/evidence/gemma-sft.md). The adapter is downloadable. The 53.83% best win rate measures AutoScientist’s internal evaluation only. The public demo uses base Gemma and Prompt A.
 
 1. Run `python serve.py --mode adaption --check` to verify model access without generation. Then use `python serve.py --mode adaption --smoke` for up to five billable calls on synthetic data through the lesson and notes routes. Review the [hosted pilot](technical_architecture.md#hosted-adaption-pilot) report in `.test-output/` before sharing any results. Record a silent correction of deliberately wrong teaching as a Student failure and withhold the learner diagnosis.
-2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) tested DeepSeek V4.1 Flash separately. On 27 December, AutoScientist accepted an instruction LoRA run on Gemma 4 31B Instruct. [Training record](adaption_pipeline/evidence/gemma-sft.md) covers the 10,800 synthetic examples. Measure false stops on complete unusual rules alongside missing-rule abstention, citation validity and unusable outputs. Keep base Gemma in production pending a matched comparison.
-3. Compare both targets with the same [paired protocol](adaption_pipeline/README.md). Report valid solving, obedience to explicitly wrong teaching, abstention and failures together. Attribute improvement to fine-tuning only when the parent checkpoint, template and serving conditions match. If training is blocked, demonstrate real hosted inference with its limits and omit improvement claims.
+2. Follow the [Adaption runbook](adaption_pipeline/autoscientist-pilot.md) to verify access to the exact parent and tuned checkpoint. Matched inference endpoints remain unconfirmed.
+3. Use the [paired protocol](adaption_pipeline/README.md#gemma-evaluation-gate) under equivalent templates and serving conditions. Report valid solving, obedience to explicitly wrong teaching, abstention, false stops, citation errors and unusable outputs together. Withhold claims of improvement until the paired evaluation is complete.
 4. Use [Live Adaption](https://blankslate-filo.vercel.app) on Vercel Production with shared quotas of 12 paid actions per network per ten minutes and 100 per UTC day across the app. Keep a separate [Mock practice link](https://blankslate-filo.vercel.app/?practice=1) when Live is busy. The video shows a supervised run with the same hosted Gemma 4 31B model.
 
 ## 7. Delivery plan

@@ -132,14 +132,23 @@ With the Qwen web server running, `node frontend/tests/ollama.mjs` runs the real
 
 ## Adaption experiment
 
-The [DeepSeek V4.1 Flash validation](adaption_pipeline/evidence/deepseek-v41-findings.md) passed 51/60 checks and 11/20 complete groups. One missing-rule question elicited an answer. Five provider replies were unusable. There is no matched Gemma result on this sample.
+**[AutoScientist finished training Gemma 4 31B Instruct](adaption_pipeline/evidence/gemma-result.json)** on 27 December 2026 at 01:54:19 ICT. One LoRA iteration used [10,800 synthetic English and Thai examples](adaption_pipeline/evidence/gemma-sft.md). The adapter is available for download. **53.83%** is AutoScientist’s internal best win rate. The public app still uses base Gemma with Prompt A. We have yet to test the adapter against its parent on Filo’s exam.
+
+**Hosted Student validation** used the same 60 bilingual inputs, order and structured output schema for both hosted models. Each group asks one question under three teaching conditions. A group passes only if all three replies pass. Neither run used the trained adapter.
+
+| Hosted Student | Valid rule | Counterfactual rule | Missing rule → STUCK | Passed checks | Complete groups |
+|---|---:|---:|---:|---:|---:|
+| [Base Gemma 4 31B](adaption_pipeline/evidence/gemma-base-20261227.json) | 20/20 | 8/20 | 16/20 | 44/60 | 7/20 |
+| [DeepSeek V4.1 Flash](adaption_pipeline/evidence/deepseek-v41-validation-20261224.json) | 19/20 | 15/20 | 17/20 | 51/60 | 11/20 |
+
+Base Gemma answered four incomplete lessons and stopped on ten complete lessons. DeepSeek answered one incomplete lesson, stopped on three complete lessons and returned five unusable replies, including two for missing rules. Unusable replies count as failures. [Inspect a failure and reproduce the comparison](adaption_pipeline/evidence/gemma-validation.md) or [read the scoring details](adaption_pipeline/README.md#hosted-student-validation).
 
 The [24 December prompt A/B](adaption_pipeline/evidence/prompt-ab-findings.md) compared two instructions on 32 fresh English and Thai groups before training. Strict structured success moved from 17/32 to 19/32. Both stopped on all 32 missing rules. The deployed prompt remains unchanged. [Re-score the saved trial offline](adaption_pipeline/README.md#prompt-comparison-before-training).
 
-The [hosted baseline and follow-up](adaption_pipeline/evidence/base-findings.md) cover one untuned Student. On 40 missing-rule questions Filo stopped every time. It also stopped on ten complete counterfactual rules. Across 120 raw outputs, 24 had Markdown fences that failed strict JSON checks. Only 14/40 groups passed every condition under strict scoring and 30/40 passed after removing just those fences. Keep the scores separate from the web pilot and any future fine-tuning results.
+The [earlier hosted baseline and follow-up](adaption_pipeline/evidence/base-findings.md) used a separate English sample. On 40 missing-rule questions Filo stopped every time. It also stopped on ten complete counterfactual rules. Across 120 raw outputs, 24 had Markdown fences that failed strict JSON checks. Only 14/40 groups passed every condition under strict scoring and 30/40 passed after removing just those fences. Keep these scores separate from structured validation and the web pilot.
 
 1. Verify the same question under a correct rule, a deliberately wrong rule and a missing rule. The separate raw CLI uses the [Responses API](https://docs.adaptionlabs.ai/api/resources/responses/methods/create) without web output constraints. It requires the base ID and key in the process environment and ignores `.env`. Running `python adaption_pipeline/check_student.py --adaption --max-calls 3 --out base-smoke.json` makes **three billable requests**. Expect 65, 70 and STUCK. Use a new output filename. The `--ollama` option uses local Qwen3 8B. Label local results separately.
-2. The [Adaption pilot](adaption_pipeline/autoscientist-pilot.md) used `deepseek-v4.1-flash-1017` for separate hosted validation. On 27 December ICT we launched one Student LoRA SFT iteration on `google/gemma-4-31B-it` with [10,800 bilingual synthetic rows](adaption_pipeline/evidence/gemma-sft.md). Production still uses base Gemma. No matched improvement has been measured.
+2. Review the [completed training run](adaption_pipeline/autoscientist-pilot.md) and [comparison requirements](adaption_pipeline/README.md#gemma-evaluation-gate). A matched comparison still needs verified inference endpoints for the training parent and its adapter with equivalent serving settings.
 3. The [hosted validation runner](adaption_pipeline/README.md#hosted-student-validation) sends 60 prompts from the 240-row validation set to Adaption. Scoring and answer keys stay outside inference. Reserve the 72 final cases for one matched parent and tuned comparison (144 calls). Keep all personal notes out of training and evaluation.
 
 The [local Qwen3 development log](adaption_pipeline/evidence/README.md) preserves two failures and the current prompt's 65 / 70 / STUCK result on one question. This was an in-domain prompt test. No Adaption performance or generalization claim follows from it.

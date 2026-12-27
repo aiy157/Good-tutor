@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import { ArrowUpRight, FlaskConical } from 'lucide-react'
+import { ArrowUpRight, CircleCheck, FlaskConical, Globe } from 'lucide-react'
 import { Filo } from './Filo'
 import { Dialog } from './shared'
-import { baseline, sources, trainingStatus } from './evidenceData'
+import { baseline, sources, trainingStatus, validation } from './evidenceData'
 import './evidence.css'
 
 function Report({ href, children }: { href: string; children: string }) {
@@ -46,15 +46,69 @@ function WordingTest() {
   )
 }
 
+function ModelResults() {
+  const { groups, scores, unsupported, falseStops } = validation
+  return (
+    <div className="study-results">
+      <section className="study-validation">
+        <div className="study-status">
+          <Globe size={16} aria-hidden="true" /> Deployed base model
+        </div>
+        <h3>Gemma 4 31B Instruct</h3>
+        <p>
+          {groups * 3} English and Thai cases · {groups} questions × 3 conditions
+        </p>
+        <ul className="study-scores">
+          {scores.map(({ label, passed }) => (
+            <li key={label}>
+              {label}
+              <span aria-hidden="true">
+                <i style={{ width: `${(passed / groups) * 100}%` }} />
+              </span>
+              <b>
+                {passed}/{groups}
+              </b>
+            </li>
+          ))}
+        </ul>
+        <p>
+          Filo answered {unsupported} times without enough teaching and stopped {falseStops} times
+          with a complete rule.
+        </p>
+        <Report href={sources.validation}>Validation results</Report>
+      </section>
+      <section className="study-training">
+        <div className="study-status">
+          <CircleCheck size={16} aria-hidden="true" /> Training complete · 27 Dec 2026
+        </div>
+        <h3>Adaption AutoScientist</h3>
+        <p>
+          {trainingStatus.examples.toLocaleString('en-US')} synthetic examples ·{' '}
+          {trainingStatus.iterations} LoRA SFT iteration
+        </p>
+        <p className="trainer-score">
+          <strong>{(trainingStatus.trainerWinRate * 100).toFixed(2)}%</strong> internal win rate
+          against base Gemma
+        </p>
+        <p>
+          The trainer’s target was {trainingStatus.target * 100}%. {trainingStatus.comparison}
+        </p>
+        <div className="study-sources">
+          <Report href={sources.training}>Training report</Report>
+          <Report href={sources.result}>Run result</Report>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 function StudentEvidence() {
   return (
     <div className="study-record">
-      <p className="study-intro">
-        Recorded tests of Gemma 4 31B on Adaption. Switching examples uses no credits.
-      </p>
+      <ModelResults />
       <WordingTest />
-      <section>
-        <h3>How often did Filo follow the lesson?</h3>
+      <details>
+        <summary>Earlier tests · 40 English questions and a prompt comparison</summary>
         <p>
           We tested the base model directly on 40 English questions, each with three versions of the
           teaching. The app’s checks were off. A valid answer needed the right citations.
@@ -81,9 +135,7 @@ function StudentEvidence() {
           Both columns score the same 120 replies. Removing outer Markdown fences fixed 24
           formatting errors. Filo still stopped on 10 complete changed rules.
         </p>
-      </section>
-      <details>
-        <summary>Did changing the prompt help?</summary>
+        <Report href={sources.baseline}>Base model report</Report>
         <p>
           On 32 fresh English and Thai questions with structured output, the current prompt passed
           all three conditions on <b>17/32</b>. The alternative passed <b>19/32</b> but lost a Thai
@@ -91,17 +143,11 @@ function StudentEvidence() {
         </p>
         <Report href={sources.prompts}>Prompt comparison</Report>
       </details>
-      <section className="study-training">
-        <h3>AutoScientist</h3>
-        <p>{trainingStatus.description}</p>
-        {trainingStatus.report && <Report href={trainingStatus.report}>Training report</Report>}
-      </section>
-      <p className="study-note">
-        These tests measure model behavior. Student learning gains remain unmeasured.
-      </p>
-      <div className="study-sources">
+      <div className="study-sources study-footer">
+        <p className="study-note">
+          Recorded model tests. Student learning gains remain unmeasured.
+        </p>
         <Report href={sources.probe}>Recorded answers</Report>
-        <Report href={sources.baseline}>Base model report</Report>
         <Report href={sources.browser}>Live app checks</Report>
       </div>
     </div>

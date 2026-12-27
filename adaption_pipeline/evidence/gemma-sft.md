@@ -1,6 +1,22 @@
 # Teaching Filo when to answer
 
-**27 December 2026, 01:21 ICT** · Adaption AutoScientist accepted one instruction fine-tuning run for `google/gemma-4-31B-it`. Its first response showed `running`, zero completed iterations and no score. Production continues to serve the base model. There is no measured improvement yet.
+**27 December 2026, 01:21–01:54 ICT** · [AutoScientist completed one LoRA SFT iteration](gemma-result.json) on `google/gemma-4-31B-it`. The adapted model won **53.83%** of the trainer's internal comparisons with stock Gemma, below the configured 80% target. The job finished at the one-iteration limit. [Adaption derives these comparisons from the uploaded dataset](https://docs.adaptionlabs.ai/autoscientist/interpreting-results/). The API did not return a comparison count. We cannot estimate uncertainty from that percentage or infer a Filo accuracy gain.
+
+**Deployment check at 07:35 ICT.** The [model catalogue](https://docs.adaptionlabs.ai/api/resources/models/methods/list/) returned the same nine IDs both with and without the hosted filter. They included base `gemma-4-31b-it` and no model ID for the new adapter. Production therefore serves base Gemma. The 72 final items are reserved for a matched test once both checkpoints can be served on Adaption.
+
+## Checkpoint inspection
+
+We [downloaded the checkpoint](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) privately and checked the archive, adapter configuration, tensor offsets and trainer state without executing any model code. The [sanitized record](gemma-checkpoint.json) includes the archive digest. Training completed 30/30 steps over one epoch. The rank-8 adapter contains 220 tensors for the query and value projections.
+
+| Training step | 6 | 12 | 18 | 24 | 30 |
+|---|---:|---:|---:|---:|---:|
+| Trainer evaluation loss | 1.035 | 0.570 | 0.353 | 0.306 | 0.289 |
+
+The loss fell during training. The checkpoint has yet to be tested for unsupported answers and false stops on the separate Filo exam.
+
+## Independent base-model validation
+
+[Base Gemma validation](gemma-base-20261227.json) used the [same 60 English and Thai inputs as DeepSeek](gemma-validation.md). Base Gemma passed 20/20 ordinary rules, 8/20 counterfactuals and 16/20 missing rules. It answered 4 incomplete cases, stopped on 10 complete ones and passed 7/20 groups. This sample is separate from the initial 40 English groups and the sealed final exam.
 
 ## Why this experiment
 
@@ -26,4 +42,4 @@ The [public browser checks](public-challenge-20261227.json) used **base Gemma** 
 
 The [runner](../gemma_run.py) used the Adaption Python SDK 0.21.0, raw prompt/completion columns, instruction SFT, LoRA, one epoch requested, one iteration maximum, no training on inputs and no extra augmentation. The create response identified the source columns as `original_prompt` and `original_completion`. The launch response supplied no final cost. See the [runbook](../autoscientist-pilot.md).
 
-We reserve the 72 final items for one paired run with verified parent and tuned endpoints under the same serving conditions. Report all 24 three-condition groups, false stops, unsupported answers, unusable outputs and citation errors. A trainer win rate, if available, is a separate internal metric. A downloadable adapter alone cannot establish live performance. These are model tests. Student learning gains remain unmeasured.
+The planned paired run must use the same serving conditions. Report all 24 three-condition groups, false stops, unsupported answers, unusable outputs and citation errors. These are model tests. Student learning gains remain unmeasured.

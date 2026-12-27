@@ -1,11 +1,36 @@
-// Historical Student-only tests. Never bundle raw prompts or model traces into the app.
+// Recorded model tests. Do not bundle prompts, API responses or training files into the app.
 const reports = 'https://github.com/aiy157/Good-tutor/blob/main/adaption_pipeline/evidence/'
 
 export const sources = {
+  validation: reports + 'gemma-validation.md',
+  training: reports + 'gemma-sft.md',
+  result: reports + 'gemma-result.json',
   baseline: reports + 'base-findings.md',
   probe: reports + 'adaption-probe-20261224.json',
   prompts: reports + 'prompt-ab-findings.md',
-  browser: reports + 'live-browser-20261226.md',
+  browser: reports + 'public-challenge-20261227.json',
+}
+
+// A group contains one question under each of three teaching conditions.
+export const validation = {
+  groups: 20,
+  scores: [
+    { label: 'Followed the usual rule', passed: 20 },
+    { label: 'Followed a changed rule', passed: 8 },
+    { label: 'Stopped on missing rules', passed: 16 },
+    { label: 'Passed all three', passed: 7 },
+  ],
+  unsupported: 4,
+  falseStops: 10,
+}
+
+// Trainer diagnostics are separate from the task-specific scores above.
+export const trainingStatus = {
+  examples: 10800,
+  iterations: 1,
+  trainerWinRate: 0.5383,
+  target: 0.8,
+  comparison: 'Filo’s separate test needs a hosted version of the adapter.',
 }
 
 // The same 120 outputs scored twice. "Unwrapped" strips one outer Markdown fence.
@@ -15,15 +40,3 @@ export const baseline = [
   { label: 'Stop when a rule is missing', strict: 40, unwrapped: 40 },
   { label: 'Pass all three', strict: 14, unwrapped: 30 },
 ]
-
-// The matched scoring set is distinct from the baseline and prompt test.
-type TrainingStatus = {
-  description: string
-  report?: string
-}
-
-export const trainingStatus: TrainingStatus = {
-  report: reports + 'gemma-sft.md',
-  description:
-    'At 01:21 ICT on 27 Dec 2026, AutoScientist was training Gemma 4 31B Instruct on 10,800 synthetic examples in one LoRA SFT iteration. The public app uses the base model. A matched comparison is pending.',
-}
