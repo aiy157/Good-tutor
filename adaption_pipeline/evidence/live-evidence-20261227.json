@@ -1,0 +1,53 @@
+{
+  "web_commit": "7af7e24",
+  "model": "gemma-4-31b-it",
+  "inference": "base",
+  "test": {
+    "utc": "2026-12-27T00:40:40.449Z",
+    "origin": "https://blankslate-filo.vercel.app",
+    "mode": "live_adaption",
+    "part": "challenge",
+    "requests": [
+      {
+        "path": "/api/interpret",
+        "status": 200,
+        "elapsedMs": 1473
+      },
+      {
+        "path": "/api/exam",
+        "status": 200,
+        "elapsedMs": 1887
+      },
+      {
+        "path": "/api/exam",
+        "status": 200,
+        "elapsedMs": 2039
+      },
+      {
+        "path": "/api/interpret",
+        "status": 200,
+        "elapsedMs": 1219
+      },
+      {
+        "path": "/api/exam",
+        "status": 200,
+        "elapsedMs": 2501
+      }
+    ],
+    "checks": [
+      "completed-training-panel",
+      "matched-validation-60",
+      "recorded-switch-without-post",
+      "equal-size-no-blame",
+      "reuse-confirmation",
+      "class-b-90-repair-to-62",
+      "weighted-average",
+      "citation-highlight",
+      "student-input",
+      "repair",
+      "transfer",
+      "save-reload"
+    ],
+    "passed": true
+  }
+}

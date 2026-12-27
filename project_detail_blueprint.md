@@ -57,13 +57,15 @@ Keep the nine views, Filo, Coach, PDF and PPTX parsers. In Predict, **Challenge 
 
 Use `python serve.py --mode adaption` for the supervised hosted pilot. The default 14-call limit covers a successful teach, test, repair and replay (eight calls) plus Free recall (one call). Keep `--mode local` and **Try the Qwen3 demo** for local practice with Qwen3 8B. Both modes use the same lesson actions and independent arithmetic checks. Restart and reload to switch. Keep Ollama on the development computer and label local and hosted evidence separately.
 
-| Video | One continuous example |
+| Video | Public demo sequence |
 |---|---|
 | 0–13 s | Open on Filo's 70 versus the checked 65 and ask which words caused the mistake. |
 | 13–54 s | Show Live Adaption, teach both steps and predict what happens when the second class grows. |
 | 54–100 s | Click B2, inspect the Student input and explain which steps the model and Python handle. |
 | 100–122 s | Weight each class by size. Replay the same questions to see the second answer change to 65. |
-| 122–160 s | Solve the order-time problem independently and close on the three separate outcomes. |
+| 122–127 s | Set Class B to 90 and show the repaired answer of 62. |
+| 127–140 s | Show the recorded refusal, bilingual checks and AutoScientist training results separately. |
+| 140–177.8 s | Solve the order-time problem independently and close on the three separate outcomes. |
 
 ## 6. Adaption evidence
 Distinguish the application's citation guard from the raw Student benchmark. Empty confirmed teaching prevents an exam from reaching either model. The benchmark deliberately sends missing-rule examples to both targets and measures their actual replies. Always report which path produced an observed `STUCK`.
@@ -81,7 +83,7 @@ The [22 December 2026 Adaption pilot](adaption_pipeline/evidence/adaption-web-20
 **Training result.** On 27 December 2026 at 01:54:19 ICT AutoScientist completed one LoRA iteration on Gemma 4 31B Instruct using [10,800 synthetic examples](adaption_pipeline/evidence/gemma-sft.md). The adapter is downloadable. The 53.83% best win rate measures AutoScientist’s internal evaluation only. The public demo uses base Gemma and Prompt A.
 
 1. Run `python serve.py --mode adaption --check` to verify model access without generation. Then use `python serve.py --mode adaption --smoke` for up to five billable calls on synthetic data through the lesson and notes routes. Review the [hosted pilot](technical_architecture.md#hosted-adaption-pilot) report in `.test-output/` before sharing any results. Record a silent correction of deliberately wrong teaching as a Student failure and withhold the learner diagnosis.
-2. Follow the [Adaption runbook](adaption_pipeline/autoscientist-pilot.md) to verify access to the exact parent and tuned checkpoint. Matched inference endpoints remain unconfirmed.
+2. Follow the [Adaption runbook](adaption_pipeline/autoscientist-pilot.md) to verify access to the exact parent and tuned checkpoint. On 27 December the account listed only nine inference models and no endpoint for this adapter.
 3. Use the [paired protocol](adaption_pipeline/README.md#gemma-evaluation-gate) under equivalent templates and serving conditions. Report valid solving, obedience to explicitly wrong teaching, abstention, false stops, citation errors and unusable outputs together. Withhold claims of improvement until the paired evaluation is complete.
 4. Use [Live Adaption](https://blankslate-filo.vercel.app) on Vercel Production with shared quotas of 12 paid actions per network per ten minutes and 100 per UTC day across the app. Keep a separate [Mock practice link](https://blankslate-filo.vercel.app/?practice=1) when Live is busy. The video shows a supervised run with the same hosted Gemma 4 31B model.
 
@@ -93,4 +95,5 @@ Web release verified Saturday 26 December 2026 ICT. Reserve Sunday 27 December f
 - [x] Verify insufficient evidence, optional Coach help and exclusion of private notes from the Student input.
 - [x] Include [redacted evidence of real Adaption inference](adaption_pipeline/evidence/live-browser-20261226.md). Report a training effect only after a matched paired run.
 - [x] Publish [source and README](https://github.com/aiy157/Good-tutor) and an [architecture diagram](submission/architecture.svg).
+- [x] Verify the [public evidence panel and 90-student challenge](adaption_pipeline/evidence/live-evidence-20261227.json). Prepare a 177.8-second narrated demo with English captions.
 - [ ] Publish a demo video of at most three minutes and submit the reviewed Devpost entry.
